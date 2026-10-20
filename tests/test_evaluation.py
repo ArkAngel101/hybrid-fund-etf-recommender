@@ -115,6 +115,37 @@ check("sample_test_users sorted", float(np.all(np.diff(a) > 0)), 1.0)
 check("sample_test_users size", len(a), 50)
 check("sample_test_users caps at n_users", len(sample_test_users(20, 50, seed=7)), 20)
 
+# -1 padding. src/engines/suitability.top_k returns -1 for a slot with no eligible fund, and
+# numpy reads -1 as the LAST column rather than as missing. Unguarded, the case below reads
+# Precision@2 as 1.0000 instead of 0.5000 — a clean doubling, with nothing raised.
+PAD = np.array([[2, -1]], dtype=int)
+PAD_REL = np.array([[0, 0, 1]], dtype=bool)
+check("precision ignores -1 padding", precision_at_k(PAD, PAD_REL, k=2), 0.5)
+check("recall ignores -1 padding", recall_at_k(PAD, PAD_REL, k=2)[0], 1.0)
+# NDCG: one hit at rank 1, one relevant fund -> DCG = IDCG = 1
+check("ndcg ignores -1 padding", ndcg_at_k(PAD, PAD_REL, k=2), 1.0)
+# Coverage counts one real fund out of three, not two.
+check("coverage ignores -1 padding", catalog_coverage(PAD, 3), 1 / 3)
+# Novelty averages over filled slots only. Fund 2 unseen in training -> popularity floored at
+# 1/1 = 1.0 -> self-information 0. Were -1 counted, fund 2 would be averaged in twice, same
+# value here, so use a training matrix that separates them.
+PAD_TRAIN = np.array([[1, 1, 0]], dtype=float)
+# pop = [1, 1, 0] -> floored [1, 1, 1] -> self-info [0, 0, 0]; any averaging gives 0.
+check("novelty ignores -1 padding", novelty(PAD, PAD_TRAIN), 0.0)
+# Cold-fund recall: fund 2 is cold and relevant and recommended -> 1/1.
+check("cold recall ignores -1 padding",
+      cold_fund_recall(PAD, PAD_REL, np.array([0, 0, 1], dtype=bool), k=2)[0], 1.0)
+# ILD needs two real funds; a one-fund list is undefined, not zero, so it is dropped and the
+# mean over an empty set is reported as 0.0 rather than crashing.
+check("ild drops lists shorter than two", intra_list_diversity(PAD, np.eye(3)), 0.0)
+
+# top_k emits -1 itself when a slot has no eligible fund, so the two halves agree.
+ALL_HELD = np.array([[1, 1, 0]], dtype=float)
+got_pad = top_k(np.array([[0.9, 0.8, 0.7]]), ALL_HELD, k=3)
+check("top_k pads with -1, real fund first", got_pad[0, 0], 2)
+check("top_k pads with -1, slot 2 empty", got_pad[0, 1], -1)
+check("top_k pads with -1, slot 3 empty", got_pad[0, 2], -1)
+
 # run_configs must refuse a score matrix of the wrong shape rather than broadcast it.
 try:
     run_configs({"A": np.zeros((2, 5))}, np.zeros((2, 6)), np.zeros((2, 6)),
