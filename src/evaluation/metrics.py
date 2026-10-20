@@ -10,6 +10,16 @@ Two functions return `(value, n_users_counted)` rather than a bare float — rec
 cold-fund recall both have a per-user denominator that can be zero, and users with an empty
 denominator are dropped from the mean rather than counted as zero. Report that count beside
 the metric: a recall averaged over 90 users is not the same claim as one averaged over 2,000.
+
+**Empty slots are -1.** Once the suitability filter is on, a user can have fewer than k
+eligible funds, and the list has to be able to say so. `src/engines/suitability.top_k` uses
+-1 for that and this module follows it, so the two are interchangeable.
+
+The convention has to be honoured explicitly in every function, because numpy will not
+complain: `rel[rows, -1]` is the *last* fund, not a missing one, so an unguarded index turns
+every empty slot into a lookup against an arbitrary fund. Measured on a one-user example,
+that reads Precision@2 as 1.0000 where the answer is 0.5000. Nothing raises. Hence `_slots()`
+below, and hence the test for it.
 """
 import numpy as np
 
@@ -19,6 +29,16 @@ def _rel(R_heldout):
     if R_heldout.dtype == bool:
         return R_heldout
     return R_heldout > 0
+
+
+def _slots(topk):
+    """(filled, safe) for a top-k array that may contain -1 padding.
+
+    `filled` marks real recommendations; `safe` is indexable without wrapping. Index with
+    `safe`, then zero out wherever `filled` is False.
+    """
+    filled = topk >= 0
+    return filled, np.where(filled, topk, 0)
 
 
 def top_k(scores, R_train, k=10, mask_seen=True, allowed=None):
@@ -46,8 +66,11 @@ def top_k(scores, R_train, k=10, mask_seen=True, allowed=None):
     # x sweeps that difference is the run finishing inside a Colab session or not.
     part = np.argpartition(-s, kth=k - 1, axis=1)[:, :k]
     row = np.arange(s.shape[0])[:, None]
-    order = np.argsort(-s[row, part], axis=1)
-    return part[row, order]
+    order = np.argsort(-s[row, part], axis=1, kind="stable")
+    out = part[row, order]
+    # A slot whose score is still -inf had no eligible fund to put there. Say so with -1
+    # rather than returning a masked fund as though it had been recommended.
+    return np.where(np.isfinite(s[row, out]), out, -1)
 
 
 def precision_at_k(topk, R_heldout, k=10):
@@ -59,7 +82,10 @@ def precision_at_k(topk, R_heldout, k=10):
     """
     rel = _rel(R_heldout)
     row = np.arange(topk.shape[0])[:, None]
-    hits = rel[row, topk[:, :k]]
+    filled, safe = _slots(topk[:, :k])
+    hits = np.where(filled, rel[row, safe], False)
+    # Denominator stays k. An empty slot is a slot the system failed to fill, and shrinking
+    # the denominator would reward a filter for having nothing to say.
     return float(hits.sum(axis=1).mean() / k)
 
 
@@ -71,7 +97,8 @@ def recall_at_k(topk, R_heldout, k=10):
     """
     rel = _rel(R_heldout)
     row = np.arange(topk.shape[0])[:, None]
-    hits = rel[row, topk[:, :k]].sum(axis=1)
+    filled, safe = _slots(topk[:, :k])
+    hits = np.where(filled, rel[row, safe], False).sum(axis=1)
     n_rel = rel.sum(axis=1)
     valid = n_rel > 0
     if not valid.any():
@@ -89,7 +116,8 @@ def ndcg_at_k(topk, R_heldout, k=10):
     """
     rel = _rel(R_heldout)
     row = np.arange(topk.shape[0])[:, None]
-    hits = rel[row, topk[:, :k]].astype(float)
+    filled, safe = _slots(topk[:, :k])
+    hits = np.where(filled, rel[row, safe], False).astype(float)
     discount = 1.0 / np.log2(np.arange(2, k + 2))
     dcg = (hits * discount).sum(axis=1)
 
@@ -112,7 +140,7 @@ def catalog_coverage(topk, n_funds):
     catalogue is recommending the same handful of funds to everybody, whatever its
     precision says.
     """
-    return float(len(np.unique(topk)) / n_funds)
+    return float(len(np.unique(topk[topk >= 0])) / n_funds)
 
 
 def novelty(topk, R_train):
@@ -126,7 +154,11 @@ def novelty(topk, R_train):
     n_users = R_train.shape[0]
     pop = (R_train > 0).sum(axis=0) / n_users
     pop = np.maximum(pop, 1.0 / n_users)
-    return float((-np.log2(pop))[topk].mean())
+    filled, safe = _slots(topk)
+    if not filled.any():
+        return 0.0
+    # Averaged over filled slots only: an empty slot has no fund and therefore no popularity.
+    return float((-np.log2(pop))[safe][filled].mean())
 
 
 def cold_fund_recall(topk, R_heldout, cold_flags, k=10):
@@ -142,8 +174,8 @@ def cold_fund_recall(topk, R_heldout, cold_flags, k=10):
     """
     rel = _rel(R_heldout)
     row = np.arange(topk.shape[0])[:, None]
-    sel = topk[:, :k]
-    hit_cold = rel[row, sel] & cold_flags[sel]
+    filled, safe = _slots(topk[:, :k])
+    hit_cold = np.where(filled, rel[row, safe] & cold_flags[safe], False)
     n_cold_rel = (rel & cold_flags[None, :]).sum(axis=1)
     valid = n_cold_rel > 0
     if not valid.any():
@@ -166,9 +198,15 @@ def intra_list_diversity(topk, F):
     k = topk.shape[1]
     if k < 2:
         return 0.0
-    iu = np.triu_indices(k, k=1)
-    out = np.empty(topk.shape[0])
+    vals = []
     for u in range(topk.shape[0]):
-        v = unit[topk[u]]
-        out[u] = 1.0 - (v @ v.T)[iu].mean()
-    return float(out.mean())
+        sel = topk[u][topk[u] >= 0]
+        # Diversity of a list of one is undefined, not zero. Those users are dropped.
+        if len(sel) < 2:
+            continue
+        v = unit[sel]
+        iu = np.triu_indices(len(sel), k=1)
+        vals.append(1.0 - (v @ v.T)[iu].mean())
+    if not vals:
+        return 0.0
+    return float(np.mean(vals))
