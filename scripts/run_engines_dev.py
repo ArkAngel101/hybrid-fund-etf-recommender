@@ -16,7 +16,7 @@ from src.engines.cf import item_cf_scores, item_similarity, iuf_weights, user_cf
 from src.engines.dev_data_ml100k import build_dev_dataset                   # noqa: E402
 from src.engines.hybrid import hybrid_scores                                 # noqa: E402
 from src.engines.suitability import top_k                                    # noqa: E402
-from src.engines.tuning import ndcg_at_k, precision_recall_at_k, tune        # noqa: E402
+from src.engines.tuning import cold_fund_recall_at_k, ndcg_at_k, precision_recall_at_k, tune        # noqa: E402
 
 K = 10
 
@@ -27,12 +27,7 @@ def report(name, scores, d, tolerance, suitability):
     p, r = precision_recall_at_k(tk, d["R_val"], K)
     n = ndcg_at_k(tk, d["R_val"], K)
     cov = len(np.unique(tk[tk >= 0])) / d["R"].shape[1]
-    cold_rel = (d["R_val"][:, d["cold_flags"]] > 0)
-    in_cold = np.isin(tk, np.where(d["cold_flags"])[0])
-    users = cold_rel.any(axis=1)
-    hits = np.array([len(set(tk[u][in_cold[u]]) & set(np.where(d["cold_flags"])[0][cold_rel[u]]))
-                     for u in np.where(users)[0]])
-    cold_recall = float((hits / cold_rel[users].sum(axis=1)).mean())
+    cold_recall = cold_fund_recall_at_k(tk, d["R_val"], d["cold_flags"], K)
     print(f"{name:<34} P@10={p:.4f} R@10={r:.4f} NDCG@10={n:.4f} cov={cov:.3f} coldR@10={cold_recall:.4f}")
 
 

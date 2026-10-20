@@ -15,7 +15,7 @@ from src.engines.cf import (item_cf_scores, item_similarity, iuf_weights,   # no
                             top_k_neighbors, user_cf_scores)
 from src.engines.hybrid import hybrid_scores                                # noqa: E402
 from src.engines.suitability import suitability_mask, top_k                 # noqa: E402
-from src.engines.tuning import ndcg_at_k, tune                              # noqa: E402
+from src.engines.tuning import cold_fund_recall_at_k, ndcg_at_k, tune                              # noqa: E402
 
 
 def toy_clusters(n_users=120, n_funds=30, n_clusters=3, seed=0):
@@ -222,6 +222,36 @@ def test_tune_runs_on_validation_only_and_picks_from_grid():
     assert len(res["cf_table"]) == 4 and len(res["hybrid_table"]) == 4
     assert res["best"]["cbf_weight"] in grid["cbf_weight"]
     assert res["best"]["cf_metric"] > 0.2                 # planted clusters are recoverable
+
+
+def test_cold_fund_recall_hand_computed():
+    cold = np.array([False, False, True, True])
+    held = np.array([[0, 0, 1, 1], [1, 0, 0, 0], [0, 0, 0, 1]], dtype=np.float32)
+    topk = np.array([[2, 0, 1], [0, 1, 2], [2, 3, -1]])
+    # user 0: cold relevant {2,3}, hit 2 -> 0.5; user 1: no cold relevant (skipped); user 2: relevant {3}, hit -> 1.0
+    assert np.isclose(cold_fund_recall_at_k(topk, held, cold, k=3), 0.75)
+
+
+def test_tune_cold_floor_forces_cold_start_coverage():
+    R, F, user_c, fund_c, cold = toy_clusters(n_users=150)
+    rng = np.random.default_rng(3)
+    R_train, R_val = R.copy(), np.zeros_like(R)
+    for u in range(len(R)):
+        j = rng.choice(np.where(R[u] > 0)[0])
+        R_train[u, j], R_val[u, j] = 0, R[u, j]
+        R_val[u, np.where(cold & (fund_c == user_c[u]))[0]] = 1.0     # each user also likes a cold fund
+    ur, fr = np.full(len(R), 3), np.full(R.shape[1], 1)
+    grid = {"k": [5], "shrinkage": [0], "min_interactions": [3], "cbf_weight": [0.0, 0.5, 1.0]}
+    free = tune(R_train, R_val, F, ur, fr, grid=grid, cold_flags=cold, cold_recall_floor=None)
+    forced = tune(R_train, R_val, F, ur, fr, grid=grid, cold_flags=cold, cold_recall_floor=0.9)
+    b = forced["best"]
+    assert b["floor_met"] and b["hybrid_cold_recall"] >= b["cold_floor"] > 0
+    assert all("cold_recall" in r for r in forced["hybrid_table"])
+    assert "cold_recall" not in free["hybrid_table"][0]
+    unreachable = tune(R_train, R_val, F, ur, fr, grid=grid, cold_flags=cold, cold_recall_floor=50.0)
+    assert unreachable["best"]["floor_met"] is False                 # falls back to max cold recall
+    top = max(unreachable["hybrid_table"], key=lambda r: r["cold_recall"])
+    assert unreachable["best"]["hybrid_cold_recall"] == top["cold_recall"]
 
 
 if __name__ == "__main__":
