@@ -45,3 +45,5 @@ Score matrices: higher = more recommended. Engines return scores for **all** fun
 - [ ] Exact columns/keys in `fund_attributes`
 - [ ] Interaction weights for holdings / purchases / watchlist adds
 - [ ] Switching threshold search grid and `k` grid
+- [ ] Risk scale for `user_risk` / `fund_risk` (integer, higher = riskier?) and the suitability rule (`fund_risk <= user_risk + tolerance`; default tolerance 0)
+- [ ] Is there a timestamp/recency array for the profile decay? (default: decay by interaction strength rank)

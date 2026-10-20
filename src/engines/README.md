@@ -2,14 +2,24 @@
 
 CF engine, CBF engine, hybrid logic, suitability filter, tuning.
 
-**Produces:** score matrices (10000 × 600, float32) for Configs B, C, D, E
-**Consumes:** `R_train`, `R_val`, `cold_flags`, `F`, `risk_level`, `fund_attributes`
+**Produces:** score matrices (n_users × n_funds, float32) for Configs B, C, D, E
+**Consumes:** `R_train`, `R_val`, `cold_flags`, `F`, `risk_level`, `fund_attributes` (see `docs/data_contract.md`)
 
-Files:
-- `cf.py`: item-based CF (plain cosine, IUF-weighted adjusted cosine, shrinkage); user-based risk-restricted variant, chunked
-- `cbf.py`: decayed, position-weighted user profile, cosine scoring
-- `hybrid.py`: switching-then-cascade hybrid
-- `suitability.py`: hard risk filter and top-K
-- `tuning.py`: tune `k`, shrinkage, switching threshold on validation only
+| File | What it does |
+|---|---|
+| `cf.py` | `item_similarity` (plain / adjusted cosine, shrinkage), `iuf_weights`, `item_cf_scores`, `user_cf_scores` (risk-restricted, chunked) |
+| `cbf.py` | `user_profiles` (decayed, position-weighted; optional recency), `cbf_scores` (cosine, works for cold funds) |
+| `hybrid.py` | `hybrid_scores`: switch to CBF for cold users/funds, else cascade CF candidates re-ranked by CBF (`cbf_weight` blend) |
+| `suitability.py` | `top_k`: mask held funds, hard risk filter, batched top-K |
+| `tuning.py` | `tune`: k, shrinkage, `min_interactions`, `cbf_weight` on **validation only**; small NDCG/precision/recall helpers |
+| `dev_data_ml100k.py` | **Temporary** adapter: ml-100k → contract arrays (see `docs/dev_data_ml100k.md`) |
 
-Until Khushi's `F` is ready, use simple placeholder features for CBF.
+Configs: B = `item_similarity(adjusted=False)` + `item_cf_scores`; C = `item_similarity(adjusted=True, shrinkage)` + `item_cf_scores(fund_weights=iuf_weights(R_train))`; D = `cbf_scores(user_profiles(...), F)`; E = `hybrid_scores(...)` then `top_k(..., apply_suitability=True)`.
+
+Design notes
+- IUF weights are applied to the *evidence* funds when scoring: a per-column weight cancels in item-item cosine.
+- Adjusted cosine centers over each user's observed funds; a user whose scores are all identical contributes nothing.
+- Suitability rule: a fund is allowed if `fund_risk <= user_risk + tolerance` (`tolerance=0` strict). The risk scale is still an open item in `docs/data_contract.md`.
+- Hybrid `cbf_weight=1` is the pure "re-rank CF candidates by CBF" design; lower values keep CF signal when fund features are weak.
+
+Run: `python tests/test_engines.py` (unit tests) and `python scripts/run_engines_dev.py` (end-to-end on ml-100k, validation only).
