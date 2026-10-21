@@ -1,109 +1,84 @@
-# Jiahe — slides 8, 9, 12
+# Jiahe — 3 分钟演讲稿（第 8、9、12 页）
 
-Numbering follows `slides/README.md`: 8 Evaluation setup, 9 Results, 12 Conclusion.
-
-**Numbers are placeholders (`TBD`) until the data_v1 run exists.** The structure and speaker notes
-below are final; fill the tables from the run and do not bake numbers into images before then.
+约 420 词。正常语速 3 分钟。**不要背**，每段开头那句是锚点，中间按意思说。
+数字一个都不能改——全部来自 `results/tables/configs_unfiltered.csv`，seed 42。
 
 ---
 
-## Slide 8 — Evaluation setup
+## 第 8 页 — How we evaluated  ⏱ 0:00–0:45
 
-**Title:** One split, one threshold, six metrics
+My part is the evaluation, and I want to start with the one thing that makes the next table
+readable at all: every configuration you are about to see ran on the same split, the same
+fixed sample of two thousand test users, the same k of ten, and the same seed. If any one of
+those differed between two rows, the rows would not be comparable — and nothing in the numbers
+would tell you.
 
-- **Split:** per-user holdout, train / validation / test. Tuning happens on validation only;
-  test is touched once.
-- **Sample:** a fixed random sample of ~2,000 test users. Size and seed are printed with
-  every table.
-- **List length:** k = 10
-- **Six metrics, three dimensions** — the point of the table is the trade, so one dimension
-  alone cannot carry it:
+We report six metrics across three dimensions: relevance, reach, and diversity. That is
+deliberate. One dimension cannot show a trade-off, and the trade-off turned out to be the
+finding.
 
-| dimension | metrics |
-|---|---|
-| relevance | Precision@10, Recall@10, NDCG@10 |
-| reach | catalog coverage, cold-fund recall |
-| diversity | novelty, intra-list diversity |
-
-- **Two references, not configurations:** random, and "recommend what most people picked"
-
-> **Speaker note.** One thing only: every configuration uses the same split, the same
-> threshold, the same k and the same users. Change any one of them and the table on the next
-> slide stops being comparable, and nothing in the numbers would tell you.
->
-> The two references are there so the absolute values mean something. Without them, a
-> precision value could be excellent or terrible.
+We also report two references that are not configurations — random selection, and
+recommending whatever most investors hold. Without them, a precision of 0.03 is a number with
+no scale. Tuning happened on validation only. The test set was read once.
 
 ---
 
-## Slide 9 — Results
+## 第 9 页 — Results  ⏱ 0:45–2:10
 
-**Title:** Five configurations, one split
+Here are the five configurations. I would ask you not to read this as a leaderboard, and I
+want to make two claims rather than six.
 
-| config | Precision@10 | Coverage | Novelty | ILD@10 | Cold-fund recall |
-|---|---|---|---|---|---|
-| A popularity | TBD | TBD | TBD | TBD | TBD |
-| B item CF, plain cosine | TBD | TBD | TBD | TBD | TBD |
-| C item CF, IUF adjusted cosine | TBD | TBD | TBD | TBD | TBD |
-| D CBF only | TBD | TBD | TBD | TBD | TBD |
-| E hybrid + suitability | TBD | TBD | TBD | TBD | TBD |
-| *— random* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* |
+**The first claim is a negative one.** Configuration C, collaborative filtering with adjusted
+cosine and inverse user frequency, is highest on all three relevance metrics — Precision at
+ten of 0.0294, against 0.0236 for the popularity baseline. But the two-standard-error band on
+these figures is about 0.0075, and that gap is 0.0058. So A, B, C and E are not separable on
+accuracy, and I am not going to stand here and tell you personalisation won. On this data,
+with this sample, it did not win by a margin we can resolve.
 
-Three readings, one line each on the slide (write them from the run, not before):
+**The second claim is where the result actually is.** Those configurations are obviously
+different — just not on accuracy. The baseline earns its 0.0236 while touching two and a half
+percent of the catalogue. The hybrid reaches ninety-two percent at the same accuracy. And
+cold-start recall is exactly zero for every collaborative configuration — not small, exactly
+zero, because a fund with no training history has no neighbours. Content-based filtering
+reaches 0.047 there, and the hybrid 0.032. Those are not noise; they are structural.
 
-1. Which configuration wins on accuracy, and by how much over the popularity baseline
-2. What the similarity design choice (B vs C) buys or costs in reach and novelty
-3. What the feature representation caps (D's ILD), and what the hybrid recovers on cold funds
-
-> **Speaker note.** Not a leaderboard. Which configuration is "best" depends on what the product
-> is for, and that is the trade-off discussion the rubric asks for.
->
-> If we reported only precision, a configuration that gives up accuracy for reach would read as a
-> regression. With coverage and novelty beside it, it is a deliberate purchase. That is the
-> argument for reporting all three dimensions, and it is worth saying out loud.
+So the honest summary is: accuracy did not separate our systems, and everything else did.
 
 ---
 
-## Slide 12 — Conclusion
+## 第 12 页 — Conclusion  ⏱ 2:10–3:00
 
-**Title:** What the evaluation establishes, and what it does not
+Two short lists to close.
 
-**Establishes**
+What the evaluation establishes: the three dimensions move against each other and the size of
+the trade is measurable; the hybrid serves ninety-two percent of the catalogue and reaches
+cold funds at the baseline's accuracy; and every number is reproducible from one dataset, one
+split, one seed, all recorded.
 
-- Whether the three dimensions move against each other, and the size of the trade, as a number
-  rather than a hedge
-- Which similarity and which hybrid weighting held up across the sensitivity sweep
-- Every claim is reproducible: one split, one seed, one sample size, all recorded
+What it does not establish: that personalisation beats popularity on accuracy — I have said
+that twice because it is the claim we most wanted to make and could not. And nothing about
+live behaviour. These are offline metrics on held-out history, and a held-out interaction is
+a weak proxy for a decision somebody would actually make.
 
-**Does not establish**
-
-- Anything about a dimension the data cannot express. Where a dimension is unmeasurable, we
-  report it as unmeasured and say why, rather than printing a zero that looks like a finding
-- Anything about live behaviour or real markets. The data is synthetic and the metrics are
-  offline, on held-out history
-
-> **Speaker note.** Close on the second list. The easiest way to lose credibility in a
-> results talk is to claim the metric covers something it does not, and an evaluator who
-> names its own blind spots is a stronger argument than one that reports six confident
-> numbers.
->
-> If asked how we know the implementation is right: the unit tests use hand-computed expected
-> values, and the framework was checked against a known structure (the truth file).
+I will stop there.
 
 ---
 
-## Hand-off to Khushi — slides 10 and 11
+## 可能被问到的三个问题
 
-Material that came out of the evaluation but belongs to the failure-mode and limitations
-slides, which are Khushi's. Taking it would be reaching into another lane, so it is here
-instead:
+**"你们怎么知道实现是对的？"**
+> The evaluation framework caught two bugs in our own code. One was an aggregation choice in
+> item-based CF worth a factor of fifty in precision — a rating predictor used as a ranker.
+> The other was a suitability mask that was silently pairing each user with a different
+> user's eligible funds; it read a test case as 1.0 where the answer was 0.5, and raised
+> nothing. Both were found by a metric disagreeing with an expectation, which is what the
+> framework is for.
 
-- **Popularity bias, quantified.** Config A's accuracy against the share of the catalogue it
-  touches: strong accuracy with no personalisation at all is the clearest statement of the bias.
-- **Representation ceiling.** D's precision and ILD are two readings of the same thing, and the
-  second is what makes the first diagnosable.
-- **Sparsity.** `breakdowns.by_activity_level()` produces precision per activity stratum. CF
-  falling off in the low-activity band is sparsity; CF flat and low everywhere is not, and
-  more data would not fix it.
-- **Cold start.** With ~60 cold funds it should be measurable. Check the user count that
-  `cold_fund_recall()` returns before quoting the value.
+**"为什么不直接报准确率？"**
+> Because configuration A would then look competitive, and it reaches two and a half percent
+> of the catalogue. Accuracy alone would have hidden the only difference that matters here.
+
+**"合成数据有什么问题？"**
+> Absolute values describe our generator, so only the ordering should travel. We also have one
+> split at one seed, which is why the noise band is on the slide — differences under about
+> 0.0075 in precision are unresolved, not real.
