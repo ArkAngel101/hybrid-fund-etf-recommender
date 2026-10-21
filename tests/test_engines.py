@@ -14,6 +14,7 @@ from src.engines.cbf import cbf_scores, user_profiles                      # noq
 from src.engines.cf import (item_cf_scores, item_similarity, iuf_weights,   # noqa: E402
                             top_k_neighbors, user_cf_scores)
 from src.engines.hybrid import hybrid_scores                                # noqa: E402
+from src.engines.pipeline import build_scores, score_builder                # noqa: E402
 from src.engines.suitability import suitability_mask, top_k                 # noqa: E402
 from src.engines.tuning import cold_fund_recall_at_k, ndcg_at_k, tune                              # noqa: E402
 
@@ -252,6 +253,24 @@ def test_tune_cold_floor_forces_cold_start_coverage():
     assert unreachable["best"]["floor_met"] is False                 # falls back to max cold recall
     top = max(unreachable["hybrid_table"], key=lambda r: r["cold_recall"])
     assert unreachable["best"]["hybrid_cold_recall"] == top["cold_recall"]
+
+
+def test_pipeline_builds_every_config_and_builder_varies_param():
+    R, F, user_c, fund_c, cold = toy_clusters()
+    for cfg in "BCDE":
+        s = build_scores(cfg, R, F=F, cold_flags=cold, params={"k": 5, "min_interactions": 3})
+        assert s.shape == R.shape and s.dtype == np.float32 and s.min() >= 0, cfg
+    assert np.allclose(build_scores("B", R, params={"k": 5}), item_cf_scores(R, item_similarity(R, adjusted=False), k=5))
+    fn = score_builder("B", "k", R)
+    assert not np.allclose(fn(2), fn(20)) and fn(5).shape == R.shape      # k really changes the scores
+    fe = score_builder("E", "min_interactions", R, F=F, cold_flags=cold, k=5)
+    assert fe(3).shape == R.shape
+    for bad, kw in [("Z", {"F": F}), ("D", {})]:
+        try:
+            build_scores(bad, R, **kw)
+        except ValueError:
+            continue
+        raise AssertionError(f"config {bad} should have raised")
 
 
 if __name__ == "__main__":
