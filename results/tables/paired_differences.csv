@@ -1,0 +1,21 @@
+setting,comparison,metric,mean_difference,ci95_low,ci95_high
+unfiltered,C - A,Precision@10,0.007850,0.005800,0.009950
+unfiltered,C - A,NDCG@10,0.037244,0.029073,0.045657
+unfiltered,B - A,Precision@10,0.007000,0.004749,0.009450
+unfiltered,B - A,NDCG@10,0.037525,0.028587,0.047234
+unfiltered,E - A,Precision@10,0.007100,0.004900,0.009251
+unfiltered,E - A,NDCG@10,0.036465,0.027813,0.045057
+unfiltered,E - C,Precision@10,-0.000750,-0.001950,0.000451
+unfiltered,E - C,NDCG@10,-0.000779,-0.004025,0.002469
+unfiltered,C - B,Precision@10,0.000850,-0.000501,0.002200
+unfiltered,C - B,NDCG@10,-0.000281,-0.004267,0.003474
+filtered,C - A,Precision@10,0.005000,0.003350,0.006701
+filtered,C - A,NDCG@10,0.023764,0.017758,0.030162
+filtered,B - A,Precision@10,0.004650,0.002699,0.006600
+filtered,B - A,NDCG@10,0.023301,0.016171,0.030572
+filtered,E - A,Precision@10,0.006200,0.004200,0.008200
+filtered,E - A,NDCG@10,0.025665,0.018771,0.032475
+filtered,E - C,Precision@10,0.001200,-0.000050,0.002500
+filtered,E - C,NDCG@10,0.001901,-0.001458,0.005151
+filtered,C - B,Precision@10,0.000350,-0.000800,0.001451
+filtered,C - B,NDCG@10,0.000463,-0.003309,0.003799

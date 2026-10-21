@@ -1,0 +1,55 @@
+{
+  "params": {
+    "k": 200,
+    "shrinkage": 50,
+    "min_interactions": 3,
+    "cbf_weight": 0.3
+  },
+  "tuned_on": "validation only",
+  "seed": 42,
+  "suitability_tolerance": 0,
+  "cold_recall_floor": 0.5,
+  "grid": {
+    "k": [
+      20,
+      50,
+      100,
+      200
+    ],
+    "shrinkage": [
+      0,
+      50,
+      200
+    ],
+    "min_interactions": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "cbf_weight": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ]
+  },
+  "validation": {
+    "cf_metric": 0.12655162563582462,
+    "hybrid_metric": 0.12917289669585122,
+    "hybrid_cold_recall": 0.0475355969331873,
+    "cbf_cold_recall": 0.09361080686381891,
+    "cold_floor": 0.046805403431909455,
+    "floor_met": true
+  }
+}
