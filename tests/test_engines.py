@@ -14,6 +14,7 @@ from src.engines.cbf import cbf_scores, user_profiles                      # noq
 from src.engines.cf import (item_cf_scores, item_similarity, iuf_weights,   # noqa: E402
                             top_k_neighbors, user_cf_scores)
 from src.engines.hybrid import hybrid_scores                                # noqa: E402
+from src.engines.pipeline import build_scores, score_builder                # noqa: E402
 from src.engines.suitability import suitability_mask, top_k                 # noqa: E402
 from src.engines.tuning import cold_fund_recall_at_k, ndcg_at_k, tune                              # noqa: E402
 
@@ -62,9 +63,37 @@ def test_shrinkage_reduces_similarity():
     assert np.all(np.abs(b) <= np.abs(a) + 1e-7) and b.sum() < a.sum()
 
 
-def test_adjusted_cosine_constant_user_rows_vanish():
+def test_adjusted_cosine_observed_centering_constant_user_rows_vanish():
     R = np.array([[1, 1, 0], [1, 0, 1]], dtype=np.float32)       # all-equal scores -> centered to 0
-    assert np.allclose(item_similarity(R, adjusted=True), 0)
+    assert np.allclose(item_similarity(R, adjusted=True, center="observed"), 0)
+
+
+def test_adjusted_cosine_all_centering_keeps_cooccurrence_signal():
+    # two groups of users: funds 0,1 are held together, funds 2,3 are held together
+    R = np.array([[1, 1, 0, 0], [1, 1, 0, 0], [0, 0, 1, 1], [0, 0, 1, 1]], dtype=np.float32)
+    sim = item_similarity(R, adjusted=True)                      # default center="all"
+    assert np.isclose(sim[0, 1], 1.0) and np.isclose(sim[2, 3], 1.0)   # held together -> identical
+    assert np.isclose(sim[0, 2], -1.0)                           # never together -> opposite
+    # the textbook "observed" centering throws this away: every user's touched scores are equal
+    assert np.allclose(item_similarity(R, adjusted=True, center="observed"), 0)
+    # hand check on an uneven matrix
+    R2 = np.array([[1, .4, 0], [0, 1, .7], [.7, 0, 1]], dtype=np.float32)
+    X = R2 - R2.mean(axis=1, keepdims=True)
+    want = (X[:, 0] @ X[:, 1]) / (np.linalg.norm(X[:, 0]) * np.linalg.norm(X[:, 1]))
+    assert np.isclose(item_similarity(R2, adjusted=True)[0, 1], want, atol=1e-6)
+    try:
+        item_similarity(R2, adjusted=True, center="bogus")
+    except ValueError:
+        return
+    raise AssertionError("bad center should raise")
+
+
+def test_pipeline_center_option_changes_config_c_only():
+    R, F, user_c, fund_c, cold = toy_clusters()
+    a = build_scores("C", R, params={"k": 5})
+    b = build_scores("C", R, params={"k": 5, "center": "observed"})
+    assert not np.allclose(a, b)
+    assert np.allclose(build_scores("B", R, params={"k": 5}), build_scores("B", R, params={"k": 5, "center": "observed"}))
 
 
 def test_iuf_downweights_popular_funds():
@@ -252,6 +281,24 @@ def test_tune_cold_floor_forces_cold_start_coverage():
     assert unreachable["best"]["floor_met"] is False                 # falls back to max cold recall
     top = max(unreachable["hybrid_table"], key=lambda r: r["cold_recall"])
     assert unreachable["best"]["hybrid_cold_recall"] == top["cold_recall"]
+
+
+def test_pipeline_builds_every_config_and_builder_varies_param():
+    R, F, user_c, fund_c, cold = toy_clusters()
+    for cfg in "BCDE":
+        s = build_scores(cfg, R, F=F, cold_flags=cold, params={"k": 5, "min_interactions": 3})
+        assert s.shape == R.shape and s.dtype == np.float32 and s.min() >= 0, cfg
+    assert np.allclose(build_scores("B", R, params={"k": 5}), item_cf_scores(R, item_similarity(R, adjusted=False), k=5))
+    fn = score_builder("B", "k", R)
+    assert not np.allclose(fn(2), fn(20)) and fn(5).shape == R.shape      # k really changes the scores
+    fe = score_builder("E", "min_interactions", R, F=F, cold_flags=cold, k=5)
+    assert fe(3).shape == R.shape
+    for bad, kw in [("Z", {"F": F}), ("D", {})]:
+        try:
+            build_scores(bad, R, **kw)
+        except ValueError:
+            continue
+        raise AssertionError(f"config {bad} should have raised")
 
 
 if __name__ == "__main__":

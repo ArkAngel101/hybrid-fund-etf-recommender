@@ -5,10 +5,14 @@ __pycache__/
 .venv/
 venv/
 
-# Data (shared out-of-band unless the team agrees otherwise)
+# Data
 data/*.npz
 data/*.npy
 data/*.csv
+# ...except the shared dataset (small, deterministic, must be identical for everyone)
+!data/data_v1.npz
+!data/data_v1_truth.npz
+!data/fund_attributes.csv
 
 # OS / editor
 .DS_Store
