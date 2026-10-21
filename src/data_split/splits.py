@@ -163,6 +163,12 @@ def make_cold_flags(
     cold_flags[selected] = True
     return cold_flags
 
+    # Popularity terciles over funds that have any interaction at all.
+    live = pop > 0
+    edges = np.quantile(pop[live], [1 / 3, 2 / 3])
+    strat = np.digitize(pop, edges)                       # 0, 1, 2
+    if fund_risk is not None:
+        strat = strat * 10 + np.asarray(fund_risk)        # risk x popularity cells
 
 def _holdout_counts(n_items, val_frac, test_frac, rounding="floor"):
     """Compute warm-item holdout counts while preserving training history."""

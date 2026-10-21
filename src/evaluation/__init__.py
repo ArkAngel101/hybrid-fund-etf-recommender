@@ -33,6 +33,8 @@ from .runner import (
     results_table,
     run_configs,
     sample_test_users,
+    save_breakdown,
+    save_table,
 )
 
 __all__ = [
@@ -41,5 +43,5 @@ __all__ = [
     "novelty", "precision_at_k", "recall_at_k", "top_k",
     "plot_by_activity", "plot_config_comparison", "plot_sweeps", "plot_tradeoff",
     "DEFAULT_SAMPLE", "evaluate_one", "popularity_reference", "random_reference",
-    "results_table", "run_configs", "sample_test_users",
+    "results_table", "run_configs", "sample_test_users", "save_breakdown", "save_table",
 ]

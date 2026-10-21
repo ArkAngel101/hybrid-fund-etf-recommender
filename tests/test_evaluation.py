@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from evaluation import (  # noqa: E402
     catalog_coverage,
+    evaluate_one,
     cold_fund_recall,
     intra_list_diversity,
     ndcg_at_k,
@@ -145,6 +146,39 @@ got_pad = top_k(np.array([[0.9, 0.8, 0.7]]), ALL_HELD, k=3)
 check("top_k pads with -1, real fund first", got_pad[0, 0], 2)
 check("top_k pads with -1, slot 2 empty", got_pad[0, 1], -1)
 check("top_k pads with -1, slot 3 empty", got_pad[0, 2], -1)
+
+# The suitability mask must follow the user sample. Found by Bijay on 21 Oct: run_configs
+# used to pass a full-size `allowed` straight through, and evaluate_one then sliced it by
+# batch position against an already-sampled score matrix. With 2,000 sampled users and a
+# batch of 500 the shapes agree, so nothing raises — every user is simply scored against a
+# different user's eligible funds. Below, the sampled users are the ones allowed fund 1, and
+# fund 1 is the relevant one, so the answer is 1.0; before the fix it came out 0.0.
+N_U, N_F, BATCH = 1000, 2, 500
+MASK_TRAIN = np.zeros((N_U, N_F), dtype=np.float32)
+MASK_TEST = np.zeros((N_U, N_F), dtype=np.float32)
+MASK_TEST[:, 1] = 1.0
+MASK_ALLOWED = np.zeros((N_U, N_F), dtype=bool)
+MASK_ALLOWED[:BATCH, 0] = True        # first half may only be shown fund 0
+MASK_ALLOWED[BATCH:, 1] = True        # second half may only be shown fund 1
+MASK_SCORES = np.ones((N_U, N_F), dtype=np.float32)
+MASK_IDX = np.arange(BATCH, N_U)      # evaluate the second half only
+_r = run_configs({"X": MASK_SCORES}, MASK_TRAIN, MASK_TEST, np.zeros(N_F, bool),
+                 MASK_IDX, k=1, allowed=MASK_ALLOWED, batch_size=BATCH)
+check("allowed follows the user sample", _r["rows"][0]["Precision@1"], 1.0)
+
+# A 1-D mask is a property of funds, not users, so it needs no slicing.
+_r1 = run_configs({"X": MASK_SCORES}, MASK_TRAIN, MASK_TEST, np.zeros(N_F, bool),
+                  MASK_IDX, k=1, allowed=np.array([False, True]), batch_size=BATCH)
+check("1-D allowed needs no slicing", _r1["rows"][0]["Precision@1"], 1.0)
+
+# evaluate_one refuses a per-user mask that does not match its own user count, so the same
+# mistake cannot be made by calling it directly.
+try:
+    evaluate_one("X", MASK_SCORES[MASK_IDX], MASK_TRAIN[MASK_IDX], MASK_TEST[MASK_IDX],
+                 k=1, allowed=MASK_ALLOWED, batch_size=BATCH)
+    check("evaluate_one rejects unsliced mask", 0.0, 1.0)
+except ValueError:
+    check("evaluate_one rejects unsliced mask", 1.0, 1.0)
 
 # run_configs must refuse a score matrix of the wrong shape rather than broadcast it.
 try:
