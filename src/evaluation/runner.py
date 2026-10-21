@@ -1,5 +1,11 @@
 """Experiment runner for Configurations A-E (owner: Jiahe)."""
+import io
+from pathlib import Path
+
 import numpy as np
+
+#: Tables land here; figures land in the sibling directory via plots.py.
+TABLEDIR = Path(__file__).resolve().parents[2] / "results" / "tables"
 
 from .metrics import (
     catalog_coverage,
@@ -108,16 +114,36 @@ def random_reference(shape, seed=0):
 
 
 def popularity_reference(R_train):
-    """Recommend what most users interacted with. The other reference point.
+    """Recommend what most users interacted with. A sanity reference, not Config A.
 
-    Config A is this. Kept here too so a sweep can call it without importing from
-    another member's module.
+    **Config A is `src/features/popularity.popularity_scores`, which is Khushi's.** Build the
+    results table from that one. This exists so a sweep or a smoke test can get a popularity
+    floor without reaching into another member's module, and because a config that scores
+    below this one is broken rather than merely weak.
+
+    Counting users is deliberate and matches how relevance is defined here: every metric
+    treats a held-out interaction as relevant when `R_test > 0`, whatever its weight, so a
+    baseline ranked by summed signal strength would optimise for something the metrics do
+    not reward. Measured on the TEMP split the two agree anyway — Precision@10 of 0.0327
+    against 0.0329, a gap about two percent of the 2SE band, with identical top-20 funds —
+    because the weighted-to-count ratio per fund stays between 1.81 and 2.43 and a monotone
+    rescale cannot reorder anything. If relevance ever becomes threshold-based, the summed
+    version is the matching choice and `popularity_scores(..., weighted=True)` already has it.
     """
     return np.tile((R_train > 0).sum(axis=0).astype(float), (R_train.shape[0], 1))
 
 
-def results_table(result, drop_private=True):
-    """Format run_configs output as plain text. No pandas — numpy and matplotlib only."""
+def results_table(result, drop_private=True, save_as=None):
+    """Format run_configs output as plain text. No pandas — numpy and matplotlib only.
+
+    `save_as` also writes a CSV to `results/tables/`, which is what the report and slides
+    should quote from. Printing alone is not enough: a number read off a console that has
+    since scrolled away cannot be traced back to the run that produced it.
+
+    The CSV keeps the private columns (`_users_scored`, `_users_with_cold`) even though the
+    printed table hides them. Those counts are what tell a reader whether a recall figure
+    was averaged over two thousand users or over ninety.
+    """
     rows = result["rows"]
     if not rows:
         return ""
@@ -130,4 +156,39 @@ def results_table(result, drop_private=True):
     out.append(f"\nn_users = {result['n_users']}, k = {result['k']}")
     text = "\n".join(out)
     print(text)
+    if save_as:
+        save_table(result, save_as)
     return text
+
+
+def save_table(result, name):
+    """Write a run_configs result to `results/tables/<name>` as CSV. Returns the path."""
+    TABLEDIR.mkdir(parents=True, exist_ok=True)
+    rows = result["rows"]
+    cols = [c for c in rows[0] if c != "config"]
+    path = TABLEDIR / name
+    with io.open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(f"# n_users={result['n_users']} k={result['k']}\n")
+        fh.write("config," + ",".join(cols) + "\n")
+        for r in rows:
+            vals = []
+            for c in cols:
+                v = r.get(c, float("nan"))
+                vals.append(str(int(v)) if c.startswith("_") else f"{v:.6f}")
+            fh.write(f"\"{r['config']}\"," + ",".join(vals) + "\n")
+    print(f"saved {path}")
+    return path
+
+
+def save_breakdown(rows, name):
+    """Write a by_activity_level breakdown to `results/tables/<name>` as CSV."""
+    TABLEDIR.mkdir(parents=True, exist_ok=True)
+    cols = list(rows[0])
+    path = TABLEDIR / name
+    with io.open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(",".join(cols) + "\n")
+        for r in rows:
+            fh.write(",".join(
+                str(r[c]) if c in ("bin", "n_users") else f"{r[c]:.6f}" for c in cols) + "\n")
+    print(f"saved {path}")
+    return path
