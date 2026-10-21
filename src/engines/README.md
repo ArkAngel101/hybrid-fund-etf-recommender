@@ -12,7 +12,6 @@ CF engine, CBF engine, hybrid logic, suitability filter, tuning.
 | `hybrid.py` | `hybrid_scores`: switch to CBF for cold users/funds, else cascade CF candidates re-ranked by CBF (`cbf_weight` blend) |
 | `suitability.py` | `top_k`: mask held funds, hard risk filter, batched top-K |
 | `tuning.py` | `tune`: k, shrinkage, `min_interactions`, `cbf_weight` on **validation only**, with a cold-start floor (see below); small NDCG/precision/recall/cold-recall helpers |
-| `dev_data_ml100k.py` | **Temporary** adapter: ml-100k → contract arrays (see `docs/dev_data_ml100k.md`) |
 
 Configs: B = `item_similarity(adjusted=False)` + `item_cf_scores`; C = `item_similarity(adjusted=True, shrinkage)` + `item_cf_scores(fund_weights=iuf_weights(R_train))`; D = `cbf_scores(user_profiles(...), F)`; E = `hybrid_scores(...)` then `top_k(..., apply_suitability=True)`.
 
@@ -23,4 +22,4 @@ Design notes
 - Tuning keeps the hybrid cold-start-capable: it maximizes NDCG@10 among settings whose cold-fund recall@10 is at least `cold_recall_floor` (default 0.5) × the CBF-only cold-fund recall, all on validation. If no setting reaches the floor it returns the highest cold recall and sets `floor_met=False`. `cold_recall_floor=None` turns this off.
 - Hybrid `cbf_weight=1` is the pure "re-rank CF candidates by CBF" design; lower values keep CF signal when fund features are weak.
 
-Run: `python tests/test_engines.py` (unit tests) and `python scripts/run_engines_dev.py` (end-to-end on ml-100k, validation only).
+Run: `python tests/test_engines.py` (unit tests).
