@@ -17,13 +17,15 @@ from .cf import item_cf_scores, item_similarity, iuf_weights
 from .hybrid import hybrid_scores
 
 DEFAULTS = {"k": 50, "shrinkage": 50, "min_interactions": 5, "cbf_weight": 0.5,
-            "n_candidates": 100, "decay": 0.9, "hybrid_cf": "C"}
+            "n_candidates": 100, "decay": 0.9, "hybrid_cf": "C", "center": "all"}
 
 
 def build_scores(config, R_train, F=None, cold_flags=None, params=None, recency=None):
     """Score matrix for config B, C, D or E. `params` overrides DEFAULTS.
 
     hybrid_cf ("B" or "C") picks which CF scores feed the hybrid in config E.
+    center ("all" or "observed") is the adjusted-cosine centering used by config C; "observed" is
+    the textbook version kept for the comparison in the report.
     """
     p = {**DEFAULTS, **(params or {})}
     R = np.asarray(R_train, dtype=np.float32)
@@ -45,7 +47,7 @@ def _cf(config, R, p):
     if config == "B":
         return item_cf_scores(R, item_similarity(R, adjusted=False), k=p["k"])
     if config == "C":
-        return item_cf_scores(R, item_similarity(R, adjusted=True, shrinkage=p["shrinkage"]),
+        return item_cf_scores(R, item_similarity(R, adjusted=True, shrinkage=p["shrinkage"], center=p["center"]),
                               k=p["k"], fund_weights=iuf_weights(R))
     raise ValueError(f"unknown CF config {config!r}; expected B or C")
 
