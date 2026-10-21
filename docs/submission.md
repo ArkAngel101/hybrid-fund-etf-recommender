@@ -1,0 +1,47 @@
+# Submission guide (Canvas)
+
+The instructor grades **links, not uploaded files**: "Uploading the code file or any formal report as a file ... will not be
+accepted." Submit a text entry (or a PDF whose text carries clickable links) containing the report text and working links.
+
+## What to submit
+
+| Item | Where it is | What goes in Canvas |
+|---|---|---|
+| Report, 800 to 1,000 words | `report/full_report.md` (body 923 words, references excluded) | Paste the text into the submission box |
+| Notebook (.ipynb) | `notebooks/hybrid_fund_recommender.ipynb` | A **Google Colab link** (see below) |
+| Slides, 10 to 12 | `slides/hybrid_fund_recommender.pptx` (12 slides) | A **Google Drive / Slides link** |
+
+## Make the Colab link (the notebook is self-contained, so this is all that is needed)
+
+The repository is private, so Colab cannot open it from GitHub. Use Google Drive:
+
+1. Upload `notebooks/hybrid_fund_recommender.ipynb` to Google Drive.
+2. Right-click it, **Open with**, **Google Colaboratory**.
+3. In Colab choose **Runtime, Run all**, wait about 3 minutes, and confirm the last cell prints the failure-mode audit with no errors.
+   (The notebook already contains saved outputs, so the instructor sees results immediately; running it also proves it works.)
+4. **Share**, set General access to **Anyone with the link**, role **Viewer** (or Commenter), and copy the link.
+
+## Make the slides link
+
+Upload `slides/hybrid_fund_recommender.pptx` to Google Drive, **Share**, **Anyone with the link**, **Viewer**, copy the link.
+(Optional: right-click, **Open with Google Slides**, then **File, Download, PDF** for a PDF copy.)
+
+## Test the click-ability before submitting
+
+* Open each link in a **private/incognito window** where you are not signed in to your account. If it asks you to sign in or
+  to request access, the sharing setting is wrong.
+* Open the Colab link and check that the outputs are visible without running anything.
+* Paste the text into the Canvas box, use **Preview**, and click each link once from the preview.
+
+## Text to paste (replace the two links)
+
+```
+A Hybrid Mutual Fund and ETF Recommender for a Retail Brokerage App
+AAI 6650 Recommender Systems, Midterm Group Project, Group A
+Khushi Asopa, Bijay Kumar Chhetri, Guanglei Han, Jiahe Cao
+
+Notebook (Google Colab, Runtime > Run all):  <PASTE COLAB LINK>
+Slides (12):                                  <PASTE SLIDES LINK>
+
+<paste the body of report/full_report.md here, then the References section>
+```

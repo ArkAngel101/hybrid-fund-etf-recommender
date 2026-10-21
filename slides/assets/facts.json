@@ -1,0 +1,8 @@
+{
+ "nn_category_match": 0.43666666666666665,
+ "nn_category_chance": 0.05221666666666666,
+ "F_dim": 35,
+ "density": 0.018154833333333332,
+ "index_share": 0.26143634844715363,
+ "pop_count_vs_weighted_spearman": 0.9983583287731354
+}
