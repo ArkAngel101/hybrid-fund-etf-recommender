@@ -1,0 +1,41 @@
+============================================================================================
+Popularity bias  —  PRESENT
+============================================================================================
+  - A popularity earns Precision@10 0.0298 from 2.7% of the catalogue.
+  - Its novelty is 3.14 bits against 7.24 for random — it recommends items the population
+    already holds.
+  - Plain CF (B item-CF cosine) widens reach to 87.2% while precision moves 0.0298 ->
+    0.0333.
+
+============================================================================================
+Sparsity  —  PRESENT
+============================================================================================
+  - C item-CF IUF adj climbs 0.0209 -> 0.0523 from the least to the most active stratum (2-6
+    vs 8-11 interactions).
+  - The baseline moves 0.0194 -> 0.0397 over the same strata, so the gradient belongs to the
+    collaborative signal, not to the users.
+  - Ratio high/low = 2.50. A flat profile would have said the limit is the signal itself,
+    where a gradient says more history would help.
+
+============================================================================================
+Cold start  —  PRESENT
+============================================================================================
+  - Exactly 0.0000 for A popularity, B item-CF cosine, C item-CF IUF adj — structural, not a
+    tuning failure: a fund with no training interactions has no neighbours, so item-based CF
+    has no mechanism to rank it at all.
+  - D CBF only reaches 0.0873, because content features exist for a fund before anyone holds
+    it.
+  - E hybrid reaches 0.0445 — the switch to content for cold funds is what buys that, and it
+    is the clearest thing the hybrid adds.
+  - Averaged over the 922 of 2000 sampled investors who actually have a cold fund held out —
+    quote that count beside the metric.
+
+============================================================================================
+Over-specialization  —  PRESENT
+============================================================================================
+  - D CBF only has intra-list diversity 0.079 — the ten funds in a list are near-identical,
+    even though it touches 96.5% of the catalogue. Wide across users, narrow within one.
+  - Coverage alone cannot see this: it is a property of all the lists together, where ILD is
+    a property of one list.
+  - E hybrid lifts it to 0.340 at 87.7% coverage, so the hybrid dilutes the content signal
+    rather than inheriting it whole.

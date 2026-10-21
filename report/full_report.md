@@ -7,18 +7,7 @@ Khushi Asopa · Bijay Kumar Chhetri · Guanglei Han · Jiahe Cao
 
 ## Problem Framing
 
-A retail brokerage wants to suggest mutual funds and ETFs to investors who already hold a
-portfolio. The domain differs from the familiar ratings setting in three ways that change the
-design rather than decorate it. Feedback is implicit: an investor never rates a fund, and we
-observe only holdings, purchases and watchlist adds, which we weight 1.0, 0.7 and 0.4. The
-catalogue is long-tailed, with 22 index funds carrying 26 percent of all interactions. And a
-recommendation here is regulated advice, so a fund whose risk exceeds the investor's profile
-must not be shown at all, however well it scores.
-
-We evaluate on a shared synthetic dataset of 10,000 investors and 600 funds generated with
-seed 42, with five latent risk clusters, noisy fund attributes and 60 cold-start funds. Because
-we control the generator, the true cluster structure is known and held in a separate file used
-only for checking, never as model input.
+Retail investors face a large catalog of mutual funds and ETFs while most users interact with only a small fraction of available products. The recommendation task therefore uses implicit feedback rather than explicit ratings and is evaluated as a top-N ranking problem instead of a rating-prediction problem (Hu et al., 2008; Herlocker et al., 2004). The design must also address long-tail popularity, sparse user histories, and cold-start funds. Content-based features can score new funds before sufficient collaborative evidence exists, while collaborative filtering can capture behavioral relationships that fund attributes alone miss (Burke, 2002). Because investment products differ in risk, the system also applies a suitability constraint so recommendations do not rely only on behavioral similarity. Finally, coverage and novelty are evaluated alongside ranking accuracy to detect popularity concentration and over-specialization. Because the project uses synthetic data with known latent structure, its findings demonstrate algorithm behavior under controlled conditions rather than real-market investment performance.
 
 ## System Design Justification
 
@@ -44,53 +33,49 @@ which is the wrong behaviour for a constraint that exists for regulatory reasons
 
 ## Evaluation Results
 
-All configurations were scored on one split of `data_v1`, a per-user holdout using floor with
+All configurations were scored on one split of `data_v1`: a per-user holdout using floor with
 at least one held-out interaction in each of validation and test, 60 cold funds stratified by
-risk and popularity tercile, seed 42 throughout. Metrics are computed on a fixed sample of
-2,000 test users at k equals 10. Tuning used validation only; the test set was read once.
+risk level and popularity tercile, seed 42 throughout. Metrics come from a fixed sample of
+2,000 test investors at k equals 10. Tuning used validation only; the test set was read once.
 
 Config C, item-based collaborative filtering with IUF-weighted adjusted cosine, reached the
-highest Precision@10 at 0.0294, against 0.0236 for the popularity baseline and 0.0035 for
-random. The same ordering holds on Recall@10 and NDCG@10. It should be read carefully: the
-2SE band on these precision figures is roughly 0.0075, so A, B, C and E are not separable on
-accuracy alone, and the honest statement is that personalisation did not beat a popularity
-baseline by a margin this sample can resolve.
+highest Precision@10 at 0.0372, against 0.0299 for the popularity baseline and 0.0035 for
+random, and the same ordering holds on Recall@10 and NDCG@10. That result has to be read
+carefully. The 2SE band on these precision figures is roughly 0.0085 and C's lead over the
+baseline is 0.0073, so A, B, C and E are not separable on accuracy, and the honest statement
+is that personalisation did not beat popularity by a margin this sample can resolve.
 
-What does separate them is reach. The baseline achieves its accuracy while touching 2.5
-percent of the catalogue; C reaches 62.7 percent and the hybrid 91.8 percent at the same
-accuracy. Cold-start recall is the sharper division still: every collaborative configuration
-scores exactly zero, because a fund with no training interactions has no neighbours, while
-content-based filtering reaches 0.0469 and the hybrid 0.0317. Adding the suitability filter
-raises the hybrid's cold-start recall to 0.0527, since filtering out unsuitable popular funds
-leaves room for suitable unknown ones.
+What does separate them is reach. The baseline earns its accuracy while touching 2.7 percent
+of the catalogue; the hybrid reaches 87.7 percent at the same accuracy, a thirty-threefold
+difference in how much of the product range is ever recommended. Cold-start recall divides
+them more sharply still: every collaborative configuration scores exactly zero, because a fund
+with no training interactions has no neighbours to be reached through, while content-based
+filtering reaches 0.0873 and the hybrid 0.0445. Switching the suitability filter on lifts the
+hybrid to 0.0618, since masking unsuitable popular funds leaves room for suitable unknown ones.
 
-Stratifying by activity shows the sparsity mechanism directly. The baseline is nearly flat
-across activity levels, 0.0212 to 0.0254, while collaborative accuracy climbs from 0.0194 to
-0.0363. Sweeps on validation confirm the trade is structural rather than a lucky parameter:
-raising neighbourhood size from 20 to 100 lifts precision from 0.0274 to 0.0292 while coverage
-falls from 0.768 to 0.640.
+Stratifying by activity exposes the sparsity mechanism. The baseline rises only 0.0194 to
+0.0397 across activity levels while collaborative accuracy climbs 0.0209 to 0.0523, so the
+gradient belongs to the collaborative signal rather than to the investors.
 
 ## Limitation Analysis
 
 Four failure modes are visible in the table. Popularity bias is the clearest: configuration A
-earns competitive accuracy from 2.5 percent of the catalogue, which is what makes accuracy
+earns competitive accuracy from 2.7 percent of the catalogue, which is what makes accuracy
 alone an inadequate report. Sparsity appears in the activity breakdown, where collaborative
 accuracy depends on interaction count and the baseline does not. Cold start is structural, not
 tunable — the zero is exact for every collaborative configuration. Over-specialisation shows in
-intra-list diversity, where content-based filtering returns 0.0735 against 0.5699 for the
+intra-list diversity, where content-based filtering returns 0.079 against 0.592 for the
 baseline, meaning its ten suggestions are near-duplicates of each other.
 
 The sweep on the hybrid's switching threshold exposes a tension we did not resolve. Precision
-falls from 0.0323 to 0.0203 as the threshold rises from 3 to 9, while cold-start recall stays
-near 0.052, so the content-based path buys coverage at a real accuracy cost and the best
+falls from 0.0334 to 0.0209 as the threshold rises from 3 to 9, while cold-start recall climbs
+from 0.0756 to 0.0914, so the content-based path buys coverage at a real accuracy cost and the best
 setting depends on which the business wants.
 
 Two limits are ours rather than the methods'. The data is synthetic, so absolute values
 describe our generator and only the relative ordering should travel. And every number comes
 from a single split at one seed; the 2SE bands are reported for that reason, and differences
-smaller than roughly 0.0075 in precision should be treated as unresolved rather than real.
-
----
+smaller than roughly 0.0085 in precision should be treated as unresolved rather than real.
 
 ## References
 
