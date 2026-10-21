@@ -1,5 +1,7 @@
 # Dev data: MovieLens 100k (temporary stand-in)
 
+> **Update:** the synthetic fund dataset now exists as `data/data_v1.npz` (see `data/README.md`). ml-100k remains only as an optional cross-check.
+
 The project needs a synthetic fund dataset (10,000 users × 600 funds, risk clusters, cold-start funds, ground truth). That data does not exist yet, and ml-100k (from the course) is the wrong domain and shape. Bijay's engines are developed against ml-100k **only so the code can run and be tested**. Numbers from it say nothing about the final results.
 
 ## How ml-100k is mapped (`src/engines/dev_data_ml100k.py`)
