@@ -69,7 +69,9 @@ def main():
 
     p = {k: best[k] for k in ("k", "shrinkage", "min_interactions", "cbf_weight")}
     mats = {"A": popularity_scores(Rtr), "B": build_scores("B", Rtr, params=p),
-            "C": build_scores("C", Rtr, params=p), "D": build_scores("D", Rtr, F=F, params=p),
+            "C": build_scores("C", Rtr, params=p),
+            "C_obs": build_scores("C", Rtr, params={**p, "center": "observed"}),   # textbook centering, comparison only
+            "D": build_scores("D", Rtr, F=F, params=p),
             "E": build_scores("E", Rtr, F=F, cold_flags=cold, params=p)}
     idx = sample_test_users(R.shape[0], 2000, seed=SAMPLE_SEED)
     print(f"\n== validation, {len(idx)} users (seed {SAMPLE_SEED}), no suitability filter ==")
