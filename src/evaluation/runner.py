@@ -45,11 +45,20 @@ def evaluate_one(name, scores, R_train, R_heldout, cold_flags=None, F=None,
     n_users x n_funds. At 10,000 x 600 the whole thing fits anyway, but the sweeps call
     this dozens of times and Colab kernels die quietly rather than loudly.
     """
-    idx = np.arange(scores.shape[0])
+    n = scores.shape[0]
+    if allowed is not None and np.ndim(allowed) == 2 and allowed.shape[0] != n:
+        # Caller handed a full-size mask with a sampled score matrix. Batching would line
+        # the two up by position, the shapes would agree, and every user would be scored
+        # against a different user's eligible funds — with no error. Refuse instead.
+        raise ValueError(
+            f"allowed has {allowed.shape[0]} rows but there are {n} users here. "
+            "A per-user mask must be sliced the same way the scores were: pass "
+            "allowed[user_idx], not the full mask."
+        )
     chunks = [top_k(scores[i:i + batch_size], R_train[i:i + batch_size], k=k,
-                    allowed=allowed if allowed is None or allowed.ndim == 1
+                    allowed=allowed if allowed is None or np.ndim(allowed) == 1
                     else allowed[i:i + batch_size])
-              for i in range(0, len(idx), batch_size)]
+              for i in range(0, n, batch_size)]
     topk = np.vstack(chunks)
 
     rec, n_rec = recall_at_k(topk, R_heldout, k=k)
@@ -86,9 +95,14 @@ def run_configs(score_matrices, R_train, R_test, cold_flags, user_idx,
     `allowed` is the suitability filter, applied identically to every config so the filter
     is not silently part of what the comparison attributes to config E. If E is supposed to
     be the only one filtered, call this twice and say so in the table.
+
+    Pass `allowed` at **full** size, (n_users, n_funds) or (n_funds,). It is sliced by
+    `user_idx` here, exactly like the scores and the splits. Slicing it yourself as well
+    would sample the sample.
     """
     tr = R_train[user_idx]
     te = R_test[user_idx]
+    al = allowed[user_idx] if (allowed is not None and np.ndim(allowed) == 2) else allowed
     rows = []
     for name in sorted(score_matrices):
         s = score_matrices[name]
@@ -99,7 +113,7 @@ def run_configs(score_matrices, R_train, R_test, cold_flags, user_idx,
             )
         rows.append(evaluate_one(
             name, s[user_idx], tr, te, cold_flags=cold_flags, F=F, k=k,
-            allowed=allowed, batch_size=batch_size,
+            allowed=al, batch_size=batch_size,
         ))
     return {"rows": rows, "n_users": int(len(user_idx)), "k": k}
 
