@@ -47,7 +47,7 @@ def by_activity_level(score_matrices, R_train, R_test, bins, k=10, user_idx=None
 
 
 def sweep(param_name, values, build_scores_fn, R_train, R_val, cold_flags,
-          F=None, k=10, user_idx=None, batch_size=500):
+          F=None, k=10, user_idx=None, batch_size=500, allowed=None):
     """Sensitivity sweep over k or switching threshold (on validation).
 
     build_scores_fn(value) -> score matrix of R_train's shape.
@@ -56,6 +56,10 @@ def sweep(param_name, values, build_scores_fn, R_train, R_val, cold_flags,
     parameter with the answer in hand, and the reported number stops being an estimate of
     anything.
 
+    `allowed` is the suitability filter, full size as in run_configs; sliced here. Pass it
+    whenever the configuration being swept is one that runs filtered, or the sweep tunes a
+    parameter under conditions the final table will not reproduce.
+
     What the sweep is for is not finding the best value — it is showing whether the
     conclusion survives the neighbourhood. A metric that swings wildly across the grid is
     a result about one lucky parameter, and the report should say so.
@@ -63,11 +67,13 @@ def sweep(param_name, values, build_scores_fn, R_train, R_val, cold_flags,
     if user_idx is None:
         user_idx = np.arange(R_train.shape[0])
     tr, va = R_train[user_idx], R_val[user_idx]
+    al = allowed[user_idx] if (allowed is not None and np.ndim(allowed) == 2) else allowed
     out = []
     for v in values:
         s = build_scores_fn(v)
         row = evaluate_one(f"{param_name}={v}", s[user_idx], tr, va,
-                           cold_flags=cold_flags, F=F, k=k, batch_size=batch_size)
+                           cold_flags=cold_flags, F=F, k=k, batch_size=batch_size,
+                           allowed=al)
         row[param_name] = v
         out.append(row)
     return {"param": param_name, "rows": out, "n_users": int(len(user_idx)), "k": k}
