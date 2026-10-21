@@ -2,13 +2,8 @@
 
 Numbering follows `slides/README.md`: 8 Evaluation setup, 9 Results, 12 Conclusion.
 
-⚠ **Every number on these slides is from the MovieLens prototype**
-(`notebooks/evaluation_prototype_ml100k.executed.ipynb`), and the engines behind them are
-placeholders, not Bijay's. Two things have to land before this deck is real: the dataset
-question in `docs/dataset_decision.md`, and the actual score matrices. The **structure** of
-all three slides survives either answer; the numbers do not.
-
-Do not bake numbers into images yet.
+**Numbers are placeholders (`TBD`) until the data_v1 run exists.** The structure and speaker notes
+below are final; fill the tables from the run and do not bake numbers into images before then.
 
 ---
 
@@ -27,7 +22,7 @@ Do not bake numbers into images yet.
 | dimension | metrics |
 |---|---|
 | relevance | Precision@10, Recall@10, NDCG@10 |
-| reach | catalog coverage, cold-item recall |
+| reach | catalog coverage, cold-fund recall |
 | diversity | novelty, intra-list diversity |
 
 - **Two references, not configurations:** random, and "recommend what most people picked"
@@ -36,8 +31,8 @@ Do not bake numbers into images yet.
 > threshold, the same k and the same users. Change any one of them and the table on the next
 > slide stops being comparable, and nothing in the numbers would tell you.
 >
-> The two references are there so the absolute values mean something. Without them, 0.15 is
-> a number that could be excellent or terrible.
+> The two references are there so the absolute values mean something. Without them, a
+> precision value could be excellent or terrible.
 
 ---
 
@@ -45,30 +40,27 @@ Do not bake numbers into images yet.
 
 **Title:** Five configurations, one split
 
-| config | Precision@10 | Coverage | Novelty | ILD@10 |
-|---|---|---|---|---|
-| A popularity | 0.0735 | 0.05 | 1.45 | 0.68 |
-| **B item CF, plain cosine** | **0.1527** | 0.29 | 2.26 | 0.70 |
-| C item CF, IUF adjusted cosine | 0.0783 | 0.57 | 4.55 | 0.71 |
-| D CBF only | 0.0102 | 0.46 | 5.58 | **0.10** |
-| E hybrid | 0.0690 | **0.60** | 4.82 | 0.43 |
-| *— random* | *0.0029* | *1.00* | *5.70* | *0.77* |
+| config | Precision@10 | Coverage | Novelty | ILD@10 | Cold-fund recall |
+|---|---|---|---|---|---|
+| A popularity | TBD | TBD | TBD | TBD | TBD |
+| B item CF, plain cosine | TBD | TBD | TBD | TBD | TBD |
+| C item CF, IUF adjusted cosine | TBD | TBD | TBD | TBD | TBD |
+| D CBF only | TBD | TBD | TBD | TBD | TBD |
+| E hybrid + suitability | TBD | TBD | TBD | TBD | TBD |
+| *— random* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* |
 
-Three readings, one line each on the slide:
+Three readings, one line each on the slide (write them from the run, not before):
 
-1. **B wins on accuracy** — 0.1527, more than twice the popularity baseline
-2. **C buys reach with accuracy** — down-weighting popular items halves precision, but
-   coverage roughly doubles (0.29 → 0.57) and novelty doubles (2.26 → 4.55)
-3. **D's ILD of 0.10 is the ceiling of the features** — when the item representation cannot
-   separate items of the same kind, no user profile can rank between them
+1. Which configuration wins on accuracy, and by how much over the popularity baseline
+2. What the similarity design choice (B vs C) buys or costs in reach and novelty
+3. What the feature representation caps (D's ILD), and what the hybrid recovers on cold funds
 
-> **Speaker note.** Not a leaderboard. B wins on accuracy, E on reach, C sits between them.
-> Which is "best" depends on what the product is for, and that is the trade-off discussion
-> the rubric asks for.
+> **Speaker note.** Not a leaderboard. Which configuration is "best" depends on what the product
+> is for, and that is the trade-off discussion the rubric asks for.
 >
-> If we reported only precision, C would read as a regression. With coverage and novelty
-> beside it, C is a deliberate purchase. That is the argument for reporting all three
-> dimensions, and it is worth saying out loud.
+> If we reported only precision, a configuration that gives up accuracy for reach would read as a
+> regression. With coverage and novelty beside it, it is a deliberate purchase. That is the
+> argument for reporting all three dimensions, and it is worth saying out loud.
 
 ---
 
@@ -78,29 +70,25 @@ Three readings, one line each on the slide:
 
 **Establishes**
 
-- The three dimensions move against each other, and the size of the trade is measurable —
-  not a hedge, a number
-- The best accuracy came from the *simplest* similarity. The more sophisticated one was
-  better on reach. Sophistication bought something, just not the thing it is usually sold on
+- Whether the three dimensions move against each other, and the size of the trade, as a number
+  rather than a hedge
+- Which similarity and which hybrid weighting held up across the sensitivity sweep
 - Every claim is reproducible: one split, one seed, one sample size, all recorded
 
 **Does not establish**
 
-- Anything about a dimension the data cannot express. Where the dataset leaves a dimension
-  unmeasurable, we report it as unmeasured and say why, rather than printing a zero that
-  looks like a finding
-- Anything about live behaviour. These are offline metrics on held-out history, and a
-  held-out interaction is a weak proxy for a decision someone would actually make
+- Anything about a dimension the data cannot express. Where a dimension is unmeasurable, we
+  report it as unmeasured and say why, rather than printing a zero that looks like a finding
+- Anything about live behaviour or real markets. The data is synthetic and the metrics are
+  offline, on held-out history
 
 > **Speaker note.** Close on the second list. The easiest way to lose credibility in a
 > results talk is to claim the metric covers something it does not, and an evaluator who
 > names its own blind spots is a stronger argument than one that reports six confident
 > numbers.
 >
-> If asked how we know the implementation is right: the framework caught a bug in our own
-> prototype. Two ways of aggregating neighbour scores in item-based CF differ by a factor of
-> fifty in Precision@10, and only one of them is right for ranking. That comparison is in the
-> notebook, sections 6 and 7.
+> If asked how we know the implementation is right: the unit tests use hand-computed expected
+> values, and the framework was checked against a known structure (the truth file).
 
 ---
 
@@ -110,14 +98,12 @@ Material that came out of the evaluation but belongs to the failure-mode and lim
 slides, which are Khushi's. Taking it would be reaching into another lane, so it is here
 instead:
 
-- **Popularity bias, quantified.** Config A reaches 0.0735 while touching 5% of the
-  catalogue. High precision with no personalisation at all — the clearest statement of the
-  bias we have.
-- **Representation ceiling.** D's 0.0102 precision and 0.10 ILD are two readings of the same
-  thing, and the second is what makes the first diagnosable.
+- **Popularity bias, quantified.** Config A's accuracy against the share of the catalogue it
+  touches: strong accuracy with no personalisation at all is the clearest statement of the bias.
+- **Representation ceiling.** D's precision and ILD are two readings of the same thing, and the
+  second is what makes the first diagnosable.
 - **Sparsity.** `breakdowns.by_activity_level()` produces precision per activity stratum. CF
   falling off in the low-activity band is sparsity; CF flat and low everywhere is not, and
   more data would not fix it.
-- **Cold start.** Whether this is measurable at all depends on the dataset — on the fund
-  data it should be, with ~60 cold funds; on MovieLens it was not. Check the user count that
+- **Cold start.** With ~60 cold funds it should be measurable. Check the user count that
   `cold_fund_recall()` returns before quoting the value.
