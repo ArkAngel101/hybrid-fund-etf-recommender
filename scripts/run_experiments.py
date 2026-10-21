@@ -129,38 +129,19 @@ for r in sw_w["rows"]:
 save_table(sw_w, "sweep_cbf_weight.csv")
 
 # ---------------------------------------------------------------- paired differences (test, same users)
-from src.evaluation.metrics import top_k as _top_k                    # noqa: E402
+from src.evaluation.paired import paired_bootstrap, per_user_metrics   # noqa: E402
 
-
-def per_user(scores_m, filt):
-    """Per-user Precision@10 and NDCG@10 over users with a held-out item (same users for every config)."""
-    tk = _top_k(scores_m[idx], R_train[idx], k=K, allowed=allowed[idx] if filt else None)
-    rel = R_test[idx] > 0
-    hit = np.where(tk >= 0, rel[np.arange(len(idx))[:, None], np.clip(tk, 0, None)], False)
-    n_rel = rel.sum(axis=1)
-    disc = 1.0 / np.log2(np.arange(2, K + 2))
-    ideal = np.concatenate([[0.0], np.cumsum(disc)])[np.minimum(n_rel, K)]
-    ok = n_rel > 0
-    return (hit.sum(axis=1) / K)[ok], ((hit * disc).sum(axis=1) / np.where(ok, ideal, 1))[ok]
-
-
-rng = np.random.default_rng(SEED)
 pairs = [("C", "A"), ("B", "A"), ("E", "A"), ("E", "C"), ("C", "B")]
 key = {"A": "A popularity", "B": "B item-CF cosine", "C": "C item-CF IUF adj", "E": "E hybrid"}
 rows_pd = []
 print("\n=== paired bootstrap (2,000 resamples of the 2,000 test users), difference in the metric ===")
 for filt in (False, True):
-    pu = {c: per_user(scores[key[c]], filt) for c in "ABCE"}
-    n = len(pu["A"][0])
-    draws = rng.integers(0, n, size=(2000, n))
-    for a, b in pairs:
-        for mi, mname in enumerate(("Precision@10", "NDCG@10")):
-            diff = pu[a][mi] - pu[b][mi]
-            boots = diff[draws].mean(axis=1)
-            lo, hi = np.percentile(boots, [2.5, 97.5])
-            rows_pd.append((("filtered" if filt else "unfiltered"), f"{a} - {b}", mname, diff.mean(), lo, hi))
-            print(f"  {'filtered  ' if filt else 'unfiltered'} {a}-{b}  {mname:<13} {diff.mean():+.4f}  95% CI [{lo:+.4f}, {hi:+.4f}]"
-                  f"  {'excludes 0' if (lo > 0 or hi < 0) else 'includes 0'}")
+    pu = {c: per_user_metrics(scores[key[c]][idx], R_train[idx], R_test[idx], k=K,
+                              allowed=allowed[idx] if filt else None) for c in "ABCE"}
+    for comp, metric, mean, lo, hi, sig in paired_bootstrap(pu, pairs, n_boot=2000, seed=SEED):
+        rows_pd.append((("filtered" if filt else "unfiltered"), comp, metric, mean, lo, hi))
+        print(f"  {'filtered  ' if filt else 'unfiltered'} {comp}  {metric:<13} {mean:+.4f}  95% CI [{lo:+.4f}, {hi:+.4f}]"
+              f"  {'excludes 0' if sig else 'includes 0'}")
 TABLEDIR_ = ROOT / "results" / "tables"
 with open(TABLEDIR_ / "paired_differences.csv", "w") as fh:
     fh.write("setting,comparison,metric,mean_difference,ci95_low,ci95_high\n")
