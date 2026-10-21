@@ -24,8 +24,8 @@ If the data changes, it becomes `data_v2` and everyone is told.
 | `fund_attributes` | 600 rows | dict of arrays | Raw fund details: vehicle, asset class, category, region, expense ratio, risk level, index-fund flag (keys listed in `data/README.md`) | Shared data |
 | `fund_risk` | (600,) | int | Fund risk level 1-5, same scale as `risk_level` (higher = riskier) | Shared data |
 | `risk_level` | (10000,) | int | Risk level of each user, 1 (conservative) to 5 (aggressive) | Shared data |
-| `R_train`, `R_val`, `R_test` | (10000, 600) | float32 | Per-user holdout splits of `R` | Guanglei |
-| `cold_flags` | (600,) | bool | `True` for cold-start funds (no train interactions) | Guanglei |
+| `R_train`, `R_val`, `R_test` | (10000, 600) | float32 | Official per-user holdout splits of `R`; stored in `data/splits_v1.npz` | Guanglei |
+| `cold_flags` | (600,) | bool | `True` for the 60 cold-start funds; stored in `data/splits_v1.npz` | Guanglei |
 | `F` | (600, d) | float32 | Fund feature matrix (encoded + scaled) | Khushi |
 | `scores_*` | (10000, 600) | float32 | Score matrix from any recommender; same shape as `R_train` | Everyone |
 
@@ -35,7 +35,7 @@ Score matrices: higher = more recommended. Engines return scores for **all** fun
 
 - **Rows = users, columns = funds.** Row/column indices are stable across all arrays.
 - **Dtype:** `float32` throughout to keep Colab memory small.
-- **Seed:** data generation uses `SEED = 42` (recorded in `data_v1.npz`). The seed for the splits and for the evaluation sample is still to be agreed; report it with every result.
+- **Seed:** use shared `SEED = 42` (recorded in `data_v1.npz`) for the official split and the fixed evaluation sample; report it with every result.
 - **File naming:** `data/data_v1.npz` (numpy `.npz`; load with `src/data_gen/load_data.py`). Truth file: `data/data_v1_truth.npz`, used only for checking.
 - **Tuning:** `k`, shrinkage and switching threshold use `R_val` only. `R_test` is used once for final results.
 
@@ -50,9 +50,9 @@ Score matrices: higher = more recommended. Engines return scores for **all** fun
 
 ## Open items for the team
 
-- [ ] Seed for the splits and for the ~2,000-user evaluation sample
-- [ ] Per-user holdout: floor or round (with 8-15 funds per user this changes the realized split)
-- [ ] How the ~60 cold-start funds are chosen (uniform vs stratified by risk and popularity; the 22 index funds hold 26% of interactions, so a uniform draw can swing cold-start results)
+- [x] Seed for the splits and the ~2,000-user evaluation sample: `42`
+- [x] Per-user holdout: `floor` for the 20% validation and 20% test targets, while keeping both holdouts non-empty when feasible
+- [x] Cold-start funds: 60 active funds, stratified by `fund_risk × popularity tercile`
 - [ ] Suitability rule and tolerance (`fund_risk <= user_risk + tolerance`; default 0). In data_v1, 73% of picks satisfy it at tolerance 0 and 95% at tolerance 1
 - [ ] Switching threshold search grid and `k` grid
-- [ ] Popularity baseline: count users per fund (current) or sum the weighted signal
+- [x] Popularity baseline: count users per fund
