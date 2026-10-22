@@ -33,14 +33,19 @@ def words(s):
     return len(re.findall(r"\b[\w'’.-]+\b", re.sub(r"[#*`_]", "", s)))
 
 
-parts, total = [], 0
-for head, f in SECTIONS:
-    b = body(f)
-    n = words(b)
-    total += n
-    print(f"  {head:<30} {n:>4} words")
-    parts.append(f"## {head}\n\n{b}")
-doc = f"# {TITLE}\n\n{BYLINE}\n\n---\n\n" + "\n\n".join(parts) + "\n\n---\n\n## References\n\n" + REFERENCES + "\n"
-(R / "full_report.md").write_text(doc)
-print(f"  {'body total (sections only)':<30} {total:>4} words   (target 800-1,000; references excluded)")
-print(f"  with title and byline          {total + words(TITLE) + words(BYLINE):>4} words")
+def main():
+    parts, total = [], 0
+    for head, f in SECTIONS:
+        b = body(f)
+        n = words(b)
+        total += n
+        print(f"  {head:<30} {n:>4} words")
+        parts.append(f"## {head}\n\n{b}")
+    doc = f"# {TITLE}\n\n{BYLINE}\n\n---\n\n" + "\n\n".join(parts) + "\n\n---\n\n## References\n\n" + REFERENCES + "\n"
+    (R / "full_report.md").write_text(doc)
+    print(f"  {'body total (sections only)':<30} {total:>4} words   (target 800-1,000; references excluded)")
+    print(f"  with title and byline          {total + words(TITLE) + words(BYLINE):>4} words")
+
+
+if __name__ == "__main__":
+    main()

@@ -77,7 +77,7 @@ pip install -r requirements.txt
 |---|---|
 | Self-contained Colab notebook, executed (numpy and matplotlib only) | `notebooks/hybrid_fund_recommender.ipynb` |
 | 12-slide deck, 3 per member, native charts, speaker notes | `slides/hybrid_fund_recommender.pptx` |
-| Report, 923 words | `report/full_report.md` (sections in `report/0*.md`) |
+| Report, 902 words of prose, as PDF with figures and table | `report/hybrid_fund_recommender_report.pdf` (text in `report/full_report.md`, sections in `report/0*.md`) |
 | How to submit on Canvas (links, not files) | `docs/submission.md` |
 
 Reproduce the results: `python scripts/tune_on_validation.py`, then `python scripts/run_experiments.py`.

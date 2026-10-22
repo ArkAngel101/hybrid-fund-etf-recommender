@@ -7,9 +7,17 @@ accepted." Submit a text entry (or a PDF whose text carries clickable links) con
 
 | Item | Where it is | What goes in Canvas |
 |---|---|---|
-| Report, 800 to 1,000 words | `report/full_report.md` (body 923 words, references excluded) | Paste the text into the submission box |
+| Report, 800 to 1,000 words | `report/hybrid_fund_recommender_report.pdf` (4 pages: figures, results table, references; 902 words of prose, 962 with headings and captions) | Paste the text from `report/full_report.md` into the submission box, and use the PDF if a file is allowed |
 | Notebook (.ipynb) | `notebooks/hybrid_fund_recommender.ipynb` | A **Google Colab link** (see below) |
 | Slides, 10 to 12 | `slides/hybrid_fund_recommender.pptx` (12 slides) | A **Google Drive / Slides link** |
+
+## Put the links inside the PDF
+
+After you have the two links, rebuild the PDF so they are clickable under the title:
+
+```bash
+python scripts/build_report_pdf.py --colab "<COLAB LINK>" --slides "<SLIDES LINK>"
+```
 
 ## Make the Colab link (the notebook is self-contained, so this is all that is needed)
 
