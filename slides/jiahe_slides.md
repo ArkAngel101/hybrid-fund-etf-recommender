@@ -30,17 +30,17 @@ want to make two claims rather than six.
 
 **The first claim is a negative one.** Configuration C, collaborative filtering with adjusted
 cosine and inverse user frequency, is highest on all three relevance metrics — Precision at
-ten of 0.0294, against 0.0236 for the popularity baseline. But the two-standard-error band on
-these figures is about 0.0075, and that gap is 0.0058. So A, B, C and E are not separable on
+ten of 0.0372, against 0.0299 for the popularity baseline. But the two-standard-error band on
+these figures is about 0.0085, and that gap is 0.0073. So A, B, C and E are not separable on
 accuracy, and I am not going to stand here and tell you personalisation won. On this data,
 with this sample, it did not win by a margin we can resolve.
 
 **The second claim is where the result actually is.** Those configurations are obviously
-different — just not on accuracy. The baseline earns its 0.0236 while touching two and a half
-percent of the catalogue. The hybrid reaches ninety-two percent at the same accuracy. And
+different — just not on accuracy. The baseline earns its 0.0299 while touching under three
+percent of the catalogue. The hybrid reaches eighty-eight percent at the same accuracy. And
 cold-start recall is exactly zero for every collaborative configuration — not small, exactly
 zero, because a fund with no training history has no neighbours. Content-based filtering
-reaches 0.047 there, and the hybrid 0.032. Those are not noise; they are structural.
+reaches 0.087 there, and the hybrid 0.044 — 0.062 once the suitability filter is on. Those are not noise; they are structural.
 
 So the honest summary is: accuracy did not separate our systems, and everything else did.
 
@@ -51,7 +51,7 @@ So the honest summary is: accuracy did not separate our systems, and everything 
 Two short lists to close.
 
 What the evaluation establishes: the three dimensions move against each other and the size of
-the trade is measurable; the hybrid serves ninety-two percent of the catalogue and reaches
+the trade is measurable; the hybrid serves eighty-eight percent of the catalogue and reaches
 cold funds at the baseline's accuracy; and every number is reproducible from one dataset, one
 split, one seed, all recorded.
 
@@ -75,7 +75,7 @@ I will stop there.
 > framework is for.
 
 **"为什么不直接报准确率？"**
-> Because configuration A would then look competitive, and it reaches two and a half percent
+> Because configuration A would then look competitive, and it reaches under three percent
 > of the catalogue. Accuracy alone would have hidden the only difference that matters here.
 
 **"合成数据有什么问题？"**
