@@ -26,9 +26,15 @@ def _by_config(results, k=10):
 
 
 def _pick(rows, *fragments):
-    """First config whose name contains all fragments, case-insensitively. None if absent."""
+    """First config whose name contains all fragments, case-insensitively. None if absent.
+
+    Rows whose name starts with "--" are reference rows (random, textbook centring), not
+    configurations; they are skipped unless the caller asks for one by a fragment such as "random".
+    """
     for name in rows:
         low = name.lower()
+        if name.startswith("--") and not any(f.lower() in ("random", "textbook") for f in fragments):
+            continue
         if all(f.lower() in low for f in fragments):
             return name
     return None
@@ -78,8 +84,13 @@ def audit_failure_modes(results, breakdown=None):
             if A and A in breakdown[0]:
                 a_lo, a_hi = breakdown[0][A], breakdown[-1][A]
                 raw["baseline_low"], raw["baseline_high"] = a_lo, a_hi
-                ev.append(f"The baseline moves {a_lo:.4f} -> {a_hi:.4f} over the same strata, so "
-                          f"the gradient belongs to the collaborative signal, not to the users.")
+                if a_lo > 0 and a_hi / a_lo > 1.3:
+                    ev.append(f"The baseline also moves {a_lo:.4f} -> {a_hi:.4f}, so part of the gradient "
+                              f"belongs to the users (more history is easier for everyone); the advantage of "
+                              f"{cf} over it widens from {lo - a_lo:+.4f} to {hi - a_hi:+.4f}.")
+                else:
+                    ev.append(f"The baseline moves {a_lo:.4f} -> {a_hi:.4f} over the same strata, so "
+                              f"the gradient belongs to the collaborative signal, not to the users.")
             ratio = hi / lo if lo > 0 else float("inf")
             ev.append(f"Ratio high/low = {ratio:.2f}. A flat profile would have said the limit is "
                       f"the signal itself, where a gradient says more history would help.")
@@ -108,8 +119,17 @@ def audit_failure_modes(results, breakdown=None):
             ev.append(f"{D} reaches {rows[D][col]:.4f}, because content features exist for a "
                       f"fund before anyone holds it.")
         if E:
-            ev.append(f"{E} reaches {rows[E][col]:.4f} — the switch to content for cold funds is "
-                      f"what buys that, and it is the clearest thing the hybrid adds.")
+            e_val = rows[E][col]
+            d_val = rows[D][col] if D else None
+            r_val = rows[rnd][col] if rnd else None
+            if d_val and e_val < 0.5 * d_val:
+                ev.append(f"{E} reaches only {e_val:.4f}, against {d_val:.4f} for {D}"
+                          + (f" and {r_val:.4f} for a random list" if r_val is not None else "")
+                          + ": the hybrid routes cold funds to the content path, but at this setting "
+                            "it gives up most of that path's cold-start recall.")
+            else:
+                ev.append(f"{E} reaches {e_val:.4f} — the switch to content for cold funds is "
+                          f"what buys that, and it is the clearest thing the hybrid adds.")
         users = next((rows[nm].get("_users_with_cold") for nm in rows
                       if rows[nm].get("_users_with_cold")), None)
         if users:

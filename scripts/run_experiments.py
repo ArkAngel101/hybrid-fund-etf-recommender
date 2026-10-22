@@ -5,6 +5,7 @@
 Writes results/tables/*.csv and results/figures/*.png. Nothing here touches the truth file.
 R_test is read once, at the end, for the headline table only; the sweeps use R_val.
 """
+import json
 import sys
 import time
 from pathlib import Path
@@ -29,6 +30,12 @@ from evaluation import (activity_bins, by_activity_level, noise_band,  # noqa: E
 K = 10
 N_SAMPLE = 2000
 TOL = 0                      # suitability: fund_risk <= user_risk + tolerance
+
+# Parameters chosen on VALIDATION only by scripts/tune_on_validation.py. Without that file the
+# engine defaults in src/engines/pipeline.py are used, and the table says so.
+_tuned = ROOT / "results" / "tuned_params.json"
+P = json.load(open(_tuned))["params"] if _tuned.exists() else {}
+print(f"engine parameters: {P if P else 'defaults (run scripts/tune_on_validation.py first)'}")
 
 t0 = time.time()
 d = load_data_v1()
@@ -59,13 +66,15 @@ print(f"  suitability at tolerance {TOL}: {allowed.mean():.1%} of (user, fund) p
 t1 = time.time()
 scores = {
     "A popularity":          popularity_scores(R_train),
-    "B item-CF cosine":      build_scores("B", R_train, F=F, cold_flags=cold),
-    "C item-CF IUF adj":     build_scores("C", R_train, F=F, cold_flags=cold),
-    "D CBF only":            build_scores("D", R_train, F=F, cold_flags=cold),
-    "E hybrid":              build_scores("E", R_train, F=F, cold_flags=cold),
+    "B item-CF cosine":      build_scores("B", R_train, F=F, cold_flags=cold, params=P),
+    "C item-CF IUF adj":     build_scores("C", R_train, F=F, cold_flags=cold, params=P),
+    "D CBF only":            build_scores("D", R_train, F=F, cold_flags=cold, params=P),
+    "E hybrid":              build_scores("E", R_train, F=F, cold_flags=cold, params=P),
 }
 print(f"\nscores built in {time.time() - t1:.1f}s")
-refs = {"-- random": random_reference(R.shape, seed=SEED).astype(np.float32)}
+refs = {"-- random": random_reference(R.shape, seed=SEED).astype(np.float32),
+        # comparison only: Config C with the textbook centering (user mean over touched funds only)
+        "-- C textbook centering": build_scores("C", R_train, F=F, cold_flags=cold, params={**P, "center": "observed"})}
 
 idx = sample_test_users(R.shape[0], N_SAMPLE, seed=SEED)
 print(f"evaluation sample: {len(idx)} users, seed {SEED}, k={K}\n")
@@ -92,26 +101,60 @@ save_breakdown(bd, "by_activity.csv")
 
 # ---------------------------------------------------------------- sweeps (validation only)
 print("\n=== sensitivity, validation set ===")
-sw_k = sweep("k", [20, 50, 100], score_builder("C", "k", R_train, F=F, cold_flags=cold),
+sw_k = sweep("k", [20, 50, 100, 200], score_builder("C", "k", R_train, F=F, cold_flags=cold, **{a: b for a, b in P.items() if a != "k"}),
              R_train, R_val, cold, F=F, k=K, user_idx=idx, allowed=allowed)
 for r in sw_k["rows"]:
     print(f"  C, k={r['k']:<5} Precision@10 {r['Precision@10']:.4f}  Coverage {r['Coverage']:.4f}")
 save_table(sw_k, "sweep_k.csv")
 
 sw_m = sweep("min_interactions", [3, 5, 7, 9],
-             score_builder("E", "min_interactions", R_train, F=F, cold_flags=cold),
+             score_builder("E", "min_interactions", R_train, F=F, cold_flags=cold, **{a: b for a, b in P.items() if a != "min_interactions"}),
              R_train, R_val, cold, F=F, k=K, user_idx=idx, allowed=allowed)
 for r in sw_m["rows"]:
     print(f"  E, min_int={r['min_interactions']:<3} Precision@10 {r['Precision@10']:.4f}"
           f"  ColdRecall {r['ColdRecall@10']:.4f}")
 save_table(sw_m, "sweep_min_interactions.csv")
 
+# ---------------------------------------------------------------- cold-start trade-off (validation)
+# The tuned cbf_weight sits on the cold-recall floor; this sweep shows the whole accuracy / cold-start
+# curve so the choice is visible and can be moved. Validation only.
+sw_w = sweep("cbf_weight", [round(0.1 * i, 1) for i in range(11)],
+             score_builder("E", "cbf_weight", R_train, F=F, cold_flags=cold,
+                           **{a: b for a, b in P.items() if a != "cbf_weight"}),
+             R_train, R_val, cold, F=F, k=K, user_idx=idx, allowed=allowed)
+print("\n=== E: CBF blend weight, validation, suitability filter on ===")
+for r in sw_w["rows"]:
+    print(f"  cbf_weight={r['cbf_weight']:<4} NDCG@10 {r['NDCG@10']:.4f}  Precision@10 {r['Precision@10']:.4f}"
+          f"  ColdRecall {r['ColdRecall@10']:.4f}")
+save_table(sw_w, "sweep_cbf_weight.csv")
+
+# ---------------------------------------------------------------- paired differences (test, same users)
+from src.evaluation.paired import paired_bootstrap, per_user_metrics   # noqa: E402
+
+pairs = [("C", "A"), ("B", "A"), ("E", "A"), ("E", "C"), ("C", "B")]
+key = {"A": "A popularity", "B": "B item-CF cosine", "C": "C item-CF IUF adj", "E": "E hybrid"}
+rows_pd = []
+print("\n=== paired bootstrap (2,000 resamples of the 2,000 test users), difference in the metric ===")
+for filt in (False, True):
+    pu = {c: per_user_metrics(scores[key[c]][idx], R_train[idx], R_test[idx], k=K,
+                              allowed=allowed[idx] if filt else None) for c in "ABCE"}
+    for comp, metric, mean, lo, hi, sig in paired_bootstrap(pu, pairs, n_boot=2000, seed=SEED):
+        rows_pd.append((("filtered" if filt else "unfiltered"), comp, metric, mean, lo, hi))
+        print(f"  {'filtered  ' if filt else 'unfiltered'} {comp}  {metric:<13} {mean:+.4f}  95% CI [{lo:+.4f}, {hi:+.4f}]"
+              f"  {'excludes 0' if sig else 'includes 0'}")
+TABLEDIR_ = ROOT / "results" / "tables"
+with open(TABLEDIR_ / "paired_differences.csv", "w") as fh:
+    fh.write("setting,comparison,metric,mean_difference,ci95_low,ci95_high\n")
+    for r in rows_pd:
+        fh.write(f"{r[0]},{r[1]},{r[2]},{r[3]:.6f},{r[4]:.6f},{r[5]:.6f}\n")
+print(f"saved {TABLEDIR_ / 'paired_differences.csv'}")
+
 # ---------------------------------------------------------------- figures
 print()
 plot_config_comparison(res, save_as="configs.png")
 plot_tradeoff(res, save_as="tradeoff.png")
 plot_by_activity(bd, save_as="by_activity.png")
-plot_sweeps([sw_k, sw_m], save_as="sweeps.png")
+plot_sweeps([sw_k, sw_m, sw_w], save_as="sweeps.png")
 print(f"\ntotal {time.time() - t0:.1f}s")
 
 # ---------------------------------------------------------------- failure-mode audit

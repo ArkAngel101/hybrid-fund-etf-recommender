@@ -2,24 +2,8 @@
 
 **Author:** Khushi · **Budget:** ~200 words
 
-<!-- Draft from the data_v1 run, 21 Oct. Owner please edit freely. -->
+Four failure modes show in the results. Popularity bias: the baseline earns an NDCG@10 of 0.0985 from 2.7 percent of the catalogue, so accuracy alone flatters it; novelty (3.1 bits against 4.1 for C) and coverage expose it. Sparsity: the gain of collaborative filtering over the baseline grows with activity, from +0.001 in Precision@10 for investors with two to six training interactions to +0.013 for those with eight to eleven, so thin histories are weakest. Cold start is structural: the zero for every collaborative configuration is exact, and the hybrid's recall stays near random. Over-specialisation shows in intra-list diversity, 0.079 for content-based filtering against 0.592 for the baseline: its lists span 96.5 percent of the catalogue, yet each list is nearly homogeneous.
 
-Four failure modes are visible in the table. Popularity bias is the clearest: configuration A
-earns competitive accuracy from 2.7 percent of the catalogue, which is what makes accuracy
-alone an inadequate report. Sparsity appears in the activity breakdown, where collaborative
-accuracy depends on interaction count and the baseline does not. Cold start is structural, not
-tunable — the zero is exact for every collaborative configuration. Over-specialisation shows in
-intra-list diversity, where content-based filtering returns 0.079 against 0.592 for the
-baseline, meaning its ten suggestions are near-duplicates of each other.
+The switching threshold exposes a tension we did not resolve. Raising it from 3 to 9 cuts validation Precision@10 from 0.035 to 0.021 while cold-start recall climbs from 0.045 to 0.087, so the best setting depends on what the business values (Figure 3).
 
-The sweep on the hybrid's switching threshold exposes a tension we did not resolve. Precision
-falls from 0.0334 to 0.0209 as the threshold rises from 3 to 9, while cold-start recall climbs
-from 0.0756 to 0.0914, so the content-based path buys coverage at a real accuracy cost and the best
-setting depends on which the business wants.
-
-Two limits are ours rather than the methods'. The data is synthetic, so absolute values
-describe our generator and only the relative ordering should travel. And every number comes
-from a single split at one seed; the 2SE bands are reported for that reason, and differences
-smaller than roughly 0.0085 in precision should be treated as unresolved rather than real.
-
----
+Two limits remain. The data is synthetic, so absolute values describe our generator and only the ordering should travel. And every number comes from one split and one seed: the paired intervals measure sampling noise over users, not variation across splits. The cold-start floor was fixed before the test results were seen and was not moved afterwards.

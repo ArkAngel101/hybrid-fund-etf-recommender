@@ -1,0 +1,601 @@
+fund_id,fund_name,vehicle,asset_class,category,region,expense_ratio_pct,risk_level,is_index_fund
+0,FUND-0001,mutual fund,cash,Money Market,US,0.253,1,0
+1,FUND-0002,ETF,cash,Money Market,US,0.078,1,1
+2,FUND-0003,mutual fund,cash,Money Market,US,0.126,2,0
+3,FUND-0004,mutual fund,cash,Money Market,US,0.125,1,0
+4,FUND-0005,mutual fund,cash,Money Market,US,0.275,1,0
+5,FUND-0006,mutual fund,cash,Money Market,US,0.249,2,0
+6,FUND-0007,mutual fund,cash,Money Market,US,0.265,1,0
+7,FUND-0008,ETF,cash,Money Market,Global,0.117,1,0
+8,FUND-0009,ETF,cash,Money Market,US,0.173,1,0
+9,FUND-0010,ETF,cash,Money Market,US,0.191,1,0
+10,FUND-0011,mutual fund,cash,Money Market,Global,0.296,2,0
+11,FUND-0012,mutual fund,cash,Money Market,US,0.228,1,0
+12,FUND-0013,mutual fund,cash,Money Market,US,0.120,1,0
+13,FUND-0014,ETF,cash,Money Market,US,0.180,2,0
+14,FUND-0015,mutual fund,cash,Money Market,US,0.383,2,0
+15,FUND-0016,mutual fund,cash,Money Market,US,0.313,1,0
+16,FUND-0017,mutual fund,cash,Money Market,US,0.184,1,0
+17,FUND-0018,mutual fund,cash,Money Market,US,0.316,1,0
+18,FUND-0019,ETF,bond,Short-Term Government Bond,US,0.334,1,0
+19,FUND-0020,ETF,bond,Short-Term Government Bond,US,0.427,1,0
+20,FUND-0021,mutual fund,bond,Short-Term Government Bond,US,0.331,1,0
+21,FUND-0022,ETF,bond,Short-Term Government Bond,Global,0.229,1,0
+22,FUND-0023,ETF,bond,Short-Term Government Bond,US,0.321,1,0
+23,FUND-0024,ETF,bond,Short-Term Government Bond,US,0.253,1,0
+24,FUND-0025,ETF,bond,Short-Term Government Bond,US,0.167,1,0
+25,FUND-0026,mutual fund,bond,Short-Term Government Bond,US,0.520,2,0
+26,FUND-0027,mutual fund,bond,Short-Term Government Bond,US,0.551,1,0
+27,FUND-0028,ETF,bond,Short-Term Government Bond,US,0.255,1,0
+28,FUND-0029,ETF,bond,Short-Term Government Bond,US,0.267,1,0
+29,FUND-0030,ETF,bond,Short-Term Government Bond,US,0.226,2,0
+30,FUND-0031,mutual fund,bond,Short-Term Government Bond,US,0.755,1,0
+31,FUND-0032,mutual fund,bond,Short-Term Government Bond,US,0.328,1,0
+32,FUND-0033,mutual fund,bond,Short-Term Government Bond,US,0.366,1,0
+33,FUND-0034,ETF,bond,Short-Term Government Bond,US,0.248,2,0
+34,FUND-0035,ETF,bond,Short-Term Government Bond,US,0.337,1,0
+35,FUND-0036,mutual fund,bond,Short-Term Government Bond,Global,0.266,2,0
+36,FUND-0037,mutual fund,bond,Short-Term Government Bond,Global,0.284,1,0
+37,FUND-0038,mutual fund,bond,Short-Term Government Bond,US,0.221,1,0
+38,FUND-0039,mutual fund,bond,Short-Term Government Bond,US,0.455,1,0
+39,FUND-0040,mutual fund,bond,Short-Term Government Bond,Global,0.304,1,0
+40,FUND-0041,ETF,bond,Short-Term Government Bond,US,0.216,2,0
+41,FUND-0042,ETF,bond,Short-Term Government Bond,Global,0.078,1,1
+42,FUND-0043,ETF,bond,Short-Term Government Bond,US,0.198,1,0
+43,FUND-0044,ETF,bond,Short-Term Government Bond,US,0.268,1,0
+44,FUND-0045,ETF,bond,Short-Term Government Bond,US,0.223,1,0
+45,FUND-0046,mutual fund,bond,Short-Term Government Bond,US,0.569,1,0
+46,FUND-0047,ETF,bond,Short-Term Government Bond,US,0.292,1,0
+47,FUND-0048,ETF,bond,Short-Term Government Bond,US,0.194,1,0
+48,FUND-0049,mutual fund,bond,Municipal Bond,Global,0.424,1,0
+49,FUND-0050,mutual fund,bond,Municipal Bond,US,0.648,1,0
+50,FUND-0051,ETF,bond,Municipal Bond,US,0.284,1,0
+51,FUND-0052,mutual fund,bond,Municipal Bond,US,0.276,2,0
+52,FUND-0053,mutual fund,bond,Municipal Bond,US,0.566,1,0
+53,FUND-0054,mutual fund,bond,Municipal Bond,US,0.308,1,0
+54,FUND-0055,mutual fund,bond,Municipal Bond,US,0.738,1,0
+55,FUND-0056,ETF,bond,Municipal Bond,US,0.354,1,0
+56,FUND-0057,mutual fund,bond,Municipal Bond,Global,0.498,1,0
+57,FUND-0058,ETF,bond,Municipal Bond,US,0.262,2,0
+58,FUND-0059,mutual fund,bond,Municipal Bond,US,0.418,2,0
+59,FUND-0060,mutual fund,bond,Municipal Bond,US,0.571,2,0
+60,FUND-0061,ETF,bond,Municipal Bond,Global,0.217,2,0
+61,FUND-0062,ETF,bond,Municipal Bond,US,0.269,2,0
+62,FUND-0063,mutual fund,bond,Municipal Bond,US,0.611,1,0
+63,FUND-0064,mutual fund,bond,Municipal Bond,US,0.370,2,0
+64,FUND-0065,ETF,bond,Municipal Bond,Global,0.199,1,0
+65,FUND-0066,mutual fund,bond,Municipal Bond,Global,0.296,2,0
+66,FUND-0067,mutual fund,bond,Intermediate Core Bond,US,0.310,2,0
+67,FUND-0068,mutual fund,bond,Intermediate Core Bond,Global,0.237,1,0
+68,FUND-0069,mutual fund,bond,Intermediate Core Bond,US,0.581,2,0
+69,FUND-0070,ETF,bond,Intermediate Core Bond,US,0.466,2,0
+70,FUND-0071,mutual fund,bond,Intermediate Core Bond,US,0.741,3,0
+71,FUND-0072,ETF,bond,Intermediate Core Bond,US,0.140,2,0
+72,FUND-0073,mutual fund,bond,Intermediate Core Bond,Global,0.580,2,0
+73,FUND-0074,ETF,bond,Intermediate Core Bond,Global,0.407,2,0
+74,FUND-0075,mutual fund,bond,Intermediate Core Bond,US,0.384,2,0
+75,FUND-0076,ETF,bond,Intermediate Core Bond,US,0.256,2,0
+76,FUND-0077,ETF,bond,Intermediate Core Bond,US,0.123,1,0
+77,FUND-0078,mutual fund,bond,Intermediate Core Bond,Global,0.494,1,0
+78,FUND-0079,mutual fund,bond,Intermediate Core Bond,US,0.310,1,0
+79,FUND-0080,mutual fund,bond,Intermediate Core Bond,US,0.483,1,0
+80,FUND-0081,mutual fund,bond,Intermediate Core Bond,US,0.261,1,0
+81,FUND-0082,mutual fund,bond,Intermediate Core Bond,Global,0.544,2,0
+82,FUND-0083,mutual fund,bond,Intermediate Core Bond,US,0.644,2,0
+83,FUND-0084,ETF,bond,Intermediate Core Bond,Global,0.188,2,0
+84,FUND-0085,ETF,bond,Intermediate Core Bond,US,0.067,2,1
+85,FUND-0086,mutual fund,bond,Intermediate Core Bond,US,0.212,1,0
+86,FUND-0087,ETF,bond,Intermediate Core Bond,US,0.225,2,0
+87,FUND-0088,ETF,bond,Intermediate Core Bond,US,0.202,2,0
+88,FUND-0089,mutual fund,bond,Intermediate Core Bond,US,0.261,2,0
+89,FUND-0090,mutual fund,bond,Intermediate Core Bond,Global,0.527,1,0
+90,FUND-0091,mutual fund,bond,Intermediate Core Bond,Global,0.384,2,0
+91,FUND-0092,mutual fund,bond,Intermediate Core Bond,US,0.309,2,0
+92,FUND-0093,ETF,bond,Intermediate Core Bond,US,0.075,2,1
+93,FUND-0094,ETF,bond,Intermediate Core Bond,Global,0.360,2,0
+94,FUND-0095,ETF,bond,Intermediate Core Bond,Global,0.306,2,0
+95,FUND-0096,ETF,bond,Intermediate Core Bond,US,0.236,1,0
+96,FUND-0097,ETF,bond,Intermediate Core Bond,Global,0.307,1,0
+97,FUND-0098,mutual fund,bond,Intermediate Core Bond,Global,0.300,2,0
+98,FUND-0099,mutual fund,bond,Intermediate Core Bond,US,0.455,1,0
+99,FUND-0100,ETF,bond,Intermediate Core Bond,US,0.261,2,0
+100,FUND-0101,ETF,bond,Intermediate Core Bond,US,0.210,2,0
+101,FUND-0102,mutual fund,bond,Intermediate Core Bond,US,0.524,3,0
+102,FUND-0103,ETF,bond,Intermediate Core Bond,Global,0.188,2,0
+103,FUND-0104,mutual fund,bond,Intermediate Core Bond,US,0.538,2,0
+104,FUND-0105,mutual fund,bond,Intermediate Core Bond,US,0.546,2,0
+105,FUND-0106,mutual fund,bond,Intermediate Core Bond,US,0.162,1,0
+106,FUND-0107,ETF,bond,Intermediate Core Bond,Global,0.375,2,0
+107,FUND-0108,mutual fund,bond,Intermediate Core Bond,Global,0.155,2,0
+108,FUND-0109,ETF,bond,Intermediate Core Bond,Global,0.076,3,1
+109,FUND-0110,mutual fund,bond,Corporate Bond,US,0.644,3,0
+110,FUND-0111,ETF,bond,Corporate Bond,US,0.221,2,0
+111,FUND-0112,mutual fund,bond,Corporate Bond,US,0.269,1,0
+112,FUND-0113,mutual fund,bond,Corporate Bond,US,0.307,1,0
+113,FUND-0114,ETF,bond,Corporate Bond,US,0.355,2,0
+114,FUND-0115,ETF,bond,Corporate Bond,US,0.126,1,0
+115,FUND-0116,ETF,bond,Corporate Bond,Global,0.367,2,0
+116,FUND-0117,ETF,bond,Corporate Bond,US,0.243,2,0
+117,FUND-0118,ETF,bond,Corporate Bond,US,0.163,2,0
+118,FUND-0119,mutual fund,bond,Corporate Bond,Global,0.367,2,0
+119,FUND-0120,ETF,bond,Corporate Bond,US,0.173,2,0
+120,FUND-0121,mutual fund,bond,Corporate Bond,US,0.609,3,0
+121,FUND-0122,mutual fund,bond,Corporate Bond,US,0.581,2,0
+122,FUND-0123,ETF,bond,Corporate Bond,US,0.136,2,0
+123,FUND-0124,mutual fund,bond,Corporate Bond,Global,0.391,3,0
+124,FUND-0125,mutual fund,bond,Corporate Bond,Global,0.333,2,0
+125,FUND-0126,mutual fund,bond,Corporate Bond,Global,0.708,1,0
+126,FUND-0127,ETF,bond,Corporate Bond,US,0.154,1,0
+127,FUND-0128,ETF,bond,Corporate Bond,US,0.434,2,0
+128,FUND-0129,ETF,bond,Corporate Bond,Global,0.245,2,0
+129,FUND-0130,mutual fund,bond,Corporate Bond,US,0.300,2,0
+130,FUND-0131,mutual fund,bond,Corporate Bond,Global,0.355,2,0
+131,FUND-0132,mutual fund,bond,Corporate Bond,Global,0.340,2,0
+132,FUND-0133,ETF,bond,Corporate Bond,US,0.158,2,0
+133,FUND-0134,mutual fund,bond,Corporate Bond,US,0.465,2,0
+134,FUND-0135,ETF,bond,Corporate Bond,US,0.161,1,0
+135,FUND-0136,mutual fund,bond,Corporate Bond,US,0.210,1,0
+136,FUND-0137,ETF,bond,Corporate Bond,US,0.217,3,0
+137,FUND-0138,mutual fund,bond,Corporate Bond,Global,0.239,3,0
+138,FUND-0139,mutual fund,bond,Corporate Bond,Global,0.346,3,0
+139,FUND-0140,ETF,bond,High Yield Bond,US,0.180,3,0
+140,FUND-0141,ETF,bond,High Yield Bond,US,0.182,4,0
+141,FUND-0142,mutual fund,bond,High Yield Bond,US,0.906,4,0
+142,FUND-0143,ETF,bond,High Yield Bond,US,0.252,3,0
+143,FUND-0144,mutual fund,bond,High Yield Bond,US,0.490,4,0
+144,FUND-0145,mutual fund,bond,High Yield Bond,US,0.242,3,0
+145,FUND-0146,mutual fund,bond,High Yield Bond,US,0.358,5,0
+146,FUND-0147,ETF,bond,High Yield Bond,Global,0.267,3,0
+147,FUND-0148,ETF,bond,High Yield Bond,Global,0.173,4,0
+148,FUND-0149,ETF,bond,High Yield Bond,Global,0.340,3,0
+149,FUND-0150,mutual fund,bond,High Yield Bond,Global,0.295,4,0
+150,FUND-0151,ETF,bond,High Yield Bond,US,0.224,3,0
+151,FUND-0152,ETF,bond,High Yield Bond,US,0.202,3,0
+152,FUND-0153,ETF,bond,High Yield Bond,US,0.262,4,0
+153,FUND-0154,mutual fund,bond,High Yield Bond,US,0.360,4,0
+154,FUND-0155,ETF,bond,High Yield Bond,Global,0.225,4,0
+155,FUND-0156,mutual fund,bond,High Yield Bond,US,0.414,3,0
+156,FUND-0157,mutual fund,bond,High Yield Bond,US,0.348,3,0
+157,FUND-0158,mutual fund,bond,High Yield Bond,Global,0.533,3,0
+158,FUND-0159,mutual fund,bond,High Yield Bond,US,0.489,4,0
+159,FUND-0160,mutual fund,bond,High Yield Bond,US,0.436,4,0
+160,FUND-0161,mutual fund,bond,High Yield Bond,US,0.387,4,0
+161,FUND-0162,ETF,bond,High Yield Bond,US,0.327,3,0
+162,FUND-0163,mutual fund,bond,High Yield Bond,US,0.414,3,0
+163,FUND-0164,mutual fund,allocation,Conservative Allocation,US,0.584,3,0
+164,FUND-0165,mutual fund,allocation,Conservative Allocation,Global,0.674,2,0
+165,FUND-0166,mutual fund,allocation,Conservative Allocation,US,1.177,2,0
+166,FUND-0167,mutual fund,allocation,Conservative Allocation,US,0.407,3,0
+167,FUND-0168,mutual fund,allocation,Conservative Allocation,Global,0.851,2,0
+168,FUND-0169,mutual fund,allocation,Conservative Allocation,US,0.335,3,0
+169,FUND-0170,mutual fund,allocation,Conservative Allocation,US,0.701,2,0
+170,FUND-0171,ETF,allocation,Conservative Allocation,US,0.620,1,0
+171,FUND-0172,ETF,allocation,Conservative Allocation,Global,0.424,1,0
+172,FUND-0173,ETF,allocation,Conservative Allocation,US,0.379,3,0
+173,FUND-0174,ETF,allocation,Conservative Allocation,Global,0.294,2,0
+174,FUND-0175,ETF,allocation,Conservative Allocation,Global,0.361,1,0
+175,FUND-0176,mutual fund,allocation,Conservative Allocation,Global,0.595,2,0
+176,FUND-0177,ETF,allocation,Conservative Allocation,US,0.272,3,0
+177,FUND-0178,mutual fund,allocation,Conservative Allocation,US,0.587,1,0
+178,FUND-0179,mutual fund,allocation,Conservative Allocation,US,0.697,2,0
+179,FUND-0180,ETF,allocation,Conservative Allocation,US,0.273,3,0
+180,FUND-0181,ETF,allocation,Conservative Allocation,US,0.270,2,0
+181,FUND-0182,ETF,allocation,Conservative Allocation,US,0.222,2,0
+182,FUND-0183,mutual fund,allocation,Conservative Allocation,US,0.745,2,0
+183,FUND-0184,ETF,allocation,Conservative Allocation,US,0.433,2,0
+184,FUND-0185,mutual fund,allocation,Conservative Allocation,Global,0.705,2,0
+185,FUND-0186,mutual fund,allocation,Conservative Allocation,US,0.911,2,0
+186,FUND-0187,mutual fund,allocation,Conservative Allocation,US,0.670,2,0
+187,FUND-0188,ETF,allocation,Moderate Allocation,US,0.410,3,0
+188,FUND-0189,ETF,allocation,Moderate Allocation,US,0.398,3,0
+189,FUND-0190,ETF,allocation,Moderate Allocation,US,0.346,3,0
+190,FUND-0191,ETF,allocation,Moderate Allocation,US,0.297,2,0
+191,FUND-0192,ETF,allocation,Moderate Allocation,US,0.776,3,0
+192,FUND-0193,mutual fund,allocation,Moderate Allocation,US,0.555,3,0
+193,FUND-0194,mutual fund,allocation,Moderate Allocation,US,0.515,3,0
+194,FUND-0195,mutual fund,allocation,Moderate Allocation,Global,0.757,2,0
+195,FUND-0196,mutual fund,allocation,Moderate Allocation,US,0.710,3,0
+196,FUND-0197,ETF,allocation,Moderate Allocation,Global,0.219,3,0
+197,FUND-0198,mutual fund,allocation,Moderate Allocation,US,0.963,3,0
+198,FUND-0199,mutual fund,allocation,Moderate Allocation,US,0.629,4,0
+199,FUND-0200,mutual fund,allocation,Moderate Allocation,Global,0.441,3,0
+200,FUND-0201,mutual fund,allocation,Moderate Allocation,Global,0.985,4,0
+201,FUND-0202,ETF,allocation,Moderate Allocation,US,0.445,3,0
+202,FUND-0203,ETF,allocation,Moderate Allocation,Global,0.230,2,0
+203,FUND-0204,ETF,allocation,Moderate Allocation,US,0.666,3,0
+204,FUND-0205,ETF,allocation,Moderate Allocation,US,0.450,4,0
+205,FUND-0206,mutual fund,allocation,Moderate Allocation,US,0.648,3,0
+206,FUND-0207,ETF,allocation,Moderate Allocation,Global,0.624,2,0
+207,FUND-0208,mutual fund,allocation,Moderate Allocation,US,0.687,2,0
+208,FUND-0209,mutual fund,allocation,Moderate Allocation,US,0.644,3,0
+209,FUND-0210,ETF,allocation,Moderate Allocation,Global,0.284,4,0
+210,FUND-0211,ETF,allocation,Moderate Allocation,US,0.438,4,0
+211,FUND-0212,mutual fund,allocation,Moderate Allocation,US,0.768,3,0
+212,FUND-0213,mutual fund,allocation,Moderate Allocation,US,0.653,2,0
+213,FUND-0214,ETF,allocation,Moderate Allocation,US,0.271,3,0
+214,FUND-0215,ETF,allocation,Moderate Allocation,US,0.374,3,0
+215,FUND-0216,mutual fund,allocation,Moderate Allocation,US,0.634,3,0
+216,FUND-0217,ETF,allocation,Moderate Allocation,US,0.224,3,0
+217,FUND-0218,mutual fund,allocation,Target-Date,US,0.388,2,0
+218,FUND-0219,ETF,allocation,Target-Date,US,0.436,2,0
+219,FUND-0220,ETF,allocation,Target-Date,Global,0.054,2,1
+220,FUND-0221,mutual fund,allocation,Target-Date,US,0.698,3,0
+221,FUND-0222,ETF,allocation,Target-Date,Global,0.090,3,1
+222,FUND-0223,mutual fund,allocation,Target-Date,US,1.027,3,0
+223,FUND-0224,ETF,allocation,Target-Date,Global,0.301,3,0
+224,FUND-0225,mutual fund,allocation,Target-Date,Global,0.819,3,0
+225,FUND-0226,mutual fund,allocation,Target-Date,US,0.566,3,0
+226,FUND-0227,mutual fund,allocation,Target-Date,US,0.676,2,0
+227,FUND-0228,ETF,allocation,Target-Date,US,0.463,4,0
+228,FUND-0229,ETF,allocation,Target-Date,Global,0.304,3,0
+229,FUND-0230,mutual fund,allocation,Target-Date,US,0.921,4,0
+230,FUND-0231,ETF,allocation,Target-Date,US,0.252,4,0
+231,FUND-0232,mutual fund,allocation,Target-Date,US,0.721,4,0
+232,FUND-0233,ETF,allocation,Target-Date,US,0.091,3,1
+233,FUND-0234,mutual fund,allocation,Target-Date,US,0.819,3,0
+234,FUND-0235,mutual fund,allocation,Target-Date,US,1.271,3,0
+235,FUND-0236,mutual fund,allocation,Target-Date,US,0.498,4,0
+236,FUND-0237,mutual fund,allocation,Target-Date,US,0.401,3,0
+237,FUND-0238,ETF,allocation,Target-Date,US,0.252,3,0
+238,FUND-0239,mutual fund,allocation,Target-Date,US,0.819,3,0
+239,FUND-0240,mutual fund,allocation,Target-Date,Global,0.774,3,0
+240,FUND-0241,mutual fund,allocation,Target-Date,US,0.674,3,0
+241,FUND-0242,ETF,allocation,Aggressive Allocation,US,0.241,3,0
+242,FUND-0243,mutual fund,allocation,Aggressive Allocation,US,0.850,4,0
+243,FUND-0244,mutual fund,allocation,Aggressive Allocation,US,0.423,4,0
+244,FUND-0245,mutual fund,allocation,Aggressive Allocation,US,0.975,3,0
+245,FUND-0246,ETF,allocation,Aggressive Allocation,Global,0.972,4,0
+246,FUND-0247,mutual fund,allocation,Aggressive Allocation,Global,0.739,4,0
+247,FUND-0248,mutual fund,allocation,Aggressive Allocation,Global,0.797,4,0
+248,FUND-0249,mutual fund,allocation,Aggressive Allocation,US,0.547,5,0
+249,FUND-0250,ETF,allocation,Aggressive Allocation,Global,0.190,4,0
+250,FUND-0251,ETF,allocation,Aggressive Allocation,US,0.290,4,0
+251,FUND-0252,mutual fund,allocation,Aggressive Allocation,US,0.443,4,0
+252,FUND-0253,mutual fund,allocation,Aggressive Allocation,US,0.392,4,0
+253,FUND-0254,mutual fund,allocation,Aggressive Allocation,US,1.188,4,0
+254,FUND-0255,mutual fund,allocation,Aggressive Allocation,US,0.715,4,0
+255,FUND-0256,ETF,allocation,Aggressive Allocation,Global,0.408,4,0
+256,FUND-0257,mutual fund,allocation,Aggressive Allocation,US,0.583,5,0
+257,FUND-0258,ETF,allocation,Aggressive Allocation,Global,0.337,4,0
+258,FUND-0259,ETF,allocation,Aggressive Allocation,Global,0.501,3,0
+259,FUND-0260,mutual fund,equity,Dividend & Income Equity,US,0.692,2,0
+260,FUND-0261,mutual fund,equity,Dividend & Income Equity,Global,0.843,2,0
+261,FUND-0262,mutual fund,equity,Dividend & Income Equity,US,0.654,3,0
+262,FUND-0263,ETF,equity,Dividend & Income Equity,US,0.342,3,0
+263,FUND-0264,ETF,equity,Dividend & Income Equity,US,0.235,3,0
+264,FUND-0265,mutual fund,equity,Dividend & Income Equity,US,0.350,2,0
+265,FUND-0266,ETF,equity,Dividend & Income Equity,US,0.351,2,0
+266,FUND-0267,ETF,equity,Dividend & Income Equity,US,0.393,2,0
+267,FUND-0268,ETF,equity,Dividend & Income Equity,US,0.245,2,0
+268,FUND-0269,mutual fund,equity,Dividend & Income Equity,US,0.692,2,0
+269,FUND-0270,mutual fund,equity,Dividend & Income Equity,US,0.713,3,0
+270,FUND-0271,mutual fund,equity,Dividend & Income Equity,US,0.329,2,0
+271,FUND-0272,mutual fund,equity,Dividend & Income Equity,US,0.508,2,0
+272,FUND-0273,ETF,equity,Dividend & Income Equity,Global,0.444,2,0
+273,FUND-0274,ETF,equity,Dividend & Income Equity,US,0.441,2,0
+274,FUND-0275,mutual fund,equity,Dividend & Income Equity,US,0.467,2,0
+275,FUND-0276,ETF,equity,Dividend & Income Equity,US,0.407,3,0
+276,FUND-0277,ETF,equity,Dividend & Income Equity,US,0.551,1,0
+277,FUND-0278,ETF,equity,Dividend & Income Equity,US,0.505,2,0
+278,FUND-0279,ETF,equity,Dividend & Income Equity,US,0.372,3,0
+279,FUND-0280,mutual fund,equity,Dividend & Income Equity,US,0.594,2,0
+280,FUND-0281,mutual fund,equity,Dividend & Income Equity,US,0.562,2,0
+281,FUND-0282,ETF,equity,Dividend & Income Equity,US,0.453,2,0
+282,FUND-0283,mutual fund,equity,Dividend & Income Equity,Global,0.749,2,0
+283,FUND-0284,mutual fund,equity,Large Value,Global,0.873,4,0
+284,FUND-0285,mutual fund,equity,Large Value,US,0.733,2,0
+285,FUND-0286,mutual fund,equity,Large Value,US,0.932,3,0
+286,FUND-0287,ETF,equity,Large Value,US,0.398,3,0
+287,FUND-0288,mutual fund,equity,Large Value,US,0.921,3,0
+288,FUND-0289,ETF,equity,Large Value,US,0.522,3,0
+289,FUND-0290,ETF,equity,Large Value,US,0.291,3,0
+290,FUND-0291,ETF,equity,Large Value,Global,0.204,3,0
+291,FUND-0292,mutual fund,equity,Large Value,Global,1.201,3,0
+292,FUND-0293,ETF,equity,Large Value,Global,0.421,3,0
+293,FUND-0294,ETF,equity,Large Value,US,0.211,3,0
+294,FUND-0295,mutual fund,equity,Large Value,US,0.545,3,0
+295,FUND-0296,ETF,equity,Large Value,US,0.504,4,0
+296,FUND-0297,ETF,equity,Large Value,US,0.349,3,0
+297,FUND-0298,ETF,equity,Large Value,US,0.322,4,0
+298,FUND-0299,ETF,equity,Large Value,US,0.629,3,0
+299,FUND-0300,ETF,equity,Large Value,US,0.267,4,0
+300,FUND-0301,ETF,equity,Large Value,US,0.291,3,0
+301,FUND-0302,ETF,equity,Large Value,US,0.415,4,0
+302,FUND-0303,mutual fund,equity,Large Value,US,0.803,2,0
+303,FUND-0304,mutual fund,equity,Large Value,US,0.833,3,0
+304,FUND-0305,mutual fund,equity,Large Value,US,0.963,3,0
+305,FUND-0306,mutual fund,equity,Large Value,US,0.750,4,0
+306,FUND-0307,mutual fund,equity,Large Value,US,0.831,3,0
+307,FUND-0308,mutual fund,equity,Large Value,US,0.639,4,0
+308,FUND-0309,mutual fund,equity,Large Value,Global,0.716,4,0
+309,FUND-0310,mutual fund,equity,Large Value,US,0.727,2,0
+310,FUND-0311,mutual fund,equity,Large Value,US,0.058,3,1
+311,FUND-0312,mutual fund,equity,Large Value,Global,0.917,2,0
+312,FUND-0313,mutual fund,equity,Large Value,US,0.850,3,0
+313,FUND-0314,ETF,equity,Large Value,Global,0.391,4,0
+314,FUND-0315,ETF,equity,Large Value,US,0.290,3,0
+315,FUND-0316,mutual fund,equity,Large Value,US,0.717,3,0
+316,FUND-0317,mutual fund,equity,Large Value,Global,0.693,3,0
+317,FUND-0318,ETF,equity,Large Value,US,0.412,3,0
+318,FUND-0319,mutual fund,equity,Large Value,US,1.515,3,0
+319,FUND-0320,mutual fund,equity,Large Value,US,0.583,2,0
+320,FUND-0321,mutual fund,equity,Large Blend,US,0.811,3,0
+321,FUND-0322,ETF,equity,Large Blend,US,0.560,4,0
+322,FUND-0323,ETF,equity,Large Blend,US,0.398,4,0
+323,FUND-0324,mutual fund,equity,Large Blend,US,1.587,2,0
+324,FUND-0325,mutual fund,equity,Large Blend,US,0.613,3,0
+325,FUND-0326,mutual fund,equity,Large Blend,US,0.784,3,0
+326,FUND-0327,mutual fund,equity,Large Blend,US,0.109,4,1
+327,FUND-0328,mutual fund,equity,Large Blend,US,0.619,4,0
+328,FUND-0329,ETF,equity,Large Blend,US,0.420,2,0
+329,FUND-0330,ETF,equity,Large Blend,US,0.518,3,0
+330,FUND-0331,ETF,equity,Large Blend,Global,0.430,2,0
+331,FUND-0332,mutual fund,equity,Large Blend,US,1.088,3,0
+332,FUND-0333,mutual fund,equity,Large Blend,US,0.677,2,0
+333,FUND-0334,ETF,equity,Large Blend,Global,0.343,3,0
+334,FUND-0335,mutual fund,equity,Large Blend,US,1.803,3,0
+335,FUND-0336,ETF,equity,Large Blend,US,0.442,3,0
+336,FUND-0337,ETF,equity,Large Blend,Global,0.299,3,0
+337,FUND-0338,ETF,equity,Large Blend,Global,0.302,3,0
+338,FUND-0339,ETF,equity,Large Blend,US,0.277,4,0
+339,FUND-0340,mutual fund,equity,Large Blend,US,0.972,3,0
+340,FUND-0341,ETF,equity,Large Blend,Global,0.339,4,0
+341,FUND-0342,mutual fund,equity,Large Blend,US,0.732,3,0
+342,FUND-0343,mutual fund,equity,Large Blend,US,0.685,3,0
+343,FUND-0344,ETF,equity,Large Blend,US,0.497,4,0
+344,FUND-0345,ETF,equity,Large Blend,US,0.038,3,1
+345,FUND-0346,mutual fund,equity,Large Blend,US,0.480,3,0
+346,FUND-0347,ETF,equity,Large Blend,US,0.416,3,0
+347,FUND-0348,mutual fund,equity,Large Blend,US,0.864,3,0
+348,FUND-0349,ETF,equity,Large Blend,US,0.433,3,0
+349,FUND-0350,mutual fund,equity,Large Blend,Global,0.527,3,0
+350,FUND-0351,mutual fund,equity,Large Blend,US,0.887,2,0
+351,FUND-0352,ETF,equity,Large Blend,Global,0.297,3,0
+352,FUND-0353,ETF,equity,Large Blend,US,0.079,3,1
+353,FUND-0354,mutual fund,equity,Large Blend,Global,0.046,3,1
+354,FUND-0355,ETF,equity,Large Blend,US,0.607,3,0
+355,FUND-0356,ETF,equity,Large Blend,US,0.481,3,0
+356,FUND-0357,ETF,equity,Large Blend,US,0.050,4,1
+357,FUND-0358,ETF,equity,Large Blend,US,0.596,3,0
+358,FUND-0359,mutual fund,equity,Large Blend,Global,1.873,4,0
+359,FUND-0360,mutual fund,equity,Large Blend,US,0.385,3,0
+360,FUND-0361,ETF,equity,Large Blend,US,0.297,2,0
+361,FUND-0362,mutual fund,equity,Large Blend,US,0.109,3,1
+362,FUND-0363,ETF,equity,Large Blend,US,0.286,3,0
+363,FUND-0364,ETF,equity,Large Blend,US,0.264,3,0
+364,FUND-0365,mutual fund,equity,Large Blend,Global,0.630,3,0
+365,FUND-0366,mutual fund,equity,Large Blend,US,0.457,2,0
+366,FUND-0367,ETF,equity,Large Blend,Global,0.433,3,0
+367,FUND-0368,ETF,equity,Large Blend,US,0.392,2,0
+368,FUND-0369,mutual fund,equity,Large Blend,US,0.828,3,0
+369,FUND-0370,mutual fund,equity,Large Growth,US,0.836,4,0
+370,FUND-0371,ETF,equity,Large Growth,US,0.475,4,0
+371,FUND-0372,ETF,equity,Large Growth,US,0.338,4,0
+372,FUND-0373,mutual fund,equity,Large Growth,US,1.471,3,0
+373,FUND-0374,ETF,equity,Large Growth,US,0.418,3,0
+374,FUND-0375,ETF,equity,Large Growth,Global,0.201,5,0
+375,FUND-0376,ETF,equity,Large Growth,US,0.271,4,0
+376,FUND-0377,ETF,equity,Large Growth,US,0.209,5,0
+377,FUND-0378,mutual fund,equity,Large Growth,US,0.704,4,0
+378,FUND-0379,mutual fund,equity,Large Growth,Global,0.671,4,0
+379,FUND-0380,mutual fund,equity,Large Growth,US,0.594,5,0
+380,FUND-0381,mutual fund,equity,Large Growth,US,1.415,4,0
+381,FUND-0382,mutual fund,equity,Large Growth,Global,0.848,4,0
+382,FUND-0383,ETF,equity,Large Growth,Global,0.496,4,0
+383,FUND-0384,ETF,equity,Large Growth,US,0.278,4,0
+384,FUND-0385,mutual fund,equity,Large Growth,US,0.493,4,0
+385,FUND-0386,ETF,equity,Large Growth,US,0.390,4,0
+386,FUND-0387,mutual fund,equity,Large Growth,US,0.744,4,0
+387,FUND-0388,mutual fund,equity,Large Growth,US,0.366,4,0
+388,FUND-0389,ETF,equity,Large Growth,US,0.361,4,0
+389,FUND-0390,mutual fund,equity,Large Growth,US,0.703,4,0
+390,FUND-0391,ETF,equity,Large Growth,US,0.357,4,0
+391,FUND-0392,ETF,equity,Large Growth,US,0.290,3,0
+392,FUND-0393,mutual fund,equity,Large Growth,Global,0.580,4,0
+393,FUND-0394,ETF,equity,Large Growth,Global,0.362,3,0
+394,FUND-0395,mutual fund,equity,Large Growth,US,0.723,4,0
+395,FUND-0396,mutual fund,equity,Large Growth,US,0.865,4,0
+396,FUND-0397,mutual fund,equity,Large Growth,US,0.107,4,1
+397,FUND-0398,ETF,equity,Large Growth,US,0.347,4,0
+398,FUND-0399,ETF,equity,Large Growth,Global,0.328,4,0
+399,FUND-0400,ETF,equity,Large Growth,US,0.449,4,0
+400,FUND-0401,ETF,equity,Large Growth,US,0.477,4,0
+401,FUND-0402,mutual fund,equity,Large Growth,US,0.093,4,1
+402,FUND-0403,ETF,equity,Large Growth,Global,0.508,5,0
+403,FUND-0404,ETF,equity,Large Growth,US,0.542,4,0
+404,FUND-0405,mutual fund,equity,Large Growth,US,1.100,4,0
+405,FUND-0406,ETF,equity,Large Growth,US,0.717,4,0
+406,FUND-0407,ETF,equity,Large Growth,US,0.284,4,0
+407,FUND-0408,ETF,equity,Large Growth,US,0.387,3,0
+408,FUND-0409,mutual fund,equity,Large Growth,US,0.703,4,0
+409,FUND-0410,mutual fund,equity,Large Growth,US,0.676,4,0
+410,FUND-0411,ETF,equity,Large Growth,US,0.307,5,0
+411,FUND-0412,mutual fund,equity,Large Growth,US,0.416,3,0
+412,FUND-0413,mutual fund,equity,Mid Cap,US,0.723,5,0
+413,FUND-0414,mutual fund,equity,Mid Cap,US,0.535,4,0
+414,FUND-0415,ETF,equity,Mid Cap,US,0.397,4,0
+415,FUND-0416,ETF,equity,Mid Cap,US,0.292,4,0
+416,FUND-0417,mutual fund,equity,Mid Cap,US,0.476,3,0
+417,FUND-0418,ETF,equity,Mid Cap,US,0.418,4,0
+418,FUND-0419,mutual fund,equity,Mid Cap,US,0.738,4,0
+419,FUND-0420,mutual fund,equity,Mid Cap,US,0.857,4,0
+420,FUND-0421,ETF,equity,Mid Cap,US,0.827,3,0
+421,FUND-0422,mutual fund,equity,Mid Cap,US,0.771,4,0
+422,FUND-0423,mutual fund,equity,Mid Cap,US,0.830,4,0
+423,FUND-0424,mutual fund,equity,Mid Cap,US,0.480,4,0
+424,FUND-0425,ETF,equity,Mid Cap,US,0.245,4,0
+425,FUND-0426,mutual fund,equity,Mid Cap,US,1.218,4,0
+426,FUND-0427,mutual fund,equity,Mid Cap,US,0.507,5,0
+427,FUND-0428,mutual fund,equity,Mid Cap,US,0.486,4,0
+428,FUND-0429,mutual fund,equity,Mid Cap,US,0.690,3,0
+429,FUND-0430,mutual fund,equity,Mid Cap,US,0.678,4,0
+430,FUND-0431,ETF,equity,Mid Cap,US,0.281,4,0
+431,FUND-0432,ETF,equity,Mid Cap,Global,0.346,4,0
+432,FUND-0433,ETF,equity,Mid Cap,US,0.592,4,0
+433,FUND-0434,mutual fund,equity,Mid Cap,US,0.528,4,0
+434,FUND-0435,mutual fund,equity,Mid Cap,Global,0.430,4,0
+435,FUND-0436,mutual fund,equity,Mid Cap,US,0.974,5,0
+436,FUND-0437,ETF,equity,Mid Cap,US,0.457,5,0
+437,FUND-0438,ETF,equity,Mid Cap,US,0.044,4,1
+438,FUND-0439,mutual fund,equity,Mid Cap,US,0.402,5,0
+439,FUND-0440,ETF,equity,Mid Cap,US,0.297,4,0
+440,FUND-0441,mutual fund,equity,Mid Cap,US,0.687,4,0
+441,FUND-0442,mutual fund,equity,Mid Cap,US,1.053,4,0
+442,FUND-0443,mutual fund,equity,Mid Cap,Global,0.487,4,0
+443,FUND-0444,ETF,equity,Small Cap,US,0.374,5,0
+444,FUND-0445,mutual fund,equity,Small Cap,US,0.887,5,0
+445,FUND-0446,mutual fund,equity,Small Cap,US,0.304,4,0
+446,FUND-0447,mutual fund,equity,Small Cap,US,1.005,4,0
+447,FUND-0448,mutual fund,equity,Small Cap,US,0.463,4,0
+448,FUND-0449,mutual fund,equity,Small Cap,US,0.786,4,0
+449,FUND-0450,ETF,equity,Small Cap,US,0.420,4,0
+450,FUND-0451,mutual fund,equity,Small Cap,US,1.023,5,0
+451,FUND-0452,mutual fund,equity,Small Cap,US,0.849,5,0
+452,FUND-0453,mutual fund,equity,Small Cap,US,0.305,4,0
+453,FUND-0454,ETF,equity,Small Cap,US,0.293,5,0
+454,FUND-0455,ETF,equity,Small Cap,US,0.404,4,0
+455,FUND-0456,mutual fund,equity,Small Cap,US,0.654,4,0
+456,FUND-0457,ETF,equity,Small Cap,US,0.455,4,0
+457,FUND-0458,mutual fund,equity,Small Cap,Global,0.923,4,0
+458,FUND-0459,ETF,equity,Small Cap,US,0.476,4,0
+459,FUND-0460,mutual fund,equity,Small Cap,US,0.111,5,1
+460,FUND-0461,mutual fund,equity,Small Cap,US,0.367,5,0
+461,FUND-0462,ETF,equity,Small Cap,US,0.328,4,0
+462,FUND-0463,mutual fund,equity,Small Cap,Global,0.810,5,0
+463,FUND-0464,ETF,equity,Small Cap,US,0.263,5,0
+464,FUND-0465,mutual fund,equity,Small Cap,US,0.873,5,0
+465,FUND-0466,mutual fund,equity,Small Cap,US,0.962,5,0
+466,FUND-0467,mutual fund,equity,Small Cap,Global,0.732,5,0
+467,FUND-0468,ETF,equity,Small Cap,Global,0.132,5,0
+468,FUND-0469,ETF,equity,Small Cap,US,0.246,4,0
+469,FUND-0470,mutual fund,equity,Small Cap,US,1.355,4,0
+470,FUND-0471,mutual fund,equity,Small Cap,Global,0.578,4,0
+471,FUND-0472,mutual fund,equity,Small Cap,Global,0.350,4,0
+472,FUND-0473,ETF,equity,Small Cap,US,0.593,5,0
+473,FUND-0474,ETF,equity,Foreign Developed Equity,Developed ex-US,0.387,4,0
+474,FUND-0475,mutual fund,equity,Foreign Developed Equity,Developed ex-US,1.031,4,0
+475,FUND-0476,ETF,equity,Foreign Developed Equity,Developed ex-US,0.424,4,0
+476,FUND-0477,ETF,equity,Foreign Developed Equity,Developed ex-US,0.452,4,0
+477,FUND-0478,mutual fund,equity,Foreign Developed Equity,Developed ex-US,0.795,3,0
+478,FUND-0479,ETF,equity,Foreign Developed Equity,Developed ex-US,0.491,4,0
+479,FUND-0480,mutual fund,equity,Foreign Developed Equity,Developed ex-US,1.553,3,0
+480,FUND-0481,ETF,equity,Foreign Developed Equity,Developed ex-US,0.541,4,0
+481,FUND-0482,mutual fund,equity,Foreign Developed Equity,Developed ex-US,0.403,3,0
+482,FUND-0483,mutual fund,equity,Foreign Developed Equity,Developed ex-US,0.818,3,0
+483,FUND-0484,mutual fund,equity,Foreign Developed Equity,Developed ex-US,1.044,4,0
+484,FUND-0485,ETF,equity,Foreign Developed Equity,Developed ex-US,0.587,4,0
+485,FUND-0486,mutual fund,equity,Foreign Developed Equity,Developed ex-US,0.603,3,0
+486,FUND-0487,mutual fund,equity,Foreign Developed Equity,Developed ex-US,1.052,3,0
+487,FUND-0488,ETF,equity,Foreign Developed Equity,Developed ex-US,0.533,2,0
+488,FUND-0489,ETF,equity,Foreign Developed Equity,Developed ex-US,0.097,4,1
+489,FUND-0490,ETF,equity,Foreign Developed Equity,Developed ex-US,0.091,4,1
+490,FUND-0491,mutual fund,equity,Foreign Developed Equity,Developed ex-US,0.586,3,0
+491,FUND-0492,mutual fund,equity,Foreign Developed Equity,Developed ex-US,0.629,4,0
+492,FUND-0493,mutual fund,equity,Foreign Developed Equity,Developed ex-US,0.590,4,0
+493,FUND-0494,mutual fund,equity,Foreign Developed Equity,Developed ex-US,0.513,3,0
+494,FUND-0495,mutual fund,equity,Foreign Developed Equity,Developed ex-US,0.266,3,0
+495,FUND-0496,mutual fund,equity,Foreign Developed Equity,Developed ex-US,0.601,3,0
+496,FUND-0497,ETF,equity,Foreign Developed Equity,Developed ex-US,0.438,3,0
+497,FUND-0498,mutual fund,equity,Foreign Developed Equity,Developed ex-US,0.589,4,0
+498,FUND-0499,ETF,equity,Foreign Developed Equity,Developed ex-US,0.758,4,0
+499,FUND-0500,mutual fund,equity,Foreign Developed Equity,Developed ex-US,0.703,4,0
+500,FUND-0501,mutual fund,equity,Foreign Developed Equity,Developed ex-US,1.100,3,0
+501,FUND-0502,ETF,equity,Foreign Developed Equity,Developed ex-US,0.422,4,0
+502,FUND-0503,mutual fund,equity,Foreign Developed Equity,Developed ex-US,0.935,4,0
+503,FUND-0504,ETF,equity,Foreign Developed Equity,Developed ex-US,0.425,3,0
+504,FUND-0505,mutual fund,equity,Foreign Developed Equity,Developed ex-US,1.130,3,0
+505,FUND-0506,mutual fund,equity,Foreign Developed Equity,Developed ex-US,0.714,4,0
+506,FUND-0507,mutual fund,equity,Foreign Developed Equity,Developed ex-US,0.833,3,0
+507,FUND-0508,ETF,equity,Foreign Developed Equity,Developed ex-US,0.438,4,0
+508,FUND-0509,ETF,equity,Foreign Developed Equity,Developed ex-US,0.348,3,0
+509,FUND-0510,ETF,equity,Foreign Developed Equity,Developed ex-US,0.444,5,0
+510,FUND-0511,ETF,equity,Emerging Markets Equity,Emerging Markets,0.842,5,0
+511,FUND-0512,ETF,equity,Emerging Markets Equity,Emerging Markets,0.350,5,0
+512,FUND-0513,ETF,equity,Emerging Markets Equity,Emerging Markets,0.039,4,1
+513,FUND-0514,mutual fund,equity,Emerging Markets Equity,Emerging Markets,1.087,5,0
+514,FUND-0515,ETF,equity,Emerging Markets Equity,Emerging Markets,0.574,5,0
+515,FUND-0516,ETF,equity,Emerging Markets Equity,Emerging Markets,0.387,5,0
+516,FUND-0517,mutual fund,equity,Emerging Markets Equity,Emerging Markets,0.304,5,0
+517,FUND-0518,mutual fund,equity,Emerging Markets Equity,Emerging Markets,0.839,4,0
+518,FUND-0519,mutual fund,equity,Emerging Markets Equity,Emerging Markets,0.322,5,0
+519,FUND-0520,mutual fund,equity,Emerging Markets Equity,Emerging Markets,1.171,5,0
+520,FUND-0521,mutual fund,equity,Emerging Markets Equity,Emerging Markets,0.743,5,0
+521,FUND-0522,mutual fund,equity,Emerging Markets Equity,Emerging Markets,0.993,4,0
+522,FUND-0523,mutual fund,equity,Emerging Markets Equity,Emerging Markets,0.510,5,0
+523,FUND-0524,mutual fund,equity,Emerging Markets Equity,Emerging Markets,0.407,5,0
+524,FUND-0525,ETF,equity,Emerging Markets Equity,Emerging Markets,0.422,4,0
+525,FUND-0526,ETF,equity,Emerging Markets Equity,Emerging Markets,0.380,4,0
+526,FUND-0527,mutual fund,equity,Emerging Markets Equity,Emerging Markets,0.589,5,0
+527,FUND-0528,ETF,equity,Emerging Markets Equity,Emerging Markets,0.397,5,0
+528,FUND-0529,mutual fund,equity,Emerging Markets Equity,Emerging Markets,1.844,5,0
+529,FUND-0530,ETF,equity,Emerging Markets Equity,Emerging Markets,0.516,5,0
+530,FUND-0531,ETF,equity,Emerging Markets Equity,Emerging Markets,0.556,4,0
+531,FUND-0532,ETF,equity,Emerging Markets Equity,Emerging Markets,0.517,5,0
+532,FUND-0533,mutual fund,equity,Emerging Markets Equity,Emerging Markets,1.175,5,0
+533,FUND-0534,ETF,equity,Emerging Markets Equity,Emerging Markets,0.360,5,0
+534,FUND-0535,mutual fund,equity,Emerging Markets Equity,Emerging Markets,0.341,5,0
+535,FUND-0536,mutual fund,equity,Emerging Markets Equity,Emerging Markets,0.655,5,0
+536,FUND-0537,ETF,equity,Emerging Markets Equity,Emerging Markets,0.512,5,0
+537,FUND-0538,mutual fund,equity,Emerging Markets Equity,Emerging Markets,0.499,5,0
+538,FUND-0539,ETF,equity,Emerging Markets Equity,Emerging Markets,0.362,5,0
+539,FUND-0540,ETF,equity,Emerging Markets Equity,Emerging Markets,0.302,5,0
+540,FUND-0541,mutual fund,equity,Sector: Technology,Global,1.184,5,0
+541,FUND-0542,mutual fund,equity,Sector: Technology,US,0.910,4,0
+542,FUND-0543,ETF,equity,Sector: Technology,US,0.484,4,0
+543,FUND-0544,mutual fund,equity,Sector: Technology,US,0.870,5,0
+544,FUND-0545,ETF,equity,Sector: Technology,US,0.380,5,0
+545,FUND-0546,mutual fund,equity,Sector: Technology,Global,0.750,5,0
+546,FUND-0547,mutual fund,equity,Sector: Technology,US,0.462,4,0
+547,FUND-0548,mutual fund,equity,Sector: Technology,US,0.326,5,0
+548,FUND-0549,mutual fund,equity,Sector: Technology,US,0.738,5,0
+549,FUND-0550,ETF,equity,Sector: Technology,US,0.431,5,0
+550,FUND-0551,mutual fund,equity,Sector: Technology,US,1.069,5,0
+551,FUND-0552,mutual fund,equity,Sector: Technology,US,1.213,5,0
+552,FUND-0553,mutual fund,equity,Sector: Technology,US,1.213,5,0
+553,FUND-0554,ETF,equity,Sector: Technology,US,0.271,4,0
+554,FUND-0555,ETF,equity,Sector: Technology,US,0.340,4,0
+555,FUND-0556,ETF,equity,Sector: Technology,Global,0.455,5,0
+556,FUND-0557,ETF,equity,Sector: Technology,US,0.934,4,0
+557,FUND-0558,ETF,equity,Sector: Technology,US,0.646,5,0
+558,FUND-0559,ETF,equity,Sector: Technology,US,0.570,4,0
+559,FUND-0560,mutual fund,equity,Sector: Technology,US,0.611,5,0
+560,FUND-0561,ETF,equity,Sector: Technology,US,0.283,5,0
+561,FUND-0562,mutual fund,equity,Sector: Technology,US,0.923,5,0
+562,FUND-0563,mutual fund,equity,Sector: Technology,US,0.476,5,0
+563,FUND-0564,mutual fund,equity,Sector: Technology,US,0.644,4,0
+564,FUND-0565,mutual fund,alternative,Real Estate,US,0.720,3,0
+565,FUND-0566,mutual fund,alternative,Real Estate,US,1.310,3,0
+566,FUND-0567,mutual fund,alternative,Real Estate,US,0.662,3,0
+567,FUND-0568,mutual fund,alternative,Real Estate,US,0.319,4,0
+568,FUND-0569,mutual fund,alternative,Real Estate,US,0.895,4,0
+569,FUND-0570,mutual fund,alternative,Real Estate,US,0.587,3,0
+570,FUND-0571,mutual fund,alternative,Real Estate,Global,0.761,3,0
+571,FUND-0572,mutual fund,alternative,Real Estate,US,0.728,4,0
+572,FUND-0573,ETF,alternative,Real Estate,US,0.375,4,0
+573,FUND-0574,mutual fund,alternative,Real Estate,US,0.989,4,0
+574,FUND-0575,mutual fund,alternative,Real Estate,US,0.439,4,0
+575,FUND-0576,mutual fund,alternative,Real Estate,US,0.626,4,0
+576,FUND-0577,mutual fund,alternative,Real Estate,US,0.953,3,0
+577,FUND-0578,mutual fund,alternative,Real Estate,US,0.605,4,0
+578,FUND-0579,mutual fund,alternative,Real Estate,Global,0.427,4,0
+579,FUND-0580,mutual fund,alternative,Real Estate,US,0.948,3,0
+580,FUND-0581,ETF,alternative,Real Estate,US,0.611,4,0
+581,FUND-0582,ETF,alternative,Real Estate,US,0.406,4,0
+582,FUND-0583,ETF,alternative,Commodities,Global,0.208,3,0
+583,FUND-0584,ETF,alternative,Commodities,Global,0.528,4,0
+584,FUND-0585,ETF,alternative,Commodities,Global,0.231,4,0
+585,FUND-0586,mutual fund,alternative,Commodities,Global,0.836,5,0
+586,FUND-0587,mutual fund,alternative,Commodities,Global,0.550,4,0
+587,FUND-0588,ETF,alternative,Commodities,Global,0.275,4,0
+588,FUND-0589,mutual fund,alternative,Commodities,Global,0.643,4,0
+589,FUND-0590,ETF,alternative,Commodities,Global,0.387,5,0
+590,FUND-0591,mutual fund,alternative,Commodities,Global,0.599,4,0
+591,FUND-0592,ETF,alternative,Commodities,Global,0.507,5,0
+592,FUND-0593,mutual fund,alternative,Commodities,Global,0.642,5,0
+593,FUND-0594,ETF,alternative,Commodities,Global,0.581,4,0
+594,FUND-0595,mutual fund,alternative,Commodities,Global,0.828,4,0
+595,FUND-0596,ETF,alternative,Commodities,Global,0.323,4,0
+596,FUND-0597,mutual fund,alternative,Commodities,Global,0.554,4,0
+597,FUND-0598,ETF,alternative,Commodities,Global,0.232,3,0
+598,FUND-0599,mutual fund,alternative,Commodities,Global,0.830,4,0
+599,FUND-0600,mutual fund,alternative,Commodities,Global,0.662,4,0
