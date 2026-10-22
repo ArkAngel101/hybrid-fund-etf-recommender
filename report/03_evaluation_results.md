@@ -2,30 +2,8 @@
 
 **Author:** Jiahe · **Budget:** ~250 words
 
-<!-- Numbers from results/tables/configs_unfiltered.csv and configs_suitability.csv, data_v1
-     seed 42, 2,000-user sample, k=10. Reproduce with scripts/run_experiments.py or
-     notebooks/AAI6650_Midterm_GroupA.ipynb. -->
+Everything was scored on one official split of `data_v1`: a per-user holdout using floor with at least one held-out interaction in validation and test, 60 cold funds stratified by risk and popularity, seed 42. Parameters were tuned on validation only and the test set was then scored once. Metrics use a fixed sample of 2,000 test users at k = 10. Because every configuration is scored on the same users, differences use a paired bootstrap (Figure 2, Table 1).
 
-All configurations were scored on one split of `data_v1`: a per-user holdout using floor with
-at least one held-out interaction in each of validation and test, 60 cold funds stratified by
-risk level and popularity tercile, seed 42 throughout. Metrics come from a fixed sample of
-2,000 test investors at k equals 10. Tuning used validation only; the test set was read once.
+Personalisation beats popularity. Item-based collaborative filtering with IUF-weighted adjusted cosine (C) reaches Precision@10 of 0.0377 and NDCG@10 of 0.1357, against 0.0298 and 0.0985 for the popularity baseline (A) and 0.0035 and 0.0091 for random. The paired NDCG difference of C over A is +0.037 (95 percent interval 0.029 to 0.046), a 38 percent gain, and the interval excludes zero for plain cosine (B) and the hybrid (E) as well. B, C and E are not separable from one another.
 
-Config C, item-based collaborative filtering with IUF-weighted adjusted cosine, reached the
-highest Precision@10 at 0.0372, against 0.0299 for the popularity baseline and 0.0035 for
-random, and the same ordering holds on Recall@10 and NDCG@10. That result has to be read
-carefully. The 2SE band on these precision figures is roughly 0.0085 and C's lead over the
-baseline is 0.0073, so A, B, C and E are not separable on accuracy, and the honest statement
-is that personalisation did not beat popularity by a margin this sample can resolve.
-
-What does separate them is reach. The baseline earns its accuracy while touching 2.7 percent
-of the catalogue; the hybrid reaches 87.7 percent at the same accuracy, a thirty-threefold
-difference in how much of the product range is ever recommended. Cold-start recall divides
-them more sharply still: every collaborative configuration scores exactly zero, because a fund
-with no training interactions has no neighbours to be reached through, while content-based
-filtering reaches 0.0873 and the hybrid 0.0445. Switching the suitability filter on lifts the
-hybrid to 0.0618, since masking unsuitable popular funds leaves room for suitable unknown ones.
-
-Stratifying by activity exposes the sparsity mechanism. The baseline rises only 0.0194 to
-0.0397 across activity levels while collaborative accuracy climbs 0.0209 to 0.0523, so the
-gradient belongs to the collaborative signal rather than to the investors.
+Reach is where the configurations differ most. A earns its accuracy from 2.7 percent of the catalogue; C reaches 44 percent, E 60 percent and B 70 percent. Cold-start recall is exactly zero for every collaborative configuration. Content-based filtering reaches 0.087, but the hybrid reaches only 0.008 unfiltered and 0.032 with the suitability filter, close to random (0.028). The validation sweep shows the price of more: raising the content weight from 0.3 to 0.5 lifts cold-start recall from 0.045 to 0.082 while NDCG falls by 4 percent.

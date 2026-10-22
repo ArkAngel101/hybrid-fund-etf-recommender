@@ -2,24 +2,8 @@
 
 **Author:** Bijay · **Budget:** ~300 words
 
-<!-- Draft from the data_v1 run, 21 Oct. Owner please edit freely. -->
+No single paradigm meets all five constraints (Burke, 2002), so the system is a switching-then-cascade hybrid. Collaborative filtering exploits co-holding structure but cannot score a fund without history, and 60 of our 600 funds are held out as exactly that. Content-based filtering scores any fund from its attributes but is bounded by their quality. Investors with fewer than three training interactions, and every cold fund, are therefore served by content-based scores. Everyone else receives the top 100 collaborative candidates, re-ranked by a blend of 0.7 collaborative and 0.3 content score.
 
-Neither family suffices alone. Collaborative filtering exploits the co-holding structure that
-carries most of the signal, but it cannot score a fund with no interaction history, and 60 of
-our 600 funds are exactly that. Content-based filtering can score any fund from its attributes
-but is bounded by how well those attributes separate funds, and it tends to recommend more of
-what an investor already holds. We therefore use a switching-then-cascade hybrid: investors
-with fewer than `min_interactions` training interactions, and all cold funds, are served by
-content-based scores, and everyone else gets collaborative candidates re-ranked by content
-similarity.
+The collaborative engine is item-based: it needs a 600 x 600 similarity matrix, where a user-user matrix for 10,000 investors would need about 800 MB (Sarwar et al., 2001). Interactions are weighted holding 1.0, purchase 0.7 and watchlist add 0.4, forming one confidence-weighted matrix (Hu et al., 2008). Adjusted cosine subtracts each investor's mean level before comparing funds, and inverse user frequency down-weights ubiquitous index funds as evidence. The textbook form averages only over funds an investor touched, which with six or seven holdings leaves little but strength differences, and it scored NDCG@10 of 0.047. Centring over the whole catalogue, so untouched funds count as zero, scored 0.136.
 
-Within collaborative filtering we compare plain cosine against IUF-weighted adjusted cosine.
-Adjusted cosine centres each fund's vector before computing similarity, which removes the
-tendency of universally held funds to look similar to everything; inverse user frequency
-down-weights those same funds as neighbours. Both are attempts at the popularity bias that
-the baseline exposes.
-
-The suitability filter is a hard mask, not a penalty term, and it is applied at the top-K step
-rather than inside any engine. A soft penalty can always be outvoted by a high enough score,
-which is the wrong behaviour for a constraint that exists for regulatory reasons. At tolerance
-0 the rule `fund_risk <= risk_level` leaves 52.6 percent of investor-fund pairs eligible.
+The suitability filter is a hard mask applied at the top-K step, not a penalty term. A soft penalty can be outvoted by a high enough score, which is wrong for a constraint that exists for regulatory reasons. At strict tolerance it leaves 52.6 percent of investor-fund pairs eligible. Neighbourhood size, shrinkage, the switching threshold and the blend weight were tuned on validation only, with the hybrid required to reach half of content-based cold-start recall.
