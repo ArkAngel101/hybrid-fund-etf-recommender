@@ -11,6 +11,20 @@ accepted." Submit a text entry (or a PDF whose text carries clickable links) con
 | Notebook (.ipynb) | `notebooks/hybrid_fund_recommender.ipynb` | A **Google Colab link** (see below) |
 | Slides, 10 to 12 | `slides/hybrid_fund_recommender.pptx` (12 slides) | A **Google Drive / Slides link** |
 
+## Two versions of the notebook and deck exist: submit one consistent set
+
+PR #9 (Jiahe) added `notebooks/AAI6650_Midterm_GroupA.ipynb` and `slides/AAI6650_Midterm_GroupA_slides.pptx`. Those were built on the
+engines' **untuned default settings** (k = 50, shrinkage 50, switching threshold 5, blend weight 0.5), so their numbers differ from
+the report. The set in this repository's report is:
+
+| Item | File | Basis |
+|---|---|---|
+| Notebook | `notebooks/hybrid_fund_recommender.ipynb` | parameters tuned on validation, paired bootstrap, same numbers as the report |
+| Slides | `slides/hybrid_fund_recommender.pptx` | same run |
+| Report | `report/hybrid_fund_recommender_report.pdf` | same run |
+
+Submit this set together. Mixing in the other notebook or deck would put two different sets of numbers in front of the grader.
+
 ## Put the links inside the PDF
 
 After you have the two links, rebuild the PDF so they are clickable under the title:

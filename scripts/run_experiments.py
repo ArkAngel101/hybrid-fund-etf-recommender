@@ -156,3 +156,10 @@ plot_tradeoff(res, save_as="tradeoff.png")
 plot_by_activity(bd, save_as="by_activity.png")
 plot_sweeps([sw_k, sw_m, sw_w], save_as="sweeps.png")
 print(f"\ntotal {time.time() - t0:.1f}s")
+
+# ---------------------------------------------------------------- failure-mode audit
+print()
+from src.features.failure_audit import audit_failure_modes, format_audit, save_audit  # noqa: E402
+audit = audit_failure_modes(res, breakdown=bd)
+print(format_audit(audit))
+save_audit(audit, ROOT / "results" / "tables" / "failure_mode_audit.txt")
