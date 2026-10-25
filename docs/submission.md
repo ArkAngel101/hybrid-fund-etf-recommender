@@ -7,7 +7,7 @@ accepted." Submit a text entry (or a PDF whose text carries clickable links) con
 
 | Item | Where it is | What goes in Canvas |
 |---|---|---|
-| Report, 800 to 1,000 words | `report/hybrid_fund_recommender_report.pdf` (4 pages: figures, results table, references; 902 words of prose, 962 with headings and captions) | Paste the text from `report/full_report.md` into the submission box, and use the PDF if a file is allowed |
+| Report, 800 to 1,000 words | `report/hybrid_fund_recommender_report.pdf` or `report/hybrid_fund_recommender_report_updated.docx` (figures, results table, references; 902 words of analysis, 962 with headings and captions, plus a separate Individual Contributions section of about 470 words) | Paste the text from `report/full_report.md` into the submission box, and use the PDF if a file is allowed |
 | Notebook (.ipynb) | `notebooks/hybrid_fund_recommender.ipynb` | A **Google Colab link** (see below) |
 | Slides, 10 to 12 | `slides/hybrid_fund_recommender.pptx` (12 slides) | A **Google Drive / Slides link** |
 
