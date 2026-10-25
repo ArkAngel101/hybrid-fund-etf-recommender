@@ -10,6 +10,7 @@ TITLE = "A Hybrid Mutual Fund and ETF Recommender for a Retail Brokerage App"
 BYLINE = "AAI 6650 Recommender Systems — Midterm Group Project — Group A\nKhushi Asopa · Bijay Kumar Chhetri · Guanglei Han · Jiahe Cao"
 SECTIONS = [("Problem Framing", "01_problem_framing.md"), ("System Design Justification", "02_system_design_justification.md"),
             ("Evaluation Results", "03_evaluation_results.md"), ("Limitation Analysis", "04_limitation_analysis.md")]
+CONTRIB = ("Individual Contributions", "05_individual_contributions.md")      # reported separately from the counted analysis
 REFERENCES = """Burke, R. (2002). Hybrid recommender systems: Survey and experiments. *User Modeling and User-Adapted Interaction, 12*(4), 331–370. https://doi.org/10.1023/A:1021240730564
 
 Cremonesi, P., Koren, Y., & Turrin, R. (2010). Performance of recommender algorithms on top-N recommendation tasks. In *Proceedings of the 4th ACM Conference on Recommender Systems* (pp. 39–46). ACM. https://doi.org/10.1145/1864708.1864721
@@ -41,10 +42,13 @@ def main():
         total += n
         print(f"  {head:<30} {n:>4} words")
         parts.append(f"## {head}\n\n{b}")
+    contrib = body(CONTRIB[1])
+    parts.append(f"## {CONTRIB[0]}\n\n{contrib}")
     doc = f"# {TITLE}\n\n{BYLINE}\n\n---\n\n" + "\n\n".join(parts) + "\n\n---\n\n## References\n\n" + REFERENCES + "\n"
     (R / "full_report.md").write_text(doc)
     print(f"  {'body total (sections only)':<30} {total:>4} words   (target 800-1,000; references excluded)")
     print(f"  with title and byline          {total + words(TITLE) + words(BYLINE):>4} words")
+    print(f"  {CONTRIB[0] + ' (separate)':<30} {words(contrib):>4} words")
 
 
 if __name__ == "__main__":
