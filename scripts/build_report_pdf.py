@@ -162,6 +162,7 @@ def register_fonts():
 def md_inline(t):
     t = t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     t = re.sub(r"`([^`]+)`", r"<font face='Courier'>\1</font>", t)
+    t = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", t)
     t = re.sub(r"\*([^*]+)\*", r"<i>\1</i>", t)
     t = re.sub(r"(https?://[^\s<]+)", r"<a href='\1' color='#1B998B'>\1</a>", t)
     return t
@@ -224,6 +225,9 @@ def build(colab, slides):
             story.append(KeepTogether([Image(str(f3), width=6.7 * inch, height=6.7 * inch * (Image(str(f3)).imageHeight / Image(str(f3)).imageWidth)),
                                        Paragraph("Figure 3. Trade-off and activity analysis.", cap)]))
 
+    cparas = [Paragraph(md_inline(" ".join(q.split("\n"))), base) for q in ar.body(ar.CONTRIB[1]).split("\n\n")]
+    story.append(KeepTogether([Paragraph(ar.CONTRIB[0], h2)] + cparas[:2]))      # heading stays with its first paragraphs
+    story.extend(cparas[2:])
     refs = [Paragraph(md_inline(r.replace("\n", " ")), ref) for r in ar.REFERENCES.split("\n\n")]
     story.append(KeepTogether([Paragraph("References", h2)] + refs[:2]))
     story.extend(refs[2:])

@@ -354,7 +354,7 @@ res_u = run_configs({**scores, **refs}, R_train, R_test, cold, idx, F=F, k=K)
 results_table(res_u)
 print("\\n=== suitability filter on every configuration ===")
 res_f = run_configs({**scores, **refs}, R_train, R_test, cold, idx, F=F, k=K, allowed=allowed)   # the runner slices the mask by user
-results_table(res_f)
+results_table(res_f);   # the trailing ; stops Jupyter echoing the returned text a second time
 ''')
 code('''
 plot_config_comparison(res_f, save_as="configs_filtered.png")

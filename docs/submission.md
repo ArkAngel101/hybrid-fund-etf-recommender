@@ -7,7 +7,7 @@ accepted." Submit a text entry (or a PDF whose text carries clickable links) con
 
 | Item | Where it is | What goes in Canvas |
 |---|---|---|
-| Report, 800 to 1,000 words | `report/hybrid_fund_recommender_report.pdf` (4 pages: figures, results table, references; 902 words of prose, 962 with headings and captions) | Paste the text from `report/full_report.md` into the submission box, and use the PDF if a file is allowed |
+| Report, 800 to 1,000 words | `report/Report_hybrid_fund_recommender.pdf` (exported from `report/hybrid_fund_recommender_report.docx`) (figures, results table, references; 902 words of analysis, 962 with headings and captions, plus a separate Individual Contributions section of about 470 words) | Paste the text from `report/full_report.md` into the submission box, and use the PDF if a file is allowed |
 | Notebook (.ipynb) | `notebooks/hybrid_fund_recommender.ipynb` | A **Google Colab link** (see below) |
 | Slides, 10 to 12 | `slides/hybrid_fund_recommender.pptx` (12 slides) | A **Google Drive / Slides link** |
 
@@ -21,13 +21,14 @@ the report. The set in this repository's report is:
 |---|---|---|
 | Notebook | `notebooks/hybrid_fund_recommender.ipynb` | parameters tuned on validation, paired bootstrap, same numbers as the report |
 | Slides | `slides/hybrid_fund_recommender.pptx` | same run |
-| Report | `report/hybrid_fund_recommender_report.pdf` | same run |
+| Report | `report/Report_hybrid_fund_recommender.pdf` | same run |
 
 Submit this set together. Mixing in the other notebook or deck would put two different sets of numbers in front of the grader.
 
 ## Put the links inside the PDF
 
-After you have the two links, rebuild the PDF so they are clickable under the title:
+The submitted PDF is the Word file's export, so add the links there and re-export. (`scripts/build_report_pdf.py` builds an alternative
+layout of the same report as `report/hybrid_fund_recommender_report.pdf`; after you have the two links it can add them under the title:)
 
 ```bash
 python scripts/build_report_pdf.py --colab "<COLAB LINK>" --slides "<SLIDES LINK>"
