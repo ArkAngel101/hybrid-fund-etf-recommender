@@ -1,0 +1,48 @@
+{
+  "params": {
+    "mf_factors": 64,
+    "mf_alpha": 40.0,
+    "mf_reg": 200.0,
+    "map_reg": 0.0,
+    "mf_iters": 15,
+    "map_method": "linear",
+    "mf_K": 0
+  },
+  "tuned_on": "validation only",
+  "seed": 42,
+  "suitability_tolerance": 0,
+  "n_users": 2000,
+  "k": 10,
+  "rule": "max NDCG@10 s.t. cold recall >= CBF-only and coverage >= floor",
+  "coverage_floor": 0.4,
+  "cbf_cold_recall_val": 0.09466811751904244,
+  "fallback_used": false,
+  "grid": {
+    "mf_factors": [
+      16,
+      32,
+      64
+    ],
+    "mf_alpha": [
+      10.0,
+      20.0,
+      40.0,
+      80.0
+    ],
+    "mf_reg": [
+      100.0,
+      200.0,
+      400.0
+    ],
+    "map_reg": [
+      0.0,
+      0.1
+    ]
+  },
+  "validation": {
+    "ndcg10_val": 0.13904444468522809,
+    "precision10_val": 0.0411,
+    "coverage_val": 0.43833333333333335,
+    "cold_recall10_val": 0.10174102285092491
+  }
+}
