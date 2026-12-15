@@ -1,0 +1,46 @@
+{
+  "params": {
+    "weights": "category_up",
+    "profile": "uniform",
+    "similarity": "cosine"
+  },
+  "baseline_params": {
+    "weights": "default",
+    "profile": "decay_0.9",
+    "similarity": "cosine"
+  },
+  "feature_weights": {
+    "asset_class": 1.0,
+    "category": 2.0,
+    "risk_level": 1.0,
+    "region": 0.6,
+    "vehicle": 0.4,
+    "expense_ratio": 0.4,
+    "is_index_fund": 0.4
+  },
+  "seed": 42,
+  "n_sample": 2000,
+  "k": 10,
+  "suitability_tolerance": 0,
+  "selection_rule": "max validation NDCG@10 rounded to 12 decimals; grid order ties",
+  "validation": {
+    "Precision@10": 0.0183,
+    "Recall@10": 0.08829166666666666,
+    "NDCG@10": 0.0529036895249935,
+    "Coverage": 0.99,
+    "Novelty": 7.064868114331891,
+    "ColdRecall@10": 0.0897714907508161,
+    "ILD@10": 0.1156875491142273
+  },
+  "baseline_validation": {
+    "Precision@10": 0.01685,
+    "Recall@10": 0.08095833333333333,
+    "NDCG@10": 0.04640789034076839,
+    "Coverage": 0.995,
+    "Novelty": 7.060916612376175,
+    "ColdRecall@10": 0.09466811751904244,
+    "ILD@10": 0.1153535321354866
+  },
+  "grid_size": 162,
+  "source_commit": "c20efec5a18e3de83c301d4a7c0ce93594bb160d"
+}
