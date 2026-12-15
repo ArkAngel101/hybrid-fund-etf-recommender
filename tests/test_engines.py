@@ -301,6 +301,19 @@ def test_pipeline_builds_every_config_and_builder_varies_param():
         raise AssertionError(f"config {bad} should have raised")
 
 
+def test_pipeline_config_f_matches_mf_engine():
+    from src.engines.mf import mf_map_scores
+    R, F, *_ = toy_clusters()
+    params = {"mf_factors": 4, "mf_alpha": 5.0, "mf_reg": 1.0, "mf_iters": 5}
+    S = build_scores("F", R, F=F, params=params)
+    assert np.array_equal(S, mf_map_scores(R, F, factors=4, alpha=5.0, reg=1.0, iters=5, map_reg=0.0))
+    try:
+        build_scores("F", R)
+    except ValueError:
+        return
+    raise AssertionError("config F without F should have raised")
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
     for fn in fns:
