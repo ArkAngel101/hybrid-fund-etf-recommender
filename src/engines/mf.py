@@ -89,21 +89,43 @@ def blend_weights(R_train, K):
     return np.minimum(n / K, 1.0)
 
 
+def valid_features(F):
+    """True for funds whose feature row can be mapped: all values finite and not all zero.
+
+    An all-zero row is what the one-hot encoder produces when every attribute is unknown; the
+    linear mapping would turn it into the bias vector, i.e. a placeholder, so it counts as invalid.
+    """
+    F = np.asarray(F, dtype=np.float64)
+    finite = np.isfinite(F).all(axis=1)
+    nonzero = np.abs(np.where(np.isfinite(F), F, 0.0)).sum(axis=1) > 0
+    return finite & nonzero
+
+
 def mf_map_scores(R_train, F, factors=32, reg=0.1, alpha=10.0, iters=15, map_method="linear",
                   map_reg=1.0, map_k=20, K=0, seed=42, return_parts=False):
     """Full method: ALS + attribute mapping + per-fund alpha. Returns (n_users, n_funds) float32.
 
-    K controls the per-fund blend (see blend_weights). Scores are shifted to be non-negative,
-    matching the convention of the other engines (held funds are masked later in top_k).
+    K controls the per-fund blend (see blend_weights). Scorable funds get non-negative scores.
+
+    Missing features (see valid_features): the mapping is fitted only on warm funds with valid
+    features. A warm fund with invalid features keeps its pure MF vector (alpha = 1). A cold fund
+    with invalid features cannot be scored at all, so it gets -inf and is excluded from the
+    candidate pool (top_k never returns a -inf fund); it is never given a placeholder score.
     """
     R = np.asarray(R_train, dtype=np.float64)
+    F = np.asarray(F, dtype=np.float64)
+    ok = valid_features(F)
+    F_safe = np.where(np.isfinite(F), F, 0.0)
     U, V = als_implicit(R, factors=factors, reg=reg, alpha=alpha, iters=iters, seed=seed)
     warm = (R > 0).sum(axis=0) > 0
-    V_map = fit_mapping(F, V, warm, method=map_method, reg=map_reg, k=map_k)
-    a = blend_weights(R, K)[:, None]
+    V_map = fit_mapping(F_safe, V, warm & ok, method=map_method, reg=map_reg, k=map_k)
+    a = np.where(warm & ~ok, 1.0, blend_weights(R, K))[:, None]
     V_final = a * V + (1.0 - a) * V_map
     S = U @ V_final.T
-    S = (S - S.min()).astype(np.float32)
+    excluded = ~warm & ~ok
+    S = S - S[:, ~excluded].min() if (~excluded).any() else S
+    S[:, excluded] = -np.inf
+    S = S.astype(np.float32)
     if return_parts:
-        return S, {"U": U, "V": V, "V_map": V_map, "alpha": a[:, 0]}
+        return S, {"U": U, "V": V, "V_map": V_map, "alpha": a[:, 0], "excluded": excluded}
     return S

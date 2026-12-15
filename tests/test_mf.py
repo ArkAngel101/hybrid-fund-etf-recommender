@@ -10,7 +10,9 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from src.engines.mf import als_implicit, blend_weights, fit_mapping, mf_map_scores   # noqa: E402
+from src.engines.mf import (als_implicit, blend_weights, fit_mapping, mf_map_scores,  # noqa: E402
+                           valid_features)
+from src.evaluation.metrics import top_k                                             # noqa: E402
 from test_engines import toy_clusters                                                # noqa: E402
 
 
@@ -63,9 +65,36 @@ def test_full_method_ranks_cold_funds_by_cluster():
     R, F, user_c, fund_c, cold = toy_clusters()
     S = mf_map_scores(R, F, factors=4, reg=1.0, alpha=5.0, iters=10, map_reg=0.0)
     assert S.shape == R.shape and S.dtype == np.float32 and S.min() >= 0
+    assert np.isfinite(S).all()
     cold_idx = np.flatnonzero(cold)
     best_cold = cold_idx[S[:, cold_idx].argmax(axis=1)]
     assert (fund_c[best_cold] == user_c).mean() > 0.9           # the right cold fund per cluster
+
+
+def test_valid_features_flags_nan_and_all_zero_rows():
+    F = np.array([[1.0, 0.0], [np.nan, 1.0], [0.0, 0.0], [0.2, 0.3]])
+    assert valid_features(F).tolist() == [True, False, False, True]
+
+
+def test_cold_fund_with_missing_features_is_excluded_not_placeholdered():
+    R, F, user_c, fund_c, cold = toy_clusters()
+    F = F.astype(np.float64).copy()
+    c0, c1 = np.flatnonzero(cold)[:2]
+    F[c0, 0] = np.nan                                  # cold fund, missing attribute
+    F[c1] = 0.0                                        # cold fund, every attribute unknown
+    w = np.flatnonzero(~cold)[0]
+    F[w, 1] = np.nan                                   # warm fund, missing attribute
+    S, parts = mf_map_scores(R, F, factors=4, reg=1.0, alpha=5.0, iters=10, map_reg=0.0,
+                             return_parts=True)
+    assert np.isneginf(S[:, [c0, c1]]).all()
+    assert parts["excluded"].sum() == 2
+    keep = np.ones(R.shape[1], dtype=bool)
+    keep[[c0, c1]] = False
+    assert np.isfinite(S[:, keep]).all() and S[:, keep].min() >= 0
+    assert parts["alpha"][w] == 1.0                    # warm fund keeps its MF vector
+    assert np.isfinite(parts["V_map"]).all()           # mapping fitted without NaNs
+    tk = top_k(S, R, k=10)
+    assert not np.isin(tk, [c0, c1]).any()             # never recommended
 
 
 if __name__ == "__main__":
