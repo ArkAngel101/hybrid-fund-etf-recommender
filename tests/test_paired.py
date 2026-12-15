@@ -52,6 +52,30 @@ def test_bootstrap_detects_a_real_gap_and_a_null_gap():
     assert again[0][3:5] == paired_bootstrap(pu, [("hi", "lo")], n_boot=500, seed=0)[0][3:5]   # seeded
 
 
+def test_per_user_cold_recall_matches_shared_metric_and_bootstrap_row():
+    from src.evaluation.metrics import cold_fund_recall
+    rng = np.random.default_rng(3)
+    n_u, n_f = 300, 40
+    cold = np.zeros(n_f, dtype=bool)
+    cold[:8] = True
+    R_train = (rng.random((n_u, n_f)) < 0.1) & ~cold[None, :]
+    R_test = (rng.random((n_u, n_f)) < 0.08) & ~R_train
+    good = rng.random((n_u, n_f)) + 2.0 * R_test * cold[None, :]       # finds cold test funds
+    bad = rng.random((n_u, n_f)) - 5.0 * cold[None, :]                 # never ranks cold funds
+    p, n, cr = per_user_metrics(good, R_train, R_test, k=10, cold_flags=cold)
+    assert len(cr) == len(p)
+    tk = top_k(good, R_train, k=10)
+    expect, _ = cold_fund_recall(tk, R_test, cold, k=10)
+    assert np.isclose(np.nanmean(cr), expect)
+    pu = {"good": (p, n, cr), "bad": per_user_metrics(bad, R_train, R_test, k=10, cold_flags=cold)}
+    rows = [r for r in paired_bootstrap(pu, [("good", "bad")], n_boot=300, seed=0) if r[1] == "ColdRecall@10"]
+    assert len(rows) == 1 and rows[0][2] > 0 and rows[0][5]
+    two = {k: v[:2] for k, v in pu.items()}                            # old 2-tuple callers unchanged
+    old = paired_bootstrap(two, [("good", "bad")], n_boot=300, seed=0)
+    assert old == [r for r in paired_bootstrap(pu, [("good", "bad")], n_boot=300, seed=0)
+                   if r[1] != "ColdRecall@10"]
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
     for fn in fns:
