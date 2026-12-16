@@ -1,21 +1,23 @@
 ## Deployment Specification
 
-**Serving architecture.** Training runs offline as a nightly batch job. It fits the factorisation and the attribute mapping, then writes three artefacts to an in-memory store: investor vectors (64 floats each), a 600 × 64 fund matrix in which cold funds carry mapped vectors, and each investor's suitability mask. Per request, the service looks up the investor's vector and risk level, scores all 600 funds with one matrix-vector product, removes funds already held, applies the suitability mask and returns the top 10 with a short attribute-based explanation. A new fund needs no retraining: once its attributes are on file, the mapping gives it a vector at its next refresh.
+**Serving architecture.** A nightly batch job fits the factorisation and the mapping. It writes investor vectors and a 600 × 64 fund matrix, in which cold funds carry mapped vectors, to an in-memory store. Per request, the service fetches the investor's vector and risk level, scores all funds with one matrix-vector product, removes funds already held, applies the suitability mask and returns the top 10 with an attribute-based explanation. A new fund gets a vector as soon as its attributes are on file, with no retraining.
 
-**Latency budget.** The target is p95 below 100 ms end to end. Of that, 5 ms is for scoring, 15 ms for feature lookup and the rest for gateway, rendering and network. Measured in the notebook, scoring, masking and top-10 take 0.021 ms at p95 per investor (item-CF: 0.035 ms). Full retraining of 10,000 investors by 600 funds takes 11.5 s on a laptop CPU, so a nightly retrain is cheap.
+**Latency budget.** The target is p95 below 100 ms end to end: 5 ms for scoring, 15 ms for feature lookup, and the rest for the gateway, rendering and network. In the notebook, scoring, masking and top-10 take 0.022 ms at p95 (item-CF: 0.043 ms), and full retraining takes 14.0 s on a laptop CPU (timings are machine-dependent).
 
-**Fallbacks.** If scoring errors or has not returned by 80 ms, the service degrades in stages. First it serves the Phase 1 hybrid; if that is unavailable, a single engine (item-CF for investors with history, tuned CBF for thin profiles); and finally a popularity list. Investors with no history at all go straight to the popularity list. The suitability mask is applied at every stage and never degrades: if the risk profile cannot be read, nothing is recommended.
+**Fallbacks.** If scoring errors or exceeds 80 ms, the service degrades in stages: first to the Phase 1 hybrid, then to a single engine (item-CF, or tuned CBF for thin profiles), then to a popularity list. Investors with no history start at the popularity list. The suitability mask applies at every stage. If the risk profile cannot be read, nothing is recommended.
 
 **Monitoring and retraining.**
 
-| Metric | Threshold and action |
+| Metric | Trigger and action |
 |---|---|
-| Suitability violations in served lists | Any non-zero count: page on-call and switch to the popularity fallback |
-| Replay NDCG@10 on the previous week's interactions | More than 10% below the validation value (0.139): retrain and re-tune |
-| Catalogue coverage (weekly) | Below 0.40, the tuning floor: investigate popularity concentration |
-| Share of impressions on the top 20 funds | Above 40%: enable diversity re-ranking (see Ethics) |
-| Cold-fund impression share | Below half the cold funds' share of the eligible catalogue: check the mapping |
-| p95 latency, error rate, fallback rate | p95 above 100 ms or fallback above 1% of requests: alert |
-| New funds since the last re-tune | More than 10% of the catalogue: refit the mapping and re-tune |
+| Suitability violations in served lists | Any: page on-call, switch to popularity fallback |
+| Replay NDCG@10 on last week's interactions | More than 10% below validation (0.139): retrain and re-tune |
+| Weekly catalogue coverage | Below 0.40: investigate concentration |
+| Impression share of the top 20 funds | Above 40%: enable diversity re-ranking |
+| Cold-fund impression share | Below half their share of eligible funds: check the mapping |
+| p95 latency; fallback rate | Above 100 ms, or above 1% of requests: alert |
+| New funds since last re-tune | Above 10% of catalogue: refit and re-tune |
 
-Factors are refreshed nightly. A full re-tune runs quarterly, or sooner when a threshold above is crossed.
+Factors refresh nightly. A full re-tune runs quarterly, or sooner when a trigger fires.
+
+**At 10× scale** (100,000 investors, 6,000 funds), ALS cost grows roughly with the number of interactions. Retraining would move from seconds to minutes, still feasible nightly. Scoring 6,000 funds remains one small matrix-vector product. Beyond that, an approximate nearest-neighbour index would replace exhaustive scoring, with suitability applied as a pre-filter so the index cannot return unsuitable funds. Masks would be computed from risk levels on request instead of being stored. The item-CF fallback's 6,000 × 6,000 similarity matrix would need top-k sparsification. Concentration would also matter more, because recommendation-driven flows could become large enough to move small funds.

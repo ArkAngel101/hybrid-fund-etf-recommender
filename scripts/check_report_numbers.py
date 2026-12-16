@@ -22,7 +22,7 @@ REPORT = ROOT / "report" / "phase2" / "full_report_phase2.md"
 CONSTANTS = {
     "1", "2", "3", "5", "6", "10", "15", "20", "40", "42", "54", "60", "64", "72", "80", "100", "162",
     "200", "540", "600", "922", "2,000", "10,000", "0.40", "0.4", "1.0", "0.7",
-    "6650", "2111", "2210", "2014", "65", "25", "1952", "2002", "2008", "2010", "2019", "2023", "2025", "2,178",
+    "6650", "2020", "100,000", "6,000", "2111", "2210", "2014", "65", "25", "1952", "2002", "2008", "2010", "2019", "2023", "2025", "2,178",
     "1,800", "2,200", "43", "44", "45", "46", "34", "86031", "97990", "12", "4", "331", "370", "263", "272", "176", "185",
     "77", "91", "349", "496", "173", "7", "39", "46", "1", "50", "5.0", "30",
 }
@@ -84,15 +84,21 @@ def strict_claims():
     fc = [float(r["ColdRecall@10"]) for r in csv.DictReader(open(ROOT / "results" / "phase2" / "robustness.csv"))
           if r["config"] == F]
     fcold_spread = max(fc) - min(fc)
+    seg = list(csv.DictReader(open(ROOT / "results" / "phase2" / "segments.csv")))
+    sg = lambda grp, c, m: float(next(r[m] for r in seg if r["group"].startswith(grp) and r["config"] == c))  # noqa: E731
+    groups = sorted({r["group"].split(" ")[0] for r in seg})
+    segm = {gname: sg(gname, F, "NDCG@10") - sg(gname, E, "NDCG@10") for gname in groups}
+    f_best_all = all(sg(gname, F, "NDCG@10") == max(sg(gname, c, "NDCG@10") for c in
+                     {r["config"] for r in seg}) for gname in groups)
     nb = json.load(open(ROOT / "notebooks" / "phase2_fund_recommender.ipynb"))
     out = "".join("".join(o.get("text", "")) for c in nb["cells"] if c["cell_type"] == "code"
                   for o in c.get("outputs", []))
     lat = lambda pat: float(re.search(pat, out).group(1))                   # noqa: E731
     claims += [
-        ("notebook F p95 latency", "0.021 ms at p95", lat(r"F \(MF \+ mapping\)\s+per request:.*p95 ([\d.]+) ms"), 0.021),
-        ("notebook CF p95 latency", "item-CF: 0.035 ms", lat(r"item-CF \(fallback\)\s+per request:.*p95 ([\d.]+) ms"), 0.035),
-        ("notebook retrain seconds", "takes 11.5 s", lat(r"full retraining of F.*: ([\d.]+) s"), 11.5),
-        ("exec summary latency", "about 0.02 ms", lat(r"F \(MF \+ mapping\)\s+per request:.*p95 ([\d.]+) ms"), 0.02),
+        ("notebook F p95 latency", "0.022 ms at p95", lat(r"F \(MF \+ mapping\)\s+per request:.*p95 ([\d.]+) ms"), 0.022),
+        ("notebook CF p95 latency", "item-CF: 0.043 ms", lat(r"item-CF \(fallback\)\s+per request:.*p95 ([\d.]+) ms"), 0.043),
+        ("notebook retrain seconds", "takes 14.0 s", lat(r"full retraining of F.*: ([\d.]+) s"), 14.0),
+        ("exec summary latency", "Scoring takes 0.02 ms", lat(r"F \(MF \+ mapping\)\s+per request:.*p95 ([\d.]+) ms"), 0.02),
         ("alpha=80 coverage", "coverage 0.69,", float(a80["coverage_val"]), 0.69),
         ("alpha=80 NDCG", "validation NDCG 0.130", float(a80["ndcg10_val"]), 0.130),
         ("settings meeting both", "Ten of the 72", sum(r["meets_cold"] == "True" and r["meets_coverage"] == "True"
@@ -104,37 +110,48 @@ def strict_claims():
         ("robust F-Dt cold min", "ranged from −0.031 to +0.014", rw["F_minus_Dt_cold_min"], -0.031),
         ("robust F-Dt cold max", "ranged from −0.031 to +0.014", rw["F_minus_Dt_cold_max"], 0.014),
         ("robust F cold spread", "by up to 0.07 for F", fcold_spread, 0.07),
-        ("cold recall Phase 1 = 0.032", "cold recall at 0.032", g(s, E, "ColdRecall@10"), 0.032),
+        ("cold recall Phase 1 = 0.032", "recall at 0.032", g(s, E, "ColdRecall@10"), 0.032),
         ("random cold = 0.028", "random list (0.028)", g(s, RND, "ColdRecall@10"), 0.028),
         ("F NDCG 0.138", "NDCG@10 of 0.138", g(s, F, "NDCG@10"), 0.138),
-        ("E NDCG 0.127", "hybrid scored 0.127", g(s, E, "NDCG@10"), 0.127),
-        ("Dt NDCG 0.056", "baseline 0.056", g(s, Dt, "NDCG@10"), 0.056),
-        ("D NDCG 0.049", "from 0.049 to 0.056", g(s, D, "NDCG@10"), 0.049),
+        ("E NDCG 0.127", "against 0.127 for the Phase 1 hybrid", g(s, E, "NDCG@10"), 0.127),
+        ("D->Dt NDCG from", "from 0.049 to 0.056", g(s, D, "NDCG@10"), 0.049),
+        ("D->Dt NDCG to", "from 0.049 to 0.056", g(s, Dt, "NDCG@10"), 0.056),
         ("Dt relative gain 14%", "a 14% relative gain", (g(s, Dt, "NDCG@10") / g(s, D, "NDCG@10") - 1) * 100, 14),
-        ("F cold 0.094", "to 0.094", g(s, F, "ColdRecall@10"), 0.094),
+        ("Dt-D NDCG resolved", "interval excludes zero", pr[("suitability", "Dt - D", "NDCG@10")]["excludes_zero"] == "True", True),
+        ("E->F cold from", "from 0.032 to 0.094", g(s, E, "ColdRecall@10"), 0.032),
+        ("E->F cold to", "from 0.032 to 0.094", g(s, F, "ColdRecall@10"), 0.094),
         ("coverage E 0.682", "0.682", g(s, E, "Coverage"), 0.682),
         ("coverage F 0.438", "0.438", g(s, F, "Coverage"), 0.438),
         ("F-E NDCG +0.011", "rises by 0.011", b("F - E", "NDCG@10", "mean_diff"), 0.011),
         ("F-E NDCG lo", "+0.006 to +0.016", b("F - E", "NDCG@10", "ci_low"), 0.006),
         ("F-E NDCG hi", "+0.006 to +0.016", b("F - E", "NDCG@10", "ci_high"), 0.016),
         ("F-E precision", "precision by 0.005", b("F - E", "Precision@10", "mean_diff"), 0.005),
+        ("F-C NDCG resolved", "as they do against item-CF", pr[("suitability", "F - C", "NDCG@10")]["excludes_zero"] == "True", True),
         ("F-E cold", "(+0.062, interval +0.043 to +0.080)", b("F - E", "ColdRecall@10", "mean_diff"), 0.062),
         ("F-E cold lo", "+0.043 to +0.080", b("F - E", "ColdRecall@10", "ci_low"), 0.043),
         ("F-E cold hi", "+0.043 to +0.080", b("F - E", "ColdRecall@10", "ci_high"), 0.080),
-        ("F-Dt cold", "difference is −0.003", b("F - Dt", "ColdRecall@10", "mean_diff"), -0.003),
+        ("F-Dt cold (summary)", "the difference is −0.003", b("F - Dt", "ColdRecall@10", "mean_diff"), -0.003),
+        ("F-Dt cold (eval)", "differs by −0.003", b("F - Dt", "ColdRecall@10", "mean_diff"), -0.003),
         ("F-Dt cold lo", "−0.024 to +0.017", b("F - Dt", "ColdRecall@10", "ci_low"), -0.024),
         ("F-Dt cold hi", "−0.024 to +0.017", b("F - Dt", "ColdRecall@10", "ci_high"), 0.017),
-        ("ablation no mapping NDCG", "NDCG to 0.130", g(s, "-- F without mapping", "NDCG@10"), 0.130),
-        ("ablation kNN NDCG", "NDCG at 0.132", g(s, "-- F kNN mapping", "NDCG@10"), 0.132),
-        ("ablation kNN cold", "recall to 0.028", g(s, "-- F kNN mapping", "ColdRecall@10"), 0.028),
-        ("ablation K=100 coverage", "slightly, to 0.417", g(s, "-- F per-fund alpha K=100", "Coverage"), 0.417),
-        ("K=100 NDCG", "0.1379 against 0.1380", g(s, "-- F per-fund alpha K=100", "NDCG@10"), 0.1379),
-        ("F NDCG 4dp", "0.1379 against 0.1380", g(s, F, "NDCG@10"), 0.1380),
+        ("ablation no mapping cold", "Without the mapping, cold recall falls to zero", g(s, "-- F without mapping", "ColdRecall@10") == 0, True),
+        ("ablation kNN cold", "it falls to 0.028", g(s, "-- F kNN mapping", "ColdRecall@10"), 0.028),
+        ("seg heavy F", "heavy investors (0.151 against 0.137)", sg("heavy", F, "NDCG@10"), 0.151),
+        ("seg heavy E", "heavy investors (0.151 against 0.137)", sg("heavy", E, "NDCG@10"), 0.137),
+        ("seg light F", "light ones (0.122 against 0.114)", sg("light", F, "NDCG@10"), 0.122),
+        ("seg light E", "light ones (0.122 against 0.114)", sg("light", E, "NDCG@10"), 0.114),
+        ("seg cons F", "conservative investors (0.147 against 0.125)", sg("conservative", F, "NDCG@10"), 0.147),
+        ("seg cons E", "conservative investors (0.147 against 0.125)", sg("conservative", E, "NDCG@10"), 0.125),
+        ("seg cons margin largest", "and largest for conservative", max(segm, key=segm.get) == "conservative", True),
+        ("seg F best everywhere", "highest NDCG@10 in every segment", f_best_all, True),
+        ("seg cold cons F", "is 0.170 for conservative", sg("conservative", F, "ColdRecall@10"), 0.170),
+        ("seg cold aggr F (eval)", "only 0.008 for aggressive", sg("aggressive", F, "ColdRecall@10"), 0.008),
+        ("seg cold aggr F (limits)", "it falls to 0.008", sg("aggressive", F, "ColdRecall@10"), 0.008),
+        ("seg cold aggr Dt", "tuned CBF reaches 0.053", sg("aggressive", Dt, "ColdRecall@10"), 0.053),
         ("val NDCG 0.139", "(0.139)", mf["validation"]["ndcg10_val"], 0.139),
         ("factors 64", "64 factors", mf["params"]["mf_factors"], 64),
         ("alpha 40", "α = 40", mf["params"]["mf_alpha"], 40),
         ("reg 200", "regularisation 200", mf["params"]["mf_reg"], 200),
-        ("unfiltered same direction", "Unfiltered results agree", g(u, F, "NDCG@10") > g(u, E, "NDCG@10"), True),
     ]
     return claims
 

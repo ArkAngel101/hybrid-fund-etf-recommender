@@ -357,6 +357,38 @@ plt.suptitle("Test split, suitability filter on", y=1.02); plt.tight_layout(); p
 ''')
 
 md("""
+### Segment-level results
+
+The same frozen models on the same 2,000 test investors, split two ways: by **activity** (training interactions
+below the median of 7 vs at or above it) and by **risk profile** (conservative 1-2, moderate 3, aggressive 4-5).
+""")
+code('''
+seg_cfgs = ["A popularity", "C item-CF IUF adj", "Dt CBF tuned", "E hybrid (Phase 1)", "F MF + mapping"]
+n_act, rsk = (R_train[idx] > 0).sum(1), np.asarray(risk_level)[idx]
+segs = {"light (5-6 interactions)": n_act <= 6, "heavy (7-9 interactions)": n_act >= 7,
+        "conservative (1-2)": rsk <= 2, "moderate (3)": rsk == 3, "aggressive (4-5)": rsk >= 4}
+seg_res = {}
+for g, m in segs.items():
+    seg_res[g] = {r["config"]: r for r in run_configs({c: scores[c] for c in seg_cfgs}, R_train, R_test, cold,
+                                                       idx[m], F=F, k=K, allowed=allowed)["rows"]}
+print(f"{'segment':<27}{'n':>5}   NDCG@10 / cold recall@10")
+print(f"{'':<32}" + "".join(f"{c.split(' ')[0]:>15}" for c in seg_cfgs))
+for g, m in segs.items():
+    print(f"{g:<27}{int(m.sum()):>5}" + "".join(
+        f"{seg_res[g][c]['NDCG@10']:>9.4f}/{seg_res[g][c]['ColdRecall@10']:.3f}" for c in seg_cfgs))
+
+fig, axs = plt.subplots(1, 2, figsize=(12, 3.6), gridspec_kw={"width_ratios": [2, 3]})
+for ax, groups, title in ((axs[0], list(segs)[:2], "investor activity"), (axs[1], list(segs)[2:], "risk profile")):
+    x = np.arange(len(groups))
+    for i, (c, col) in enumerate(zip(seg_cfgs, [SLATE, NAVY, AMBER, PLUM, TEAL])):
+        ax.bar(x + (i - 2) * 0.16, [seg_res[g][c]["NDCG@10"] for g in groups], 0.16, color=col, label=c)
+    ax.set_xticks(x, [g.replace(" (", "\\n(") for g in groups]); ax.set_title(f"NDCG@10 by {title}")
+h, lab = axs[0].get_legend_handles_labels()
+fig.legend(h, lab, loc="lower center", ncol=5, fontsize=8, frameon=False, bbox_to_anchor=(0.5, -0.06))
+plt.tight_layout(rect=(0, 0.06, 1, 1)); plt.show()
+''')
+
+md("""
 ### Robustness across resplits
 
 One split could flatter F. Here the 60 cold funds and every investor's split are re-drawn under four more seeds

@@ -3,7 +3,7 @@
 Target: 1,800 to 2,200 words across the six sections, excluding the title, references and the
 individual-contributions appendix. Assemble and count with:
 
-    python scripts/assemble_report_phase2.py     # writes full_report_phase2.md, fails if a placeholder is left
+    python scripts/assemble_report_phase2.py --docx   # full_report_phase2.md + the two .docx files
     python scripts/check_report_numbers.py       # every number against results/ and the notebook output
 
 Every number comes from `results/phase2/` (test run, `scripts/run_phase2.py`) or
@@ -19,7 +19,8 @@ Every number comes from `results/phase2/` (test run, `scripts/run_phase2.py`) or
 | `05_ethics.md` | Ethical risk assessment | Jiahe (lead, regulations), Bijay (mis-selling), Guanglei (concentration) | Final (written by Bijay) |
 | `06_limitations.md` | Limitations | Khushi | Final (written by Bijay from Khushi's points) |
 | `references.md` | References (APA) | everyone | |
-| `07_individual_contributions.md` | Appendix, not counted | everyone | Final |
+| `07_individual_contributions.md` | Appendix: team reflections (contributions + one lesson each), not counted | everyone | Final; teammates' lessons drafted by Bijay from their work |
+| `individual_statement_bijay.md` | Bijay's own statement of contribution (submitted separately) | Bijay | Final |
 
 Phase 2 code and results: Config F (`src/engines/mf.py`, Bijay), tuned CBF Dt (`src/engines/cbf_tuned.py`,
 Guanglei; results and robustness check in `results/cbf_tuning_results/` and `notebooks/cbf_tuning_experiment.ipynb`),

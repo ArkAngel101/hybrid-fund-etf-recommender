@@ -4,7 +4,8 @@
 
 | Item | Where it is | What goes in Canvas |
 |---|---|---|
-| Report, 1,800 to 2,200 words | `report/phase2/full_report_phase2.md` (assembled by `python scripts/assemble_report_phase2.py`; sections and owners in `report/phase2/README.md`) | Paste the text, or a PDF/Doc export with the links inside |
+| Report, 1,800 to 2,200 words | `report/phase2/Report_phase2_fund_recommender.docx`, built by `python scripts/assemble_report_phase2.py --docx` from the section files (owners in `report/phase2/README.md`). Replace PASTE-COLAB-LINK-HERE under the title first | Upload the .docx (or its PDF export) |
+| Statement of individual contribution | `report/phase2/Individual_Contribution_Bijay.docx` (each member submits their own, plus a copy of the report) | Upload with the report |
 | Notebook (.ipynb) | `notebooks/phase2_fund_recommender.ipynb` (executed; self-contained, Runtime > Run all takes about 9 minutes) | A Google Colab link, made exactly as described below for the midterm notebook |
 
 The numbers are frozen in `results/phase2/` and the notebook prints the same values. If anything is rerun, rerun

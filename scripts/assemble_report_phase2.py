@@ -17,11 +17,14 @@ TITLE = """# A Hybrid Mutual Fund and ETF Recommender, Phase 2: Fixing Cold Star
 
 AAI 6650 Recommender Systems, Final Capstone, Group A
 Khushi Asopa, Bijay Kumar Chhetri, Guanglei Han, Jiahe Cao
+
+Implementation notebook (Google Colab): PASTE-COLAB-LINK-HERE
 """
 
 
 def words(md):
     md = re.sub(r"^\|[-| :]+\|$", "", md, flags=re.M)          # table rules
+    md = re.sub(r"\]\([^)]*\)", "]", md)                          # image paths
     return len(re.findall(r"[A-Za-z0-9][A-Za-z0-9.,%'’@/+=·×-]*", md))
 
 
@@ -43,6 +46,14 @@ def main():
     print(f"  {'(appendix) contributions':<26} {words(contrib):>5} words, not counted")
     out.write_text(TITLE + "\n" + "\n\n".join(parts) + "\n\n" + refs + "\n\n" + contrib + "\n")
     print(f"wrote {out}")
+    if "--docx" in sys.argv:
+        import subprocess
+        ref = ROOT / "report" / "hybrid_fund_recommender_report.docx"      # midterm styling
+        for src, dst in ((out, DIR / "Report_phase2_fund_recommender.docx"),
+                         (DIR / "individual_statement_bijay.md", DIR / "Individual_Contribution_Bijay.docx")):
+            subprocess.run(["pandoc", str(src), "-o", str(dst), f"--resource-path={DIR}",
+                            f"--reference-doc={ref}"], check=True, cwd=DIR)
+            print(f"wrote {dst}")
 
 
 if __name__ == "__main__":
