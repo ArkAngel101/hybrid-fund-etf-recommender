@@ -2,6 +2,9 @@ filter,comparison,metric,mean_diff,ci_low,ci_high,excludes_zero
 unfiltered,F - E,Precision@10,0.007150,0.005200,0.009100,True
 unfiltered,F - E,NDCG@10,0.015517,0.009760,0.021360,True
 unfiltered,F - E,ColdRecall@10,0.105748,0.084599,0.126356,True
+unfiltered,F - Dt,Precision@10,0.027200,0.024400,0.030200,True
+unfiltered,F - Dt,NDCG@10,0.099951,0.089073,0.111009,True
+unfiltered,F - Dt,ColdRecall@10,0.024403,0.000000,0.048807,False
 unfiltered,F - D,Precision@10,0.028150,0.025400,0.031000,True
 unfiltered,F - D,NDCG@10,0.104810,0.093656,0.115860,True
 unfiltered,F - D,ColdRecall@10,0.026030,0.002711,0.049349,True
@@ -14,9 +17,15 @@ unfiltered,F - A,ColdRecall@10,0.113341,0.093275,0.133419,True
 unfiltered,E - D,Precision@10,0.021000,0.018300,0.023750,True
 unfiltered,E - D,NDCG@10,0.089294,0.078557,0.099642,True
 unfiltered,E - D,ColdRecall@10,-0.079718,-0.096543,-0.062893,True
+unfiltered,Dt - D,Precision@10,0.000950,-0.000450,0.002350,False
+unfiltered,Dt - D,NDCG@10,0.004859,0.000253,0.009877,True
+unfiltered,Dt - D,ColdRecall@10,0.001627,-0.013015,0.016269,False
 suitability,F - E,Precision@10,0.004650,0.002950,0.006500,True
 suitability,F - E,NDCG@10,0.011095,0.005997,0.016481,True
 suitability,F - E,ColdRecall@10,0.061822,0.043384,0.080260,True
+suitability,F - Dt,Precision@10,0.021000,0.018200,0.023750,True
+suitability,F - Dt,NDCG@10,0.081810,0.070870,0.092555,True
+suitability,F - Dt,ColdRecall@10,-0.003254,-0.024403,0.017354,False
 suitability,F - D,Precision@10,0.022250,0.019549,0.024900,True
 suitability,F - D,NDCG@10,0.088705,0.077600,0.099408,True
 suitability,F - D,ColdRecall@10,0.003254,-0.016811,0.023319,False
@@ -29,3 +38,6 @@ suitability,F - A,ColdRecall@10,0.093818,0.076464,0.112798,True
 suitability,E - D,Precision@10,0.017600,0.015100,0.020000,True
 suitability,E - D,NDCG@10,0.077610,0.066766,0.087694,True
 suitability,E - D,ColdRecall@10,-0.058568,-0.074295,-0.042842,True
+suitability,Dt - D,Precision@10,0.001250,-0.000150,0.002650,False
+suitability,Dt - D,NDCG@10,0.006895,0.002033,0.012014,True
+suitability,Dt - D,ColdRecall@10,0.006508,-0.007050,0.019523,False

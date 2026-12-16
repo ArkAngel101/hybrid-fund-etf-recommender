@@ -7,7 +7,8 @@ the fixed sample of 2,000 users, k = 10). R_test is never used here.
 
 Selection rule (src/engines/tuning_mf.py), fixed before the grid is run:
     maximise NDCG@10 on validation, subject to
-      (1) cold-fund recall@10 >= that of Config D (CBF only) on the same validation users, and
+      (1) cold-fund recall@10 >= that of the content-based baseline on the same validation users
+          (the stricter of original Config D and Guanglei's tuned CBF, Config Dt), and
       (2) catalogue coverage >= COVERAGE_FLOOR.
 If no setting meets both, the best setting meeting (1) is taken and the run says so loudly.
 
@@ -49,8 +50,11 @@ def main():
         return evaluate_one("x", S[idx], R_train[idx], R_val[idx], cold_flags=cold, F=F,
                             k=K_EVAL, allowed=allowed[idx])
 
-    cold_target = ev(build_scores("D", R_train, F=F, cold_flags=cold, params=P1))["ColdRecall@10"]
-    print(f"CBF-only validation cold recall (constraint 1): {cold_target:.4f} | "
+    cold_d = ev(build_scores("D", R_train, F=F, cold_flags=cold, params=P1))["ColdRecall@10"]
+    cold_dt = ev(build_scores("Dt", R_train, fund_attributes=d["fund_attributes"]))["ColdRecall@10"]
+    cold_target = max(cold_d, cold_dt)
+    print(f"validation cold recall: D {cold_d:.4f}, Dt {cold_dt:.4f}")
+    print(f"CBF validation cold recall (constraint 1): {cold_target:.4f} | "
           f"coverage floor (constraint 2): {COVERAGE_FLOOR}")
     res = tune_mf(R_train, F, ev, cold_target, verbose=True)
     rows, best, params, fallback = res["rows"], res["best"], res["params"], res["fallback_used"]
@@ -61,8 +65,9 @@ def main():
     (out / "tables").mkdir(parents=True, exist_ok=True)
     json.dump({"params": params, "tuned_on": "validation only", "seed": SEED,
                "suitability_tolerance": TOL, "n_users": len(idx), "k": K_EVAL,
-               "rule": "max NDCG@10 s.t. cold recall >= CBF-only and coverage >= floor",
-               "coverage_floor": COVERAGE_FLOOR, "cbf_cold_recall_val": cold_target,
+               "rule": "max NDCG@10 s.t. cold recall >= max(D, Dt) and coverage >= floor",
+               "coverage_floor": COVERAGE_FLOOR, "cbf_cold_recall_val": cold_target, "cbf_d_cold_recall_val": cold_d,
+               "cbf_dt_cold_recall_val": cold_dt,
                "fallback_used": fallback, "grid": GRID,
                "validation": {k: best[k] for k in ("ndcg10_val", "precision10_val",
                                                    "coverage_val", "cold_recall10_val")}},

@@ -1,4 +1,4 @@
-"""Phase 2 test-set run: baselines A, C, D, E and the advanced Config F, plus F ablations.
+"""Phase 2 test-set run: baselines A, C, D, Dt (tuned CBF), E and the advanced Config F, plus F ablations.
 
     python scripts/tune_on_validation.py      # Phase 1 params (results/tuned_params.json)
     python scripts/tune_mf_on_validation.py   # Config F params (results/tuned_params_mf.json)
@@ -57,6 +57,7 @@ def main():
         "A popularity":            popularity_scores(R_train),
         "C item-CF IUF adj":       build_scores("C", R_train, F=F, cold_flags=cold, params=P1),
         "D CBF only":              build_scores("D", R_train, F=F, cold_flags=cold, params=P1),
+        "Dt CBF tuned":            build_scores("Dt", R_train, fund_attributes=d["fund_attributes"]),
         "E hybrid (Phase 1)":      build_scores("E", R_train, F=F, cold_flags=cold, params=P1),
         "F MF + mapping":          build_scores("F", R_train, F=F, params=PF),
     }
@@ -78,8 +79,8 @@ def main():
             print(f"  {r['config']:<28} NDCG {r['NDCG@10']:.4f}  P {r['Precision@10']:.4f}  "
                   f"Cov {r['Coverage']:.3f}  ColdR {r['ColdRecall@10']:.4f}")
 
-    pairs = [("F", "E"), ("F", "D"), ("F", "C"), ("F", "A"), ("E", "D")]
-    key = {"A": "A popularity", "C": "C item-CF IUF adj", "D": "D CBF only",
+    pairs = [("F", "E"), ("F", "Dt"), ("F", "D"), ("F", "C"), ("F", "A"), ("E", "D"), ("Dt", "D")]
+    key = {"A": "A popularity", "C": "C item-CF IUF adj", "D": "D CBF only", "Dt": "Dt CBF tuned",
            "E": "E hybrid (Phase 1)", "F": "F MF + mapping"}
     rows = []
     print("\n=== paired bootstrap (2,000 resamples), test set ===")
