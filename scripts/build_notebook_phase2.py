@@ -356,6 +356,37 @@ axs[1].legend(fontsize=8)
 plt.suptitle("Test split, suitability filter on", y=1.02); plt.tight_layout(); plt.show()
 ''')
 
+md("""
+### Robustness across resplits
+
+One split could flatter F. Here the 60 cold funds and every investor's split are re-drawn under four more seeds
+(43 to 46), with **all parameters frozen**: nothing is re-tuned. Seed 42 is the official split above.
+""")
+code('''
+from src.data_split.splits import make_cold_flags as _mcf, split_per_user as _spu
+rob = {}
+t0 = time.time()
+for s in [42, 43, 44, 45, 46]:
+    c_s = _mcf(R, n_cold=60, seed=s, fund_risk=fund_risk)
+    tr, va, te = _spu(R, c_s, seed=s)
+    sc = {"Dt CBF tuned": build_scores("Dt", tr, fund_attributes=attrs),
+          "E hybrid (Phase 1)": build_scores("E", tr, F=F, cold_flags=c_s, params=P),
+          "F MF + mapping": build_scores("F", tr, F=F, params=PF)}
+    rob[s] = {r["config"]: r for r in run_configs(sc, tr, te, c_s, idx, F=F, k=K, allowed=allowed)["rows"]}
+print(f"5 splits in {time.time() - t0:.0f}s, suitability filter on")
+print(f"{'seed':<6}{'F NDCG':>9}{'E NDCG':>9}{'F-E':>9}   {'F cold':>8}{'Dt cold':>9}{'E cold':>8}{'F-Dt':>9}")
+for s, r in rob.items():
+    f, e, dt = r["F MF + mapping"], r["E hybrid (Phase 1)"], r["Dt CBF tuned"]
+    print(f"{s:<6}{f['NDCG@10']:>9.4f}{e['NDCG@10']:>9.4f}{f['NDCG@10'] - e['NDCG@10']:>+9.4f}   "
+          f"{f['ColdRecall@10']:>8.4f}{dt['ColdRecall@10']:>9.4f}{e['ColdRecall@10']:>8.4f}"
+          f"{f['ColdRecall@10'] - dt['ColdRecall@10']:>+9.4f}")
+dNE = [r["F MF + mapping"]["NDCG@10"] - r["E hybrid (Phase 1)"]["NDCG@10"] for r in rob.values()]
+wc = sum(r["F MF + mapping"]["ColdRecall@10"] > r["E hybrid (Phase 1)"]["ColdRecall@10"] for r in rob.values())
+dFD = [r["F MF + mapping"]["ColdRecall@10"] - r["Dt CBF tuned"]["ColdRecall@10"] for r in rob.values()]
+print(f"F beats E on NDCG in {sum(x > 0 for x in dNE)}/5 (by {min(dNE):.3f} to {max(dNE):.3f}) and on cold recall in {wc}/5; "
+      f"F - Dt cold recall ranges {min(dFD):+.3f} to {max(dFD):+.3f}")
+''')
+
 # --------------------------------------------------------------------------- 6. deployment latency
 md("""
 ## 6. Deployment: serving latency
@@ -406,9 +437,9 @@ md("""
 * **The per-fund alpha adds nothing**: cold funds get alpha = 0 under any K, and blending warm funds' vectors with
   their mapped vectors barely moves the ranking (the K = 100 ablation in section 5). The deployed F uses K = 0; the
   gain comes from the mapping.
-* **One synthetic dataset, one split**: the attribute signal is as strong as the generator made it, so the mapping
-  may work less well on real funds. Guanglei's five-resplit check moves CBF NDCG by about 0.005 (one standard
-  deviation), so differences smaller than that should not be read as real.
+* **One synthetic dataset**: the attribute signal is as strong as the generator made it, so the mapping may work
+  less well on real funds. The conclusions hold across five resplits (section 5), but cold recall rests on only 60
+  funds and moves by up to 0.07 for F between splits.
 * **Retrospective tuning of Dt**: Dt was tuned after the test set had been read once for the other baselines. Its
   parameters were chosen on validation only, but the comparison is not fully pre-registered.
 
