@@ -4,7 +4,7 @@
 
 **Accuracy was bought with reach.** Coverage fell from 0.682 to 0.438. The 0.40 floor in tuning limits the drop; it does not remove it. A less concentrated setting existed (α = 80: coverage 0.69, validation NDCG 0.130), so this was a choice, not a necessity.
 
-**Synthetic data and one split.** All results come from one synthetic dataset. Attribute signal and investor behaviour are as strong as our generator made them, and real fund data are noisier, so the mapping may help less on them. Guanglei's five-resplit check shows CBF validation NDCG varying by about 0.005 (one standard deviation). Smaller differences should not be read as real; every gain we claim for F is larger.
+**Synthetic data.** All results come from one synthetic dataset, where attribute signal is as strong as our generator made it. Real fund data are noisier, so the mapping may help less. Cold recall rests on only 60 funds, and across resplits it moves by up to 0.07 for F.
 
 **Tuning order.** The tuned CBF was added after the test set had been read for the other baselines. Its parameters were chosen on validation alone, but the comparison is not fully pre-registered. It does not change F, whose tuning was rechecked against the new CBF and chose the same setting.
 

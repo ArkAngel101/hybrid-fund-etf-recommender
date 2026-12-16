@@ -1,6 +1,6 @@
 ## System Design
 
-Phase 1 combined item-based collaborative filtering (CF) and content-based filtering (CBF) in a switching-then-cascade hybrid (Burke, 2002), with a hard suitability filter. Its weak point was structural. CF cannot score a fund nobody has held, so the hybrid gave each of the 60 cold funds the *average* CF score of the candidate list as a placeholder. A placeholder near the middle of the distribution almost never beats the best warm funds, so cold funds rarely reached a top-10 list.
+Phase 1 combined item-based collaborative filtering (CF) and content-based filtering (CBF) in a switching-then-cascade hybrid (Burke, 2002), with a hard suitability filter. Its weak point was structural: CF cannot score a fund nobody has held, so the hybrid gave each of the 60 cold funds the *average* CF score of the candidate list as a placeholder. A placeholder near the middle of the distribution almost never beats the best warm funds, so cold funds rarely reached a top-10 list.
 
 Phase 2 replaces the placeholder with a real collaborative score (Config F). It has three steps.
 

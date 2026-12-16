@@ -39,7 +39,9 @@ def main():
     if left:
         sys.exit(f"placeholders left: {sorted(set(left))}")
     out = DIR / "full_report_phase2.md"
-    out.write_text(TITLE + "\n" + "\n\n".join(parts) + "\n\n" + refs + "\n")
+    contrib = (DIR / "07_individual_contributions.md").read_text().strip()
+    print(f"  {'(appendix) contributions':<26} {words(contrib):>5} words, not counted")
+    out.write_text(TITLE + "\n" + "\n\n".join(parts) + "\n\n" + refs + "\n\n" + contrib + "\n")
     print(f"wrote {out}")
 
 

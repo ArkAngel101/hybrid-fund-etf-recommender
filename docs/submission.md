@@ -5,7 +5,7 @@
 | Item | Where it is | What goes in Canvas |
 |---|---|---|
 | Report, 1,800 to 2,200 words | `report/phase2/full_report_phase2.md` (assembled by `python scripts/assemble_report_phase2.py`; sections and owners in `report/phase2/README.md`) | Paste the text, or a PDF/Doc export with the links inside |
-| Notebook (.ipynb) | `notebooks/phase2_fund_recommender.ipynb` (executed; self-contained, Runtime > Run all takes about 8 minutes) | A Google Colab link, made exactly as described below for the midterm notebook |
+| Notebook (.ipynb) | `notebooks/phase2_fund_recommender.ipynb` (executed; self-contained, Runtime > Run all takes about 9 minutes) | A Google Colab link, made exactly as described below for the midterm notebook |
 
 The numbers are frozen in `results/phase2/` and the notebook prints the same values. If anything is rerun, rerun
 `scripts/tune_mf_on_validation.py`, `scripts/run_phase2.py` and `python scripts/build_notebook_phase2.py --execute`

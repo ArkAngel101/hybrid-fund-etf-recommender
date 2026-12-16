@@ -1,6 +1,6 @@
 ## Executive Summary
 
-We built a hybrid mutual fund and ETF recommender for a retail brokerage app. It is evaluated on synthetic data covering 600 funds, with 2,000 investors in the test sample. Phase 2 targeted the biggest weakness of our Phase 1 system: cold-start funds with no interaction history. The Phase 1 hybrid gave these funds a placeholder score, which left cold recall at 0.032, barely above a random list (0.028).
+We built a mutual fund and ETF recommender for a retail brokerage app, evaluated on synthetic data (600 funds, 2,000 test investors). Phase 2 targeted the biggest weakness of our Phase 1 system: cold-start funds with no interaction history. The Phase 1 hybrid gave these funds a placeholder score, which left cold recall at 0.032, barely above a random list (0.028).
 
 Our advanced model (Config F) trains matrix factorisation on warm funds and learns a mapping from fund attributes to the learned fund factors (Gantner et al., 2010). This gives cold funds a real collaborative score instead of a placeholder. Warm and cold funds are then ranked on the same scale.
 

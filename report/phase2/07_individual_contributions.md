@@ -1,0 +1,11 @@
+## Individual Contributions (Phase 2)
+
+The advanced technique (fix cold start), the per-fund blend to test and the division of work were agreed in the team chat in December.
+
+**Bijay Kumar Chhetri** built the advanced model and ran the final evaluation. He implemented Config F: implicit ALS, a ridge and a kNN attribute-to-factor mapping, the per-fund blend, and the rule that excludes cold funds with missing features, with eight unit tests. He wrote the constrained validation-only tuning for F, re-checked item-CF on a wider grid, extended the paired bootstrap to cold-fund recall, and integrated the tuned CBF as Config Dt. He ran the final test run, the ablations and the five-split robustness check, built the Phase 2 Colab notebook, and wrote the system design, serving and latency, and mis-selling sections, the automated number check and the assembled report.
+
+**Guanglei Han** tuned the content-based baseline so that it is not a strawman. He searched 162 combinations of feature-block weights, profile aggregation and similarity on validation, locked the best setting, tested it on the test split with a paired bootstrap, and checked it over five validation resplits. He wrote the tuned engine that became Config Dt, and his integration notes flagged that Config F's tuning constraint had to be rechecked against the new baseline.
+
+**Khushi Asopa** set the Phase 2 scope and wrote the summary and fallback design. She mapped the brief and rubric to a task list and identified that a user-side blending weight could not move cold-fund recall, which led to the per-fund blend. She specified the rule that cold funds with unmappable features are excluded rather than given a placeholder, asked for the cold-recall bootstrap against CBF and for coverage to be reported, designed the staged fallback chain, and drafted the executive summary and the limitations analysis. Her midterm popularity baseline is Config A.
+
+**Jiahe Cao** proposed the cold-start direction the team adopted: a switching hybrid whose content and collaborative weights depend on interaction counts, α = min(n/K, 1), from Module 11. Tested per fund, it is the blend in the ablations. Jiahe's midterm evaluation framework (ranking metrics, cold-fund recall, coverage, the batched runner) produces every number in this report.
