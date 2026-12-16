@@ -1,0 +1,6 @@
+Repository snapshot: c20efec5a18e3de83c301d4a7c0ce93594bb160d
+Original D: {'weights': 'default', 'profile': 'decay_0.9', 'similarity': 'cosine'}
+Locked D: {'weights': 'category_up', 'profile': 'uniform', 'similarity': 'cosine'}
+Selection: validation NDCG@10 only. Keep original D available. Copy cbf_tuned.py to a new branch and call tuned_cbf_scores(R_train, fund_attributes, params) with params from cbf_tuned_params.json. Returns full float32 scores; apply existing top-K and suitability separately. Do not change global feature weights or ILD geometry.
+Config F saved validation ColdRecall@10=0.10174102, old D floor=0.09466812, new D floor=0.08977149. F numerically meets new floor: True (not rerun). Recheck Config F validation constraint if D is replaced; revalidate Config E if its CBF input changes. No other model was retuned.
+Five overlapping validation resplits, one synthetic dataset. Official test already used by team, so retrospective extension. Report any accuracy/cold recall/diversity trade-offs; not real investment suitability evidence.

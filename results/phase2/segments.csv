@@ -1,0 +1,26 @@
+segmentation,group,n_users,n_users_with_cold,config,NDCG@10,Precision@10,ColdRecall@10,Coverage
+activity,light (5-6 interactions),896,481,A popularity,0.098413,0.025000,0.000000,0.055000
+activity,light (5-6 interactions),896,481,C item-CF IUF adj,0.113061,0.028906,0.000000,0.488333
+activity,light (5-6 interactions),896,481,Dt CBF tuned,0.059681,0.017857,0.095634,0.968333
+activity,light (5-6 interactions),896,481,E hybrid (Phase 1),0.114451,0.029687,0.031185,0.625000
+activity,light (5-6 interactions),896,481,F MF + mapping,0.122307,0.034375,0.097713,0.408333
+activity,heavy (7-9 interactions),1104,441,A popularity,0.103507,0.030797,0.000000,0.056667
+activity,heavy (7-9 interactions),1104,441,C item-CF IUF adj,0.134669,0.036685,0.000000,0.391667
+activity,heavy (7-9 interactions),1104,441,Dt CBF tuned,0.053330,0.018207,0.098639,0.943333
+activity,heavy (7-9 interactions),1104,441,E hybrid (Phase 1),0.136985,0.038225,0.032880,0.561667
+activity,heavy (7-9 interactions),1104,441,F MF + mapping,0.150709,0.042844,0.089569,0.416667
+risk,conservative (1-2),908,466,A popularity,0.102076,0.029405,0.000000,0.035000
+risk,conservative (1-2),908,466,C item-CF IUF adj,0.121769,0.032489,0.000000,0.213333
+risk,conservative (1-2),908,466,Dt CBF tuned,0.070189,0.024449,0.133047,0.315000
+risk,conservative (1-2),908,466,E hybrid (Phase 1),0.125299,0.035903,0.050429,0.261667
+risk,conservative (1-2),908,466,F MF + mapping,0.146654,0.044053,0.169528,0.225000
+risk,moderate (3),471,212,A popularity,0.110440,0.028875,0.000000,0.025000
+risk,moderate (3),471,212,C item-CF IUF adj,0.127758,0.032696,0.000000,0.225000
+risk,moderate (3),471,212,Dt CBF tuned,0.041380,0.011677,0.068396,0.453333
+risk,moderate (3),471,212,E hybrid (Phase 1),0.127172,0.032272,0.028302,0.325000
+risk,moderate (3),471,212,F MF + mapping,0.130007,0.034607,0.025943,0.203333
+risk,aggressive (4-5),621,244,A popularity,0.092991,0.025926,0.000000,0.025000
+risk,aggressive (4-5),621,244,C item-CF IUF adj,0.127595,0.034622,0.000000,0.280000
+risk,aggressive (4-5),621,244,Dt CBF tuned,0.046907,0.013527,0.053279,0.688333
+risk,aggressive (4-5),621,244,E hybrid (Phase 1),0.129002,0.033816,0.000000,0.358333
+risk,aggressive (4-5),621,244,F MF + mapping,0.131361,0.035105,0.008197,0.191667

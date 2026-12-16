@@ -1,0 +1,9 @@
+{
+  "F_beats_E_NDCG": 5,
+  "F_beats_E_cold": 5,
+  "F_minus_Dt_cold_min": -0.031145717463848727,
+  "F_minus_Dt_cold_max": 0.01435897435897436,
+  "F_minus_E_NDCG_min": 0.009451890234898563,
+  "F_minus_E_NDCG_max": 0.021474087324665242,
+  "n_seeds": 5
+}

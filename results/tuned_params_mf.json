@@ -13,9 +13,11 @@
   "suitability_tolerance": 0,
   "n_users": 2000,
   "k": 10,
-  "rule": "max NDCG@10 s.t. cold recall >= CBF-only and coverage >= floor",
+  "rule": "max NDCG@10 s.t. cold recall >= max(D, Dt) and coverage >= floor",
   "coverage_floor": 0.4,
   "cbf_cold_recall_val": 0.09466811751904244,
+  "cbf_d_cold_recall_val": 0.09466811751904244,
+  "cbf_dt_cold_recall_val": 0.0897714907508161,
   "fallback_used": false,
   "grid": {
     "mf_factors": [

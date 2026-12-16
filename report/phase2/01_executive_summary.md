@@ -1,0 +1,7 @@
+## Executive Summary
+
+We built a mutual fund and ETF recommender for a retail brokerage app. It serves 10,000 retail investors, each with a five-level risk profile, from a catalogue of 600 funds. Sixty of those funds are new, with no interaction history. The business objective is to raise engagement with suitable funds while never showing an unsuitable one. All data are synthetic. Phase 1's dominant failure mode was cold start: its hybrid gave new funds a placeholder score, which left cold-fund recall at 0.032, barely above a random list (0.028).
+
+Phase 2's advanced technique, Config F, is a hybrid. Matrix factorisation learns from interactions, and a mapping learned from fund attributes (Gantner et al., 2010) gives new funds a real collaborative score. We compared it with tuned baselines on the same test set, following Ferrari Dacrema et al. (2019). With the suitability filter on, F reached an NDCG@10 of 0.138, against 0.127 for the Phase 1 hybrid, and cold recall rose from 0.032 to 0.094. On cold funds, F matches tuned content-based filtering rather than beating it: the difference is −0.003, and its interval includes zero. Catalogue coverage fell from 0.682 to 0.438. F's accuracy lead holds across five resplits and in every user segment we tested.
+
+Scoring takes 0.02 ms per investor at p95, well inside a 100 ms end-to-end budget. The service falls back in stages, and the suitability filter never degrades. The ethics assessment covers mis-selling and the concentration of exposure on popular funds.

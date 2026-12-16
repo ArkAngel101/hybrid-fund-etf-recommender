@@ -27,6 +27,7 @@ MODULES = [
     ("src/features/popularity.py", "Config A: popularity baseline"),
     ("src/engines/cf.py", "item-based CF"),
     ("src/engines/cbf.py", "content-based engine"),
+    ("src/engines/cbf_tuned.py", "Phase 2: tuned content-based engine (Config Dt)"),
     ("src/engines/hybrid.py", "Phase 1 switching-then-cascade hybrid"),
     ("src/engines/mf.py", "Phase 2: MF with attribute-to-factor mapping"),
     ("src/engines/suitability.py", "hard suitability filter and top-K"),
@@ -70,7 +71,8 @@ neutral placeholder CF score, so they almost never made a top-10 list.
 
 Phase 2 adds **Config F**: implicit-feedback matrix factorisation whose fund factors are *predicted from fund
 attributes* for cold funds (Gantner et al., 2010). Warm and cold funds are then scored on one scale. It is compared
-against well-tuned baselines on the same test set: popularity (A), item-CF (C), CBF (D) and the Phase 1 hybrid (E).
+against well-tuned baselines on the same test set: popularity (A), item-CF (C), CBF with its Phase 1 settings (D)
+and re-tuned (Dt), and the Phase 1 hybrid (E).
 
 **How to run.** Open in Google Colab and choose *Runtime → Run all*. Nothing to install: only `numpy` and
 `matplotlib`, the dataset is regenerated from its seed and no files need uploading. The Config F tuning grid is the
@@ -80,7 +82,7 @@ slowest step (several minutes). Cells titled "Project modules" are collapsed; cl
 |---|---|---|
 | 1 | Setup and project modules | everyone |
 | 2 | Data and split (same as Phase 1) | Guanglei |
-| 3 | Baselines: popularity, CF, CBF, Phase 1 hybrid, tuned on validation | Khushi, Bijay, Guanglei |
+| 3 | Baselines: popularity, CF, CBF (Phase 1 and re-tuned), Phase 1 hybrid, tuned on validation | Khushi, Bijay, Guanglei |
 | 4 | Advanced technique: Config F, tuned on validation | Bijay |
 | 5 | Final evaluation on the test split, with ablations and paired bootstrap | Jiahe, Bijay |
 | 6 | Deployment: serving latency | Bijay, Jiahe |
@@ -201,9 +203,36 @@ print(f"midterm choice k={P['k']}, shrinkage={P['shrinkage']}: {mid['metric']:.4
       f"(gap to the wide-grid best: {tab[0]['metric'] - mid['metric']:+.4f})")
 ''')
 md("""
-> **CBF tuning (Guanglei):** placeholder. The tuned CBF baseline (feature block weights, similarity, profile
-> aggregation) goes here. Until then D uses its Phase 1 settings, and sections 4 and 5 are rerun once it lands.
+**Is CBF a strawman?** In the midterm, D ran on its default settings. Guanglei re-tuned it on validation over
+feature-block weights (9 variants), profile aggregation (6) and similarity (3): 162 settings, chosen by validation
+NDCG@10 alone (full grid and five-resplit robustness check: `notebooks/cbf_tuning_experiment.ipynb`). Cosine and
+Euclidean similarity rank identically on unit-length features and Manhattan never wins, so the cell below reruns
+the 54 cosine settings and confirms the same choice. **Dt** is reported next to D; the Phase 1 hybrid E keeps the
+CBF it shipped with.
 """)
+code('''
+from src.engines.cbf_tuned import PROFILES, TUNED_PARAMS, WEIGHTS, tuned_cbf_scores
+from src.evaluation import evaluate_one
+
+def ev_val(S):
+    return evaluate_one("x", S[idx], R_train[idx], R_val[idx], cold_flags=cold, F=F, k=K, allowed=allowed[idx])
+
+t0 = time.time()
+grid_cbf = []
+for w in WEIGHTS:
+    for pr in PROFILES:
+        r = ev_val(tuned_cbf_scores(R_train, attrs, {"weights": w, "profile": pr, "similarity": "cosine"}))
+        grid_cbf.append((round(r["NDCG@10"], 12), w, pr, r["ColdRecall@10"]))
+best_cbf = max(grid_cbf, key=lambda g: g[0])          # first in grid order on ties
+print(f"{len(grid_cbf)} CBF settings on validation in {time.time() - t0:.0f}s")
+print("top 5 by validation NDCG@10:")
+for g in sorted(grid_cbf, key=lambda g: -g[0])[:5]:
+    print(f"  weights={g[1]:<15} profile={g[2]:<21} NDCG {g[0]:.4f}  cold recall {g[3]:.4f}")
+base = next(g for g in grid_cbf if g[1] == "default" and g[2] == "decay_0.9")
+print(f"Phase 1 setting (default, decay_0.9): NDCG {base[0]:.4f}  cold recall {base[3]:.4f}")
+assert (best_cbf[1], best_cbf[2]) == (TUNED_PARAMS["weights"], TUNED_PARAMS["profile"]), best_cbf
+print(f"chosen = locked Dt setting {TUNED_PARAMS}")
+''')
 
 # --------------------------------------------------------------------------- 4. Config F
 md("""
@@ -220,16 +249,15 @@ md("""
    candidate pool, never given a placeholder.
 
 **Selection rule, fixed before the grid ran:** maximise validation NDCG@10 subject to (1) cold recall at least that
-of CBF and (2) catalogue coverage at least 0.40.
+of the content-based baseline (the stricter of D and Dt) and (2) catalogue coverage at least 0.40.
 """)
 code('''
 from src.engines.tuning_mf import COVERAGE_FLOOR, tune_mf
-from src.evaluation import evaluate_one
 
-def ev_val(S):
-    return evaluate_one("x", S[idx], R_train[idx], R_val[idx], cold_flags=cold, F=F, k=K, allowed=allowed[idx])
-
-cbf_cold_val = ev_val(build_scores("D", R_train, F=F, cold_flags=cold, params=P))["ColdRecall@10"]
+cold_d = ev_val(build_scores("D", R_train, F=F, cold_flags=cold, params=P))["ColdRecall@10"]
+cold_dt = ev_val(build_scores("Dt", R_train, fund_attributes=attrs))["ColdRecall@10"]
+cbf_cold_val = max(cold_d, cold_dt)
+print(f"validation cold recall: D {cold_d:.4f}, Dt {cold_dt:.4f} -> constraint {cbf_cold_val:.4f}")
 t0 = time.time()
 resF = tune_mf(R_train, F, ev_val, cbf_cold_val)
 PF, bF = resF["params"], resF["best"]
@@ -280,6 +308,7 @@ scores = {
     "A popularity":       popularity_scores(R_train),
     "C item-CF IUF adj":  build_scores("C", R_train, F=F, cold_flags=cold, params=P),
     "D CBF only":         build_scores("D", R_train, F=F, cold_flags=cold, params=P),
+    "Dt CBF tuned":       build_scores("Dt", R_train, fund_attributes=attrs),
     "E hybrid (Phase 1)": build_scores("E", R_train, F=F, cold_flags=cold, params=P),
     "F MF + mapping":     build_scores("F", R_train, F=F, params=PF),
 }
@@ -304,26 +333,90 @@ resamples). Cold recall is compared only on users who have a cold fund in their 
 """)
 code('''
 from src.evaluation.paired import paired_bootstrap, per_user_metrics
-key = {"A": "A popularity", "C": "C item-CF IUF adj", "D": "D CBF only", "E": "E hybrid (Phase 1)", "F": "F MF + mapping"}
-pairs = [("F", "E"), ("F", "D"), ("F", "C"), ("F", "A"), ("E", "D")]
+key = {"A": "A popularity", "C": "C item-CF IUF adj", "D": "D CBF only", "Dt": "Dt CBF tuned",
+       "E": "E hybrid (Phase 1)", "F": "F MF + mapping"}
+pairs = [("F", "E"), ("F", "Dt"), ("F", "D"), ("F", "C"), ("F", "A"), ("E", "D"), ("Dt", "D")]
 for filt in (False, True):
     pu = {c: per_user_metrics(scores[key[c]][idx], R_train[idx], R_test[idx], k=K,
                               allowed=allowed[idx] if filt else None, cold_flags=cold) for c in key}
     print("--- with the suitability filter" if filt else "--- without the filter")
     for comp, metric, mean, lo, hi, sig in paired_bootstrap(pu, pairs, n_boot=2000, seed=SEED):
-        print(f"  {comp}  {metric:<14} {mean:+.4f}   95% CI [{lo:+.4f}, {hi:+.4f}]   {'resolved' if sig else 'NOT resolved'}")
+        print(f"  {comp:<7} {metric:<14} {mean:+.4f}   95% CI [{lo:+.4f}, {hi:+.4f}]   {'resolved' if sig else 'NOT resolved'}")
 ''')
 code('''
 fr = {r["config"]: r for r in res_f["rows"]}
-names = ["A popularity", "C item-CF IUF adj", "D CBF only", "E hybrid (Phase 1)", "F MF + mapping"]
-short = ["A", "C", "D", "E", "F"]
+names = ["A popularity", "C item-CF IUF adj", "D CBF only", "Dt CBF tuned", "E hybrid (Phase 1)", "F MF + mapping"]
+short = ["A", "C", "D", "Dt", "E", "F"]
 fig, axs = plt.subplots(1, 3, figsize=(13, 3.6))
 for ax, m, title in zip(axs, ["NDCG@10", "ColdRecall@10", "Coverage"], ["Accuracy", "Cold start", "Catalogue reach"]):
-    ax.bar(short, [fr[n][m] for n in names], color=[SLATE, NAVY, AMBER, PLUM, TEAL])
+    ax.bar(short, [fr[n][m] for n in names], color=[SLATE, NAVY, AMBER, AMBER, PLUM, TEAL])
     ax.set(title=f"{title}: {m}", ylim=(0, None))
 axs[1].axhline(fr["-- random"]["ColdRecall@10"], color=CORAL, ls=":", lw=1.2, label="random list")
 axs[1].legend(fontsize=8)
 plt.suptitle("Test split, suitability filter on", y=1.02); plt.tight_layout(); plt.show()
+''')
+
+md("""
+### Segment-level results
+
+The same frozen models on the same 2,000 test investors, split two ways: by **activity** (training interactions
+below the median of 7 vs at or above it) and by **risk profile** (conservative 1-2, moderate 3, aggressive 4-5).
+""")
+code('''
+seg_cfgs = ["A popularity", "C item-CF IUF adj", "Dt CBF tuned", "E hybrid (Phase 1)", "F MF + mapping"]
+n_act, rsk = (R_train[idx] > 0).sum(1), np.asarray(risk_level)[idx]
+segs = {"light (5-6 interactions)": n_act <= 6, "heavy (7-9 interactions)": n_act >= 7,
+        "conservative (1-2)": rsk <= 2, "moderate (3)": rsk == 3, "aggressive (4-5)": rsk >= 4}
+seg_res = {}
+for g, m in segs.items():
+    seg_res[g] = {r["config"]: r for r in run_configs({c: scores[c] for c in seg_cfgs}, R_train, R_test, cold,
+                                                       idx[m], F=F, k=K, allowed=allowed)["rows"]}
+print(f"{'segment':<27}{'n':>5}   NDCG@10 / cold recall@10")
+print(f"{'':<32}" + "".join(f"{c.split(' ')[0]:>15}" for c in seg_cfgs))
+for g, m in segs.items():
+    print(f"{g:<27}{int(m.sum()):>5}" + "".join(
+        f"{seg_res[g][c]['NDCG@10']:>9.4f}/{seg_res[g][c]['ColdRecall@10']:.3f}" for c in seg_cfgs))
+
+fig, axs = plt.subplots(1, 2, figsize=(12, 3.6), gridspec_kw={"width_ratios": [2, 3]})
+for ax, groups, title in ((axs[0], list(segs)[:2], "investor activity"), (axs[1], list(segs)[2:], "risk profile")):
+    x = np.arange(len(groups))
+    for i, (c, col) in enumerate(zip(seg_cfgs, [SLATE, NAVY, AMBER, PLUM, TEAL])):
+        ax.bar(x + (i - 2) * 0.16, [seg_res[g][c]["NDCG@10"] for g in groups], 0.16, color=col, label=c)
+    ax.set_xticks(x, [g.replace(" (", "\\n(") for g in groups]); ax.set_title(f"NDCG@10 by {title}")
+h, lab = axs[0].get_legend_handles_labels()
+fig.legend(h, lab, loc="lower center", ncol=5, fontsize=8, frameon=False, bbox_to_anchor=(0.5, -0.06))
+plt.tight_layout(rect=(0, 0.06, 1, 1)); plt.show()
+''')
+
+md("""
+### Robustness across resplits
+
+One split could flatter F. Here the 60 cold funds and every investor's split are re-drawn under four more seeds
+(43 to 46), with **all parameters frozen**: nothing is re-tuned. Seed 42 is the official split above.
+""")
+code('''
+from src.data_split.splits import make_cold_flags as _mcf, split_per_user as _spu
+rob = {}
+t0 = time.time()
+for s in [42, 43, 44, 45, 46]:
+    c_s = _mcf(R, n_cold=60, seed=s, fund_risk=fund_risk)
+    tr, va, te = _spu(R, c_s, seed=s)
+    sc = {"Dt CBF tuned": build_scores("Dt", tr, fund_attributes=attrs),
+          "E hybrid (Phase 1)": build_scores("E", tr, F=F, cold_flags=c_s, params=P),
+          "F MF + mapping": build_scores("F", tr, F=F, params=PF)}
+    rob[s] = {r["config"]: r for r in run_configs(sc, tr, te, c_s, idx, F=F, k=K, allowed=allowed)["rows"]}
+print(f"5 splits in {time.time() - t0:.0f}s, suitability filter on")
+print(f"{'seed':<6}{'F NDCG':>9}{'E NDCG':>9}{'F-E':>9}   {'F cold':>8}{'Dt cold':>9}{'E cold':>8}{'F-Dt':>9}")
+for s, r in rob.items():
+    f, e, dt = r["F MF + mapping"], r["E hybrid (Phase 1)"], r["Dt CBF tuned"]
+    print(f"{s:<6}{f['NDCG@10']:>9.4f}{e['NDCG@10']:>9.4f}{f['NDCG@10'] - e['NDCG@10']:>+9.4f}   "
+          f"{f['ColdRecall@10']:>8.4f}{dt['ColdRecall@10']:>9.4f}{e['ColdRecall@10']:>8.4f}"
+          f"{f['ColdRecall@10'] - dt['ColdRecall@10']:>+9.4f}")
+dNE = [r["F MF + mapping"]["NDCG@10"] - r["E hybrid (Phase 1)"]["NDCG@10"] for r in rob.values()]
+wc = sum(r["F MF + mapping"]["ColdRecall@10"] > r["E hybrid (Phase 1)"]["ColdRecall@10"] for r in rob.values())
+dFD = [r["F MF + mapping"]["ColdRecall@10"] - r["Dt CBF tuned"]["ColdRecall@10"] for r in rob.values()]
+print(f"F beats E on NDCG in {sum(x > 0 for x in dNE)}/5 (by {min(dNE):.3f} to {max(dNE):.3f}) and on cold recall in {wc}/5; "
+      f"F - Dt cold recall ranges {min(dFD):+.3f} to {max(dFD):+.3f}")
 ''')
 
 # --------------------------------------------------------------------------- 6. deployment latency
@@ -369,13 +462,18 @@ print(f"full retraining of F (10,000 investors x 600 funds): {train_s:.1f} s")
 md("""
 ## 7. Limitations
 
-> **Khushi:** placeholder for the limitation analysis. Points the results above already show:
-> * **Coverage falls** from the Phase 1 hybrid's to F's (section 5): F concentrates on fewer funds.
-> * **F vs CBF on cold recall** is not resolved with the suitability filter on (paired bootstrap above): F matches
->   CBF on cold funds while being far more accurate overall; it does not beat it.
-> * **The per-fund alpha adds nothing**: warm funds have long histories, so almost all get alpha = 1; the gain
->   comes from the mapping.
-> * Synthetic data, one split and one seed (robustness across seeds: Guanglei, pending).
+* **F matches CBF on cold funds; it does not beat it.** With the suitability filter on, the F minus Dt (and F minus D)
+  cold-recall intervals in section 5 include zero. F's gain is overall accuracy at equal cold-start quality.
+* **Coverage falls**: F reaches fewer funds than the Phase 1 hybrid, so exposure concentrates on popular funds.
+  The 0.40 coverage floor in tuning limits this; it does not remove it.
+* **The per-fund alpha adds nothing**: cold funds get alpha = 0 under any K, and blending warm funds' vectors with
+  their mapped vectors barely moves the ranking (the K = 100 ablation in section 5). The deployed F uses K = 0; the
+  gain comes from the mapping.
+* **One synthetic dataset**: the attribute signal is as strong as the generator made it, so the mapping may work
+  less well on real funds. The conclusions hold across five resplits (section 5), but cold recall rests on only 60
+  funds and moves by up to 0.07 for F between splits.
+* **Retrospective tuning of Dt**: Dt was tuned after the test set had been read once for the other baselines. Its
+  parameters were chosen on validation only, but the comparison is not fully pre-registered.
 
 **References.** Gantner, Drumond, Freudenthaler, Rendle and Schmidt-Thieme (2010), *Learning attribute-to-feature
 mappings for cold-start recommendations*, ICDM. Hu, Koren and Volinsky (2008), *Collaborative filtering for
