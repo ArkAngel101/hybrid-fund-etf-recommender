@@ -1,5 +1,19 @@
 # Submission guide (Canvas)
 
+## Final Capstone (Phase 2), due Dec 16
+
+| Item | Where it is | What goes in Canvas |
+|---|---|---|
+| Report, 1,800 to 2,200 words | `report/phase2/full_report_phase2.md` (assembled by `python scripts/assemble_report_phase2.py`; sections and owners in `report/phase2/README.md`) | Paste the text, or a PDF/Doc export with the links inside |
+| Notebook (.ipynb) | `notebooks/phase2_fund_recommender.ipynb` (executed; self-contained, Runtime > Run all takes about 8 minutes) | A Google Colab link, made exactly as described below for the midterm notebook |
+
+The numbers are frozen in `results/phase2/` and the notebook prints the same values. If anything is rerun, rerun
+`scripts/tune_mf_on_validation.py`, `scripts/run_phase2.py` and `python scripts/build_notebook_phase2.py --execute`
+together, then recheck the report. The rest of this file is the midterm (Phase 1) guide; its Colab and link-testing
+steps apply unchanged.
+
+## Midterm (Phase 1)
+
 The instructor grades **links, not uploaded files**: "Uploading the code file or any formal report as a file ... will not be
 accepted." Submit a text entry (or a PDF whose text carries clickable links) containing the report text and working links.
 
