@@ -33,5 +33,5 @@
 
 ## Report and slides
 
-- Each member writes their own section in `report/` within the word budget, and builds their own slides (notes in `slides/`).
+- Each member writes their own section in `report/Midterm/` (midterm) or `report/Final/` (final) within the word budget, and builds their own slides (notes in `slides/`).
 - Final merge: check total words (≤ 1,000), consistent APA citations, rehearse together.

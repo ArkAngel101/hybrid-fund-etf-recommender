@@ -1,4 +1,4 @@
-"""Assemble report/phase2/*.md into report/phase2/full_report_phase2.md and count words.
+"""Assemble report/Final/*.md into report/Final/full_report_phase2.md and count words.
 
     python scripts/assemble_report_phase2.py
 
@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DIR = ROOT / "report" / "phase2"
+DIR = ROOT / "report" / "Final"
 SECTIONS = ["01_executive_summary.md", "02_system_design.md", "03_evaluation.md",
             "04_deployment.md", "05_ethics.md", "06_limitations.md"]
 TITLE = """# A Hybrid Mutual Fund and ETF Recommender, Phase 2: Fixing Cold Start
@@ -48,8 +48,8 @@ def main():
     print(f"wrote {out}")
     if "--docx" in sys.argv:
         import subprocess
-        ref = ROOT / "report" / "hybrid_fund_recommender_report.docx"      # midterm styling
-        for src, dst in ((out, DIR / "Report_phase2_fund_recommender.docx"),
+        ref = ROOT / "report" / "Midterm" / "hybrid_fund_recommender_report.docx"      # midterm styling
+        for src, dst in ((out, DIR / "Report_phase2_draft.docx"),
                          (DIR / "individual_statement_bijay.md", DIR / "Individual_Contribution_Bijay.docx")):
             subprocess.run(["pandoc", str(src), "-o", str(dst), f"--resource-path={DIR}",
                             f"--reference-doc={ref}"], check=True, cwd=DIR)

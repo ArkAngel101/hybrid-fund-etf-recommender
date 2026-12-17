@@ -4,8 +4,8 @@
 
 | Item | Where it is | What goes in Canvas |
 |---|---|---|
-| Report, 1,800 to 2,200 words | `report/phase2/Report_phase2_fund_recommender.docx`, built by `python scripts/assemble_report_phase2.py --docx` from the section files (owners in `report/phase2/README.md`). Replace PASTE-COLAB-LINK-HERE under the title first | Upload the .docx (or its PDF export) |
-| Statement of individual contribution | `report/phase2/Individual_Contribution_Bijay.docx` (each member submits their own, plus a copy of the report) | Upload with the report |
+| Report, 1,800 to 2,200 words | `report/Final/14.6 Final Capstone Project.docx` (the submitted version, edited in Word; title page, Colab and GitHub links, and only Bijay's contribution section). `python scripts/assemble_report_phase2.py --docx` builds a draft from the section files as `report/Final/Report_phase2_draft.docx` | Upload the .docx (or its PDF export) |
+| Statement of individual contribution | `report/Final/Individual_Contribution_Bijay.docx` (each member submits their own, plus a copy of the report) | Upload with the report |
 | Notebook (.ipynb) | `notebooks/phase2_fund_recommender.ipynb` (executed; self-contained, Runtime > Run all takes about 9 minutes) | A Google Colab link, made exactly as described below for the midterm notebook |
 
 The numbers are frozen in `results/phase2/` and the notebook prints the same values. If anything is rerun, rerun
@@ -22,7 +22,7 @@ accepted." Submit a text entry (or a PDF whose text carries clickable links) con
 
 | Item | Where it is | What goes in Canvas |
 |---|---|---|
-| Report, 800 to 1,000 words | `report/Report_hybrid_fund_recommender.pdf` (exported from `report/hybrid_fund_recommender_report.docx`) (figures, results table, references; 902 words of analysis, 962 with headings and captions, plus a separate Individual Contributions section of about 470 words) | Paste the text from `report/full_report.md` into the submission box, and use the PDF if a file is allowed |
+| Report, 800 to 1,000 words | `report/Midterm/Report_hybrid_fund_recommender.pdf` (exported from `report/Midterm/hybrid_fund_recommender_report.docx`) (figures, results table, references; 902 words of analysis, 962 with headings and captions, plus a separate Individual Contributions section of about 470 words) | Paste the text from `report/Midterm/full_report.md` into the submission box, and use the PDF if a file is allowed |
 | Notebook (.ipynb) | `notebooks/hybrid_fund_recommender.ipynb` | A **Google Colab link** (see below) |
 | Slides, 10 to 12 | `slides/hybrid_fund_recommender.pptx` (12 slides) | A **Google Drive / Slides link** |
 
@@ -36,14 +36,14 @@ the report. The set in this repository's report is:
 |---|---|---|
 | Notebook | `notebooks/hybrid_fund_recommender.ipynb` | parameters tuned on validation, paired bootstrap, same numbers as the report |
 | Slides | `slides/hybrid_fund_recommender.pptx` | same run |
-| Report | `report/Report_hybrid_fund_recommender.pdf` | same run |
+| Report | `report/Midterm/Report_hybrid_fund_recommender.pdf` | same run |
 
 Submit this set together. Mixing in the other notebook or deck would put two different sets of numbers in front of the grader.
 
 ## Put the links inside the PDF
 
 The submitted PDF is the Word file's export, so add the links there and re-export. (`scripts/build_report_pdf.py` builds an alternative
-layout of the same report as `report/hybrid_fund_recommender_report.pdf`; after you have the two links it can add them under the title:)
+layout of the same report as `report/Midterm/hybrid_fund_recommender_report.pdf`; after you have the two links it can add them under the title:)
 
 ```bash
 python scripts/build_report_pdf.py --colab "<COLAB LINK>" --slides "<SLIDES LINK>"
@@ -81,5 +81,5 @@ Khushi Asopa, Bijay Kumar Chhetri, Guanglei Han, Jiahe Cao
 Notebook (Google Colab, Runtime > Run all):  <PASTE COLAB LINK>
 Slides (12):                                  <PASTE SLIDES LINK>
 
-<paste the body of report/full_report.md here, then the References section>
+<paste the body of report/Midterm/full_report.md here, then the References section>
 ```

@@ -42,7 +42,9 @@ Each member has a detailed task checklist in [`docs/team_roles.md`](docs/team_ro
 ├── tests/                  <- toy-array tests for each module
 ├── notebooks/              <- final integrated Colab notebook
 ├── results/                <- figures/ and tables/ produced by experiments
-├── report/                 <- one markdown file per report section (word budgets)
+├── report/
+│   ├── Midterm/            <- Phase 1 report (one markdown file per section, PDF and Word)
+│   └── Final/              <- Phase 2 Final Capstone report (sections, Word report, individual statement)
 └── slides/                 <- slide allocation and speaker notes
 ```
 
@@ -77,7 +79,9 @@ pip install -r requirements.txt
 |---|---|
 | Self-contained Colab notebook, executed (numpy and matplotlib only) | `notebooks/hybrid_fund_recommender.ipynb` |
 | 12-slide deck, 3 per member, native charts, speaker notes | `slides/hybrid_fund_recommender.pptx` |
-| Report, 902 words of analysis plus an Individual Contributions section, as PDF and Word with figures and table | `report/Report_hybrid_fund_recommender.pdf` and `report/hybrid_fund_recommender_report.docx` (text in `report/full_report.md`, sections in `report/0*.md`) |
+| Midterm report, 902 words of analysis plus an Individual Contributions section, as PDF and Word with figures and table | `report/Midterm/Report_hybrid_fund_recommender.pdf` and `report/Midterm/hybrid_fund_recommender_report.docx` (text in `report/Midterm/full_report.md`, sections in `report/Midterm/0*.md`) |
+| Final Capstone report (Phase 2), 1,800 to 2,200 words, Word, plus statement of individual contribution | `report/Final/14.6 Final Capstone Project.docx`, `report/Final/Individual_Contribution_Bijay.docx` (sections and owners in `report/Final/README.md`) |
+| Final Capstone notebook (Phase 2) | `notebooks/phase2_fund_recommender.ipynb` |
 | How to submit on Canvas (links, not files) | `docs/submission.md` |
 
 Reproduce the results: `python scripts/tune_on_validation.py`, then `python scripts/run_experiments.py`.

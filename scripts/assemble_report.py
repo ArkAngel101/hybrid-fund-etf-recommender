@@ -1,11 +1,11 @@
-"""Assemble report/full_report.md from the four section files and check the word count.
+"""Assemble report/Midterm/full_report.md from the four section files and check the word count.
 
     python scripts/assemble_report.py
 """
 import re
 from pathlib import Path
 
-R = Path(__file__).resolve().parents[1] / "report"
+R = Path(__file__).resolve().parents[1] / "report" / "Midterm"
 TITLE = "A Hybrid Mutual Fund and ETF Recommender for a Retail Brokerage App"
 BYLINE = "AAI 6650 Recommender Systems — Midterm Group Project — Group A\nKhushi Asopa · Bijay Kumar Chhetri · Guanglei Han · Jiahe Cao"
 SECTIONS = [("Problem Framing", "01_problem_framing.md"), ("System Design Justification", "02_system_design_justification.md"),
