@@ -4,7 +4,7 @@
 
 | Item | Where it is | What goes in Canvas |
 |---|---|---|
-| Report, 1,800 to 2,200 words | `report/Final/Report_phase2_fund_recommender.docx`, built by `python scripts/assemble_report_phase2.py --docx` from the section files (owners in `report/Final/README.md`). Replace PASTE-COLAB-LINK-HERE under the title first | Upload the .docx (or its PDF export) |
+| Report, 1,800 to 2,200 words | `report/Final/14.6 Final Capstone Project.docx` (the submitted version, edited in Word; title page, Colab and GitHub links, and only Bijay's contribution section). `python scripts/assemble_report_phase2.py --docx` builds a draft from the section files as `report/Final/Report_phase2_draft.docx` | Upload the .docx (or its PDF export) |
 | Statement of individual contribution | `report/Final/Individual_Contribution_Bijay.docx` (each member submits their own, plus a copy of the report) | Upload with the report |
 | Notebook (.ipynb) | `notebooks/phase2_fund_recommender.ipynb` (executed; self-contained, Runtime > Run all takes about 9 minutes) | A Google Colab link, made exactly as described below for the midterm notebook |
 

@@ -80,7 +80,7 @@ pip install -r requirements.txt
 | Self-contained Colab notebook, executed (numpy and matplotlib only) | `notebooks/hybrid_fund_recommender.ipynb` |
 | 12-slide deck, 3 per member, native charts, speaker notes | `slides/hybrid_fund_recommender.pptx` |
 | Midterm report, 902 words of analysis plus an Individual Contributions section, as PDF and Word with figures and table | `report/Midterm/Report_hybrid_fund_recommender.pdf` and `report/Midterm/hybrid_fund_recommender_report.docx` (text in `report/Midterm/full_report.md`, sections in `report/Midterm/0*.md`) |
-| Final Capstone report (Phase 2), 1,800 to 2,200 words, Word, plus statement of individual contribution | `report/Final/Report_phase2_fund_recommender.docx`, `report/Final/Individual_Contribution_Bijay.docx` (sections and owners in `report/Final/README.md`) |
+| Final Capstone report (Phase 2), 1,800 to 2,200 words, Word, plus statement of individual contribution | `report/Final/14.6 Final Capstone Project.docx`, `report/Final/Individual_Contribution_Bijay.docx` (sections and owners in `report/Final/README.md`) |
 | Final Capstone notebook (Phase 2) | `notebooks/phase2_fund_recommender.ipynb` |
 | How to submit on Canvas (links, not files) | `docs/submission.md` |
 

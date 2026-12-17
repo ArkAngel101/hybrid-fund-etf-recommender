@@ -1,5 +1,9 @@
 # Final Capstone report (Phase 2)
 
+**Submitted report:** `14.6 Final Capstone Project.docx`. It was edited in Word from the draft these
+section files build: it adds the title page and links, and keeps only Bijay's contribution section
+(the section files still hold the team appendix). If you change wording, change both.
+
 Target: 1,800 to 2,200 words across the six sections, excluding the title, references and the
 individual-contributions appendix. Assemble and count with:
 

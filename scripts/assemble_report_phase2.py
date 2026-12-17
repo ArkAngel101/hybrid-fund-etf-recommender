@@ -49,7 +49,7 @@ def main():
     if "--docx" in sys.argv:
         import subprocess
         ref = ROOT / "report" / "Midterm" / "hybrid_fund_recommender_report.docx"      # midterm styling
-        for src, dst in ((out, DIR / "Report_phase2_fund_recommender.docx"),
+        for src, dst in ((out, DIR / "Report_phase2_draft.docx"),
                          (DIR / "individual_statement_bijay.md", DIR / "Individual_Contribution_Bijay.docx")):
             subprocess.run(["pandoc", str(src), "-o", str(dst), f"--resource-path={DIR}",
                             f"--reference-doc={ref}"], check=True, cwd=DIR)
