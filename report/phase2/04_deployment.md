@@ -4,13 +4,13 @@
 
 **Latency budget.** The target is p95 below 100 ms end to end: 5 ms for scoring, 15 ms for feature lookup, and the rest for the gateway, rendering and network. In the notebook, scoring, masking and top-10 take 0.022 ms at p95 (item-CF: 0.043 ms), and full retraining takes 14.0 s on a laptop CPU (timings are machine-dependent).
 
-**Fallbacks.** If scoring errors or exceeds 80 ms, the service degrades in stages: first to the Phase 1 hybrid, then to a single engine (item-CF, or tuned CBF for thin profiles), then to a popularity list. Investors with no history start at the popularity list. The suitability mask applies at every stage. If the risk profile cannot be read, nothing is recommended.
+**Fallbacks.** If scoring errors or exceeds 80 ms, the service degrades in stages: first to the Phase 1 hybrid, then to a single engine (item-CF, or tuned CBF for thin profiles), then to a popularity list. The suitability mask applies at every stage. If the risk profile cannot be read, nothing is recommended.
 
 **Monitoring and retraining.**
 
 | Metric | Trigger and action |
 |---|---|
-| Suitability violations in served lists | Any: page on-call, switch to popularity fallback |
+| Suitability violations in served lists | Any: block unsuitable items (recommend nothing if needed), page on-call; resume fallbacks only after the filter passes its checks |
 | Replay NDCG@10 on last week's interactions | More than 10% below validation (0.139): retrain and re-tune |
 | Weekly catalogue coverage | Below 0.40: investigate concentration |
 | Impression share of the top 20 funds | Above 40%: enable diversity re-ranking |

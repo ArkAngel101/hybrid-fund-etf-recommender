@@ -462,10 +462,10 @@ print(f"full retraining of F (10,000 investors x 600 funds): {train_s:.1f} s")
 md("""
 ## 7. Limitations
 
-* **F matches CBF on cold funds; it does not beat it.** With the suitability filter on, the F minus Dt (and F minus D)
-  cold-recall intervals in section 5 include zero. F's gain is overall accuracy at equal cold-start quality.
-* **Coverage falls**: F reaches fewer funds than the Phase 1 hybrid, so exposure concentrates on popular funds.
-  The 0.40 coverage floor in tuning limits this; it does not remove it.
+* **F's cold recall is not significantly different from CBF's.** With the suitability filter on, the F minus Dt (and
+  F minus D) cold-recall intervals in section 5 include zero. F's clear gain is overall accuracy.
+* **Coverage falls**: F reaches fewer funds than the Phase 1 hybrid, a potential exposure-concentration risk. The 0.40
+  coverage floor in tuning limits this; it does not remove it.
 * **The per-fund alpha adds nothing**: cold funds get alpha = 0 under any K, and blending warm funds' vectors with
   their mapped vectors barely moves the ranking (the K = 100 ablation in section 5). The deployed F uses K = 0; the
   gain comes from the mapping.
