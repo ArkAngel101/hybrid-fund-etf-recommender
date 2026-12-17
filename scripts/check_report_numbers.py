@@ -1,4 +1,4 @@
-"""Check every number in report/phase2/full_report_phase2.md against the frozen results.
+"""Check every number in report/Final/full_report_phase2.md against the frozen results.
 
     python scripts/assemble_report_phase2.py && python scripts/check_report_numbers.py
 
@@ -16,7 +16,7 @@ from itertools import permutations
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT = ROOT / "report" / "phase2" / "full_report_phase2.md"
+REPORT = ROOT / "report" / "Final" / "full_report_phase2.md"
 
 # Settings of the study, not results: sizes, seeds, k, grid sizes, budgets and thresholds.
 CONSTANTS = {

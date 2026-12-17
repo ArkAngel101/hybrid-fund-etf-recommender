@@ -1,9 +1,9 @@
-"""Build report/hybrid_fund_recommender_report.pdf: the written report with figures, a results table and references.
+"""Build report/Midterm/hybrid_fund_recommender_report.pdf: the written report with figures, a results table and references.
 
     python scripts/build_report_pdf.py
     python scripts/build_report_pdf.py --colab "https://colab.research.google.com/..." --slides "https://drive.google.com/..."
 
-The prose is read from report/0*.md (the same text as report/full_report.md), the table and the figures from
+The prose is read from report/Midterm/0*.md (the same text as report/Midterm/full_report.md), the table and the figures from
 results/. Links given on the command line become clickable links under the title; omitted links are left out.
 Needs numpy, matplotlib and reportlab.
 """
@@ -35,7 +35,7 @@ from src.data_gen.load_data import load_data_v1                      # noqa: E40
 
 NAVY, TEAL, AMBER, CORAL, SLATE, PLUM = "#0B3C49", "#1B998B", "#F2B134", "#E4572E", "#5C6B73", "#7B5EA7"
 TAB, FIG = ROOT / "results" / "tables", ROOT / "results" / "figures"
-OUT = ROOT / "report" / "hybrid_fund_recommender_report.pdf"
+OUT = ROOT / "report" / "Midterm" / "hybrid_fund_recommender_report.pdf"
 
 
 # ------------------------------------------------------------------ data

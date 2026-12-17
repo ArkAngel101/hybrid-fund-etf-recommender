@@ -1,12 +1,11 @@
-# Report (800–1,000 words total)
+# Reports
 
-Each member writes their own section in their own file. Merge at Phase 6 and check the total count together.
+| Folder | What it is |
+|---|---|
+| [`Midterm/`](Midterm/) | Phase 1, the midterm group project: section files, `full_report.md`, `Report_hybrid_fund_recommender.pdf`, `hybrid_fund_recommender_report.docx` |
+| [`Final/`](Final/) | Phase 2, the Final Capstone: section files, `full_report_phase2.md`, `Report_phase2_fund_recommender.docx`, `Individual_Contribution_Bijay.docx` |
 
-| File | Author | Budget |
-|---|---|---|
-| `01_problem_framing.md` | Guanglei | ~150 words (+ theory mapping to Modules 1–6, APA references) |
-| `02_system_design_justification.md` | Bijay | ~300 words |
-| `03_evaluation_results.md` | Jiahe | ~250 words |
-| `04_limitation_analysis.md` | Khushi | ~200 words |
+Rebuild the Final report and check its numbers:
 
-Must state dataset settings, report the evaluation sample size and seed, and avoid claims about real-market performance. References go in `docs/references.md` (APA).
+    python scripts/assemble_report_phase2.py --docx
+    python scripts/check_report_numbers.py
